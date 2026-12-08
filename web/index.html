@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skies of Arcadia Interactive Map</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #081220;
+      --hull: rgba(11, 21, 37, 0.94);
+      --hull-deep: rgba(7, 14, 26, 0.92);
+      --hull-hover: rgba(207, 167, 90, 0.11);
+      --brass: #cfa75a;
+      --brass-bright: #ebd096;
+      --brass-dim: rgba(207, 167, 90, 0.36);
+      --brass-faint: rgba(207, 167, 90, 0.16);
+      --ivory: #f2ead9;
+      --muted: #93a3b8;
+      --teal: #5ec7b8;
+      --gold: #e0b34c;
+      --amethyst: #c87de0;
+      --crimson: #d9535f;
+      --sage: #66b882;
+      --cerulean: #6fb6e0;
+      --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      --serif: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: var(--bg);
+      font-family: var(--sans); color: var(--ivory); user-select: none;
+    }
+    #canvas-wrap { position: fixed; inset: 0; cursor: grab; }
+    #canvas-wrap.grabbing { cursor: grabbing; }
+    #labels-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+
+    /* Authentic Skies of Arcadia Parchment Location Banners + Category Labels */
+    .map-label {
+      position: absolute; transform: translate(-50%, -100%);
+      background: url('data/map-label.png') center / 100% 100% no-repeat;
+      color: #000000; border: none; border-radius: 0;
+      padding: 7px 24px 8px 26px; font-size: 16px; font-weight: 700; letter-spacing: 0.1px;
+      white-space: nowrap; text-shadow: none;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.62));
+      pointer-events: auto; cursor: pointer; transition: filter 0.12s ease;
+    }
+    .map-label:hover { filter: drop-shadow(0 4px 10px rgba(0,0,0,0.8)) brightness(1.08); z-index: 5; }
+    .map-label.disc, .map-label.wand, .map-label.enemy_ship, .map-label.npc_ship, .map-label.sky_fish {
+      background: rgba(10, 19, 34, 0.92); padding: 4px 10px; border-radius: 3px;
+      font-size: 14px; font-weight: 600; text-shadow: none; filter: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+    }
+    .map-label.disc:hover, .map-label.wand:hover, .map-label.enemy_ship:hover, .map-label.npc_ship:hover, .map-label.sky_fish:hover {
+      border-color: var(--brass-bright); background: #142744; color: #fff; filter: none;
+    }
+    .map-label.disc { border: 1px solid rgba(224, 179, 76, 0.65); color: #f8eccb; }
+    .map-label.wand { border: 1px solid rgba(200, 125, 224, 0.65); color: #f3dff8; }
+    .map-label.enemy_ship { border: 1px solid rgba(217, 83, 95, 0.72); color: #fadadd; }
+    .map-label.npc_ship { border: 1px solid rgba(102, 184, 130, 0.65); color: #dcf5e4; }
+    .map-label.sky_fish { border: 1px solid rgba(111, 182, 224, 0.6); color: #dbedf8; font-size: 13.5px; }
+
+    .region-label {
+      position: absolute; transform: translate(-50%, -50%);
+      font-family: var(--serif); font-size: 15.5px; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: rgba(242, 234, 217, 0.92);
+      text-shadow: 0 2px 10px rgba(4, 10, 22, 0.92), 0 0 2px rgba(0,0,0,0.9);
+      pointer-events: none; white-space: nowrap;
+    }
+    .moon-label {
+      position: absolute; transform: translate(-50%, -125%);
+      font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: 0.8px;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 2px;
+      background: rgba(8, 16, 30, 0.76); border: 1px solid var(--brass-dim);
+      color: var(--ivory); pointer-events: none; white-space: nowrap;
+    }
+
+    /* Loading Bar & Nautical Loading Plate */
+    #loader-bar { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100; background: rgba(207,167,90,0.12); }
+    #loader-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brass), var(--brass-bright)); transition: width 0.2s ease, opacity 0.5s ease; }
+
+    #loading-pill {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 90;
+      background: var(--hull); border: 1px solid var(--brass); border-radius: 3px;
+      box-shadow: inset 0 0 0 1px var(--brass-faint), 0 12px 36px rgba(0,0,0,0.6);
+      padding: 10px 22px; font-family: var(--serif); font-size: 13px; font-weight: 600;
+      letter-spacing: 1.2px; color: var(--brass-bright);
+      display: flex; align-items: center; gap: 10px; transition: opacity 0.45s ease; pointer-events: none;
+    }
+    .spin-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 2px solid var(--brass); border-top-color: transparent;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Left Maritime Chart Sidebar */
+    #sidebar {
+      position: fixed; top: 12px; left: 12px; bottom: 12px; width: 344px; z-index: 20;
+      background: var(--hull); border: 1px solid var(--brass-dim); border-radius: 4px;
+      box-shadow: inset 0 0 0 1px rgba(207,167,90,0.1), 0 14px 40px rgba(0,0,0,0.58);
+      display: flex; flex-direction: column; overflow: hidden; transition: transform 0.24s ease;
+    }
+    #sidebar.collapsed { transform: translateX(-368px); }
+    #toggle-sidebar {
+      position: fixed; top: 12px; left: 366px; z-index: 21;
+      background: var(--hull); color: var(--brass-bright); border: 1px solid var(--brass-dim);
+      border-radius: 4px; padding: 8px 11px; cursor: pointer; font-size: 15px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45); transition: left 0.24s ease, border-color 0.15s ease;
+    }
+    #toggle-sidebar:hover { border-color: var(--brass-bright); color: #fff; }
+    #sidebar.collapsed + #toggle-sidebar { left: 12px; }
+
+    .sb-top {
+      padding: 14px 15px 12px;
+      background: linear-gradient(180deg, rgba(207,167,90,0.09) 0%, rgba(0,0,0,0) 100%);
+      border-bottom: 1px solid var(--brass-dim);
+    }
+    .sb-brand { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .sb-title {
+      font-family: var(--sans); font-size: 15px; font-weight: 700;
+      letter-spacing: 0.1px; color: var(--brass-bright);
+    }
+    #load-status { font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.3px; }
+
+    .search-wrap { position: relative; }
+    #search-input {
+      width: 100%; background: var(--hull-deep); border: 1px solid rgba(207,167,90,0.28);
+      border-radius: 3px; padding: 8px 28px 8px 11px; color: var(--ivory); font-size: 13.5px; outline: none;
+      font-family: var(--sans); user-select: text;
+    }
+    #search-input::placeholder { color: #6f8096; }
+    #search-input:focus { border-color: var(--brass-bright); }
+    #search-clear {
+      position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--muted); cursor: pointer; font-size: 16px; display: none;
+    }
+    #search-clear:hover { color: var(--brass-bright); }
+
+    /* Underlined Maritime Ledger Tabs */
+    .tab-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--brass-dim); background: rgba(5, 11, 22, 0.55);
+    }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: none;
+      border-bottom: 2px solid transparent; padding: 10px 4px 8px;
+      font-family: var(--sans); font-size: 12.5px; font-weight: 700;
+      letter-spacing: 0.7px; text-transform: uppercase; cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--ivory); background: rgba(207,167,90,0.06); }
+    .tab-btn.active { color: var(--brass-bright); border-bottom-color: var(--brass); background: rgba(207,167,90,0.08); }
+
+    .tab-pane { display: none; flex: 1; overflow-y: auto; padding: 13px 14px; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
+    .tab-pane::-webkit-scrollbar { width: 5px; }
+    .tab-pane::-webkit-scrollbar-thumb { background: rgba(207,167,90,0.28); border-radius: 2px; }
+
+    .sec-label {
+      font-family: var(--sans); font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--brass); margin-bottom: 7px;
+      padding-bottom: 4px; border-bottom: 1px solid var(--brass-faint);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Layer Rows */
+    .cat-list { display: flex; flex-direction: column; gap: 4px; }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 9px; border-radius: 3px; background: rgba(255,255,255,0.025);
+      font-size: 13px; cursor: pointer; border: 1px solid transparent;
+    }
+    .toggle-row:hover { background: var(--hull-hover); border-color: var(--brass-faint); }
+    .toggle-left { display: flex; align-items: center; gap: 9px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-loc { background: var(--teal); }
+    .dot-disc { background: var(--gold); }
+    .dot-wand { background: var(--amethyst); }
+    .dot-enemy { background: var(--crimson); }
+    .dot-npc { background: var(--sage); }
+    .dot-fish { background: var(--cerulean); }
+    .dot-cloud { background: #c5d9ee; }
+    .dot-moon { background: var(--brass-bright); }
+    .dot-reg { background: #a894d4; }
+    .dot-grid { background: #7489a3; }
+
+    .count-pill {
+      font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 2px;
+      background: rgba(207,167,90,0.12); color: var(--brass-bright);
+      border: 1px solid var(--brass-faint); margin-right: 5px;
+    }
+    input[type="checkbox"] { accent-color: var(--brass); cursor: pointer; width: 14px; height: 14px; }
+
+    /* Segmented Instrument Controls */
+    .seg-bar { display: grid; gap: 4px; }
+    .seg-4 { grid-template-columns: repeat(4, 1fr); }
+    .seg-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-btn {
+      background: var(--hull-deep); color: var(--muted);
+      border: 1px solid rgba(207,167,90,0.2); border-radius: 3px;
+      padding: 6px 4px; font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: all 0.12s ease; text-align: center;
+    }
+    .seg-btn:hover { color: var(--ivory); border-color: var(--brass); }
+    .seg-btn.active { background: rgba(207,167,90,0.22); color: var(--brass-bright); border-color: var(--brass); font-weight: 600; }
+
+    /* Accordion Parent Categories */
+    .acc-group {
+      border: 1px solid rgba(207,167,90,0.2); border-radius: 3px;
+      background: rgba(6, 13, 25, 0.55); overflow: hidden; margin-bottom: 6px;
+    }
+    .acc-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; cursor: pointer; font-size: 13.5px; font-weight: 600;
+      transition: background 0.12s ease;
+    }
+    .acc-header:hover { background: var(--hull-hover); }
+    .acc-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+    .acc-arrow { font-size: 10px; color: var(--brass); transition: transform 0.15s ease; width: 12px; text-align: center; }
+    .acc-group.open .acc-arrow { transform: rotate(90deg); color: var(--brass-bright); }
+    .acc-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .mini-link {
+      background: none; border: none; color: var(--brass-bright); cursor: pointer;
+      font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 0 3px; text-transform: none; letter-spacing: 0;
+    }
+    .mini-link:hover { color: #fff; text-decoration: underline; }
+    .solo-btn {
+      display: none; background: rgba(207,167,90,0.18); color: var(--brass-bright);
+      border: 1px solid var(--brass-dim); border-radius: 2px;
+      font-size: 10.5px; font-weight: 600; padding: 1px 6px; cursor: pointer; margin-right: 2px;
+    }
+    .acc-header:hover .solo-btn { display: inline-block; }
+    .solo-btn:hover { background: var(--brass); color: #091322; }
+    .acc-body { display: none; padding: 4px 6px 6px; border-top: 1px solid var(--brass-faint); flex-direction: column; gap: 2px; }
+    .acc-group.open .acc-body { display: flex; }
+
+    /* POI Rows */
+    .res-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 8px; border-radius: 2px; background: transparent;
+      font-size: 13px; cursor: pointer; border: 1px solid transparent;
+    }
+    .res-item:hover { background: var(--hull-hover); border-color: var(--brass-dim); }
+    .res-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
+    .res-sub { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+    .ver-badge { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 2px; flex-shrink: 0; }
+    .ver-gc { background: rgba(168, 120, 215, 0.22); color: #dfc4f7; border: 1px solid rgba(168, 120, 215, 0.5); }
+    .wand-pill { font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 2px; background: rgba(200,125,224,0.16); color: #e8c2f5; border: 1px solid rgba(200,125,224,0.36); flex-shrink: 0; }
+
+    /* Regions & World Changes */
+    .btn-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    button.ui-btn {
+      background: var(--hull-deep); color: var(--ivory);
+      border: 1px solid rgba(207,167,90,0.28); border-radius: 3px;
+      padding: 7px 9px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all 0.13s ease; text-align: center;
+    }
+    button.ui-btn:hover { background: var(--hull-hover); border-color: var(--brass-bright); color: #fff; }
+    button.ui-btn.active { background: rgba(207,167,90,0.24); border-color: var(--brass-bright); color: var(--brass-bright); font-weight: 600; }
+
+    .wc-row {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 6px;
+      font-size: 13px; background: rgba(6, 13, 25, 0.5); padding: 6px 9px;
+      border-radius: 3px; border: 1px solid var(--brass-faint);
+    }
+    .wc-lbl { flex: 1; cursor: pointer; color: var(--ivory); font-weight: 500; }
+    .wc-lbl:hover { color: var(--brass-bright); }
+    .wc-row select {
+      width: 148px; background: #07101f; color: var(--ivory);
+      border: 1px solid rgba(207,167,90,0.32); border-radius: 3px;
+      padding: 5px 7px; font-size: 12px; outline: none; cursor: pointer;
+    }
+    .wc-row select:focus { border-color: var(--brass-bright); }
+    .wc-row select option { background: #0b1628; color: var(--ivory); }
+
+    /* Info Card (Top-Right) */
+    #info-card {
+      position: fixed; top: 12px; right: 12px; width: 320px; z-index: 25;
+      background: var(--hull); border: 1px solid var(--brass); border-radius: 4px;
+      padding: 16px 17px;
+      box-shadow: inset 0 0 0 1px var(--brass-faint), 0 14px 40px rgba(0,0,0,0.58);
+      display: none;
+    }
+    #info-close {
+      position: absolute; top: 9px; right: 12px; background: none; border: none;
+      color: var(--muted); cursor: pointer; font-size: 20px;
+    }
+    #info-close:hover { color: var(--brass-bright); }
+    #info-title {
+      margin: 0 0 10px; font-family: var(--sans); font-size: 17.5px; font-weight: 700;
+      letter-spacing: 0.1px; color: var(--brass-bright);
+      display: flex; align-items: center; gap: 8px; padding-right: 22px;
+    }
+    .info-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+    .info-chip {
+      font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 2px;
+      background: rgba(207,167,90,0.12); color: var(--ivory); border: 1px solid var(--brass-dim);
+    }
+    #info-notes {
+      font-size: 13.5px; line-height: 1.55; color: #e2dac9;
+      background: var(--hull-deep); border-left: 2px solid var(--brass);
+      padding: 9px 11px; margin-bottom: 10px; display: none;
+    }
+    #info-desc {
+      font-size: 13.5px; line-height: 1.58; color: var(--ivory);
+      background: var(--hull-deep); border: 1px solid var(--brass-faint);
+      border-left: 2px solid var(--brass); border-radius: 2px;
+      padding: 10px 12px; margin-bottom: 10px; display: none; user-select: text;
+      white-space: pre-line;
+    }
+    #info-sell {
+      display: none; justify-content: space-between; align-items: center;
+      font-size: 13px; padding: 7px 11px; margin-bottom: 12px; border-radius: 2px;
+      background: rgba(207, 167, 90, 0.12); border: 1px solid var(--brass-dim);
+    }
+    #info-sell .sell-lbl { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; }
+    #info-sell .sell-val { color: var(--brass-bright); font-weight: 700; font-size: 14px; }
+    .info-actions { display: flex; gap: 6px; }
+    .info-actions button { flex: 1; font-size: 12.5px; padding: 7px 8px; }
+
+    /* Bottom-Center Brass Compass & View Bar */
+    #cam-bar {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 20;
+      display: flex; align-items: center; gap: 5px;
+      background: var(--hull); border: 1px solid var(--brass-dim); border-radius: 4px;
+      padding: 5px 8px;
+      box-shadow: inset 0 0 0 1px var(--brass-faint), 0 8px 28px rgba(0,0,0,0.52);
+    }
+    #cam-bar button { padding: 6px 13px; font-size: 12.5px; font-family: var(--sans); font-weight: 600; letter-spacing: 0.3px; }
+    .cam-sep { width: 1px; height: 22px; background: var(--brass-dim); margin: 0 2px; }
+    #compass {
+      width: 32px; height: 32px; border-radius: 50% !important; padding: 0 !important;
+      font-family: var(--sans); font-weight: 700; color: var(--brass-bright) !important;
+      border-color: var(--brass) !important;
+    }
+
+    #nav-hint {
+      position: fixed; bottom: 14px; right: 14px; z-index: 15;
+      background: rgba(10, 19, 34, 0.84); border: 1px solid var(--brass-faint);
+      border-radius: 3px; padding: 6px 11px; font-size: 11.5px; color: var(--muted);
+    }
+    @media (max-width: 900px) { #nav-hint { display: none; } }
+    @media (max-width: 768px) {
+      #sidebar { width: calc(100vw - 24px); max-width: 340px; }
+      #toggle-sidebar { left: 12px; }
+      #sidebar:not(.collapsed) + #toggle-sidebar { left: auto; right: 12px; }
+      #info-card { top: auto; right: 12px; left: 12px; bottom: 64px; width: auto; padding: 12px 14px; }
+      #cam-bar { bottom: 10px; padding: 4px 6px; gap: 4px; }
+      #cam-bar button { padding: 5px 8px; font-size: 10.5px; }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="loader-bar"><div id="loader-fill"></div></div>
+  <div id="loading-pill"><span class="spin-dot"></span><span id="loading-pill-text">Loading map… 0%</span></div>
+  <div id="canvas-wrap"></div>
+  <div id="labels-layer"></div>
+
+  <!-- Left Player Navigation Sidebar -->
+  <aside id="sidebar">
+    <div class="sb-top">
+      <div class="sb-brand">
+        <span class="sb-title">Skies of Arcadia Interactive Map</span>
+        <span id="load-status">Loading...</span>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Search locations, discoveries, ships..." autocomplete="off" />
+        <button id="search-clear" title="Clear search">×</button>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="explore">Explore</button>
+      <button class="tab-btn" data-tab="world">World</button>
+      <button class="tab-btn" data-tab="layers">Layers</button>
+    </div>
+
+    <!-- TAB 1: EXPLORE (Filters + Parent Category Accordions) -->
+    <div class="tab-pane active" id="tab-explore">
+      <div>
+        <div class="sec-label"><span>Sky Altitude</span></div>
+        <div class="seg-bar seg-4" id="alt-bar">
+          <button class="seg-btn active" data-alt="all">All</button>
+          <button class="seg-btn" data-alt="upper">Upper</button>
+          <button class="seg-btn" data-alt="mid">Mid</button>
+          <button class="seg-btn" data-alt="lower">Lower</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-label"><span>Game Version</span></div>
+        <div class="seg-bar seg-3" id="ver-bar">
+          <button class="seg-btn active" data-ver="all">All</button>
+          <button class="seg-btn" data-ver="orig">DC &amp; GC</button>
+          <button class="seg-btn" data-ver="legends">Legends Only</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-label">
+          <span>Categories</span>
+          <span>
+            <button class="mini-link" id="btn-cats-all">All</button>·<button class="mini-link" id="btn-cats-none">None</button>
+            <span id="results-count" style="color:var(--accent);margin-left:5px;">0</span>
+          </span>
+        </div>
+        <div id="category-accordions"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: WORLD (Quick-Fly Regions + Per-Landmark Story Changes) -->
+    <div class="tab-pane" id="tab-world">
+      <div>
+        <div class="sec-label"><span>Fly to Region</span></div>
+        <div class="btn-grid-2" id="region-btns"></div>
+      </div>
+
+      <div>
+        <div class="sec-label">
+          <span>World Changes (Click Name to Fly)</span>
+          <span>
+            <button class="mini-link" id="btn-endgame-world" title="Set all endgame world states (Soltis Risen, Sky Rifts cleared, Allied Fleet)">Endgame</button>·<button class="mini-link" id="btn-reset-world">Reset All</button>
+          </span>
+        </div>
+        <div id="world-changes-list"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: LAYERS (Visual & Atmosphere Toggles) -->
+    <div class="tab-pane" id="tab-layers">
+      <div>
+        <div class="sec-label"><span>Sky &amp; Atmosphere</span></div>
+        <div class="cat-list">
+          <label class="toggle-row">
+            <span class="toggle-left"><span class="dot dot-moon"></span>The 6 Moons</span>
+            <input type="checkbox" id="chk-moons" checked />
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-left"><span class="dot dot-fish"></span>Sky Fish &amp; Wildlife</span>
+            <input type="checkbox" id="chk-fish" checked />
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-left"><span class="dot dot-cloud"></span>Sky Rifts</span>
+            <input type="checkbox" id="chk-rifts" checked />
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-left"><span class="dot dot-cloud"></span>Cloud Sea Floor</span>
+            <input type="checkbox" id="chk-clouds" checked />
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-left"><span class="dot dot-cloud" style="background:#e6f4ff;"></span>Upper Cloud Deck (Y +150)</span>
+            <input type="checkbox" id="chk-cloud-upper" />
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-left"><span class="dot dot-cloud" style="background:#7db9f5;"></span>Lower Cloud Deck (Y -150)</span>
+            <input type="checkbox" id="chk-cloud-lower" />
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-label"><span>Map Overlays</span></div>
+        <div class="cat-list">
+          <label class="toggle-row">
+            <span class="toggle-left"><span class="dot dot-wand"></span>Show All Patrol Routes</span>
+            <input type="checkbox" id="chk-all-paths" />
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-left"><span class="dot dot-reg"></span>Region Territories</span>
+            <input type="checkbox" id="chk-regions" />
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-left"><span class="dot dot-grid"></span>Coordinate Grid</span>
+            <input type="checkbox" id="chk-grid" />
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-left"><span class="dot" style="background:#fff;"></span>Map Name Labels</span>
+            <input type="checkbox" id="chk-labels" checked />
+          </label>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <button id="toggle-sidebar" title="Toggle Sidebar">☰</button>
+
+  <!-- Clean Player Info Card (Top-Right) -->
+  <div id="info-card">
+    <button id="info-close" title="Close">×</button>
+    <h2 id="info-title"></h2>
+    <div class="info-tags" id="info-tags"></div>
+    <div id="info-desc"></div>
+    <div id="info-sell"><span class="sell-lbl">Sells for</span><span class="sell-val" id="info-sell-val"></span></div>
+    <div id="info-notes"></div>
+    <div class="info-actions">
+      <button class="ui-btn" id="btn-zoom-model">Zoom In</button>
+      <button class="ui-btn" id="btn-view-loop" style="display:none;">Patrol Route</button>
+      <button class="ui-btn" id="btn-copy-link" title="Copy shareable link">Copy Link</button>
+    </div>
+  </div>
+
+  <!-- Floating Bottom-Center Camera Bar -->
+  <div id="cam-bar">
+    <button class="ui-btn" id="btn-top" data-cam="top">Top-Down</button>
+    <button class="ui-btn active" id="btn-3d" data-cam="3d">3D View</button>
+    <button class="ui-btn" id="btn-reset" data-cam="full">Full World</button>
+    <div class="cam-sep"></div>
+    <button class="ui-btn" id="compass" title="Align North">N</button>
+  </div>
+
+  <div id="nav-hint">Drag: Rotate · Right-Drag: Pan · Scroll: Zoom · WASD/QE: Fly · /: Search · R: Reset</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // ---------------- Scene & Camera (North = +Z Up) ----------------
+    const wrap = document.getElementById('canvas-wrap');
+    const labelsLayer = document.getElementById('labels-layer');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0d234a);
+    scene.fog = new THREE.FogExp2(0x3a78c4, 0.000018);
+
+    // Infinite Gradient Sky Dome (follows camera position so it is NEVER clipped by far plane!)
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(55000, 32, 24),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        fog: false,
+        uniforms: {
+          topColor:     { value: new THREE.Color(0x2878e2) }, // Bright Arcadia Upper Sky
+          horizonColor: { value: new THREE.Color(0x82c8fc) }, // Airy sunlit horizon
+          bottomColor:  { value: new THREE.Color(0x07152e) }, // Deep Lower Sky abyss
+        },
+        vertexShader: `
+          varying vec3 vDir;
+          void main() {
+            vDir = normalize(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 topColor;
+          uniform vec3 horizonColor;
+          uniform vec3 bottomColor;
+          varying vec3 vDir;
+          void main() {
+            float h = vDir.y;
+            vec3 col = h >= 0.0
+              ? mix(horizonColor, topColor, pow(h, 0.5))
+              : mix(horizonColor, bottomColor, pow(-h, 0.35));
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      })
+    );
+    skyDome.frustumCulled = false;
+    scene.add(skyDome);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 15, 110000);
+    camera.position.set(0, 12800, -11800);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxDistance = 36000;
+    controls.minDistance = 90;
+    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.target.set(0, 0, 0);
+
+    scene.add(new THREE.HemisphereLight(0xdcf0ff, 0x385678, 1.38));
+    const sun = new THREE.DirectionalLight(0xfff5dc, 1.3);
+    sun.position.set(-7000, 12000, -5000);
+    scene.add(sun);
+
+    // ---------------- Atmosphere & Cloud Sea Floor ----------------
+    // Procedural billowing semi-transparent cloud texture (no hard square slab beneath it!)
+    function makeCloudTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 512, 512);
+      // Soft overlapping cloud puffs (tiled seamlessly across edges)
+      let seed = 42;
+      const rand = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+      for (let i = 0; i < 85; i++) {
+        const x = rand() * 512, y = rand() * 512, r = 40 + rand() * 85;
+        const alpha = 0.06 + rand() * 0.11;
+        for (const ox of [-512, 0, 512]) {
+          for (const oy of [-512, 0, 512]) {
+            const g = ctx.createRadialGradient(x + ox, y + oy, r * 0.12, x + ox, y + oy, r);
+            g.addColorStop(0, `rgba(225, 242, 255, ${alpha})`);
+            g.addColorStop(0.55, `rgba(170, 212, 250, ${alpha * 0.55})`);
+            g.addColorStop(1, 'rgba(130, 185, 245, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(x + ox, y + oy, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(6, 6);
+      return tex;
+    }
+
+    const cloudTex = makeCloudTexture();
+    // Circular cloud sea disc that softly fades into the horizon with zero hard square edges
+    const cloudPlane = new THREE.Mesh(
+      new THREE.CircleGeometry(18000, 64),
+      new THREE.MeshBasicMaterial({ map: cloudTex, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false })
+    );
+    cloudPlane.rotation.x = -Math.PI / 2;
+    cloudPlane.position.y = -320;
+    scene.add(cloudPlane);
+
+    const upperCloudDeck = new THREE.Mesh(
+      new THREE.PlaneGeometry(19000, 17000),
+      new THREE.MeshBasicMaterial({ color: 0xeaf6ff, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })
+    );
+    upperCloudDeck.rotation.x = -Math.PI / 2;
+    upperCloudDeck.position.y = 150;
+    upperCloudDeck.visible = false;
+    scene.add(upperCloudDeck);
+
+    const lowerCloudDeck = new THREE.Mesh(
+      new THREE.PlaneGeometry(19000, 17000),
+      new THREE.MeshBasicMaterial({ color: 0x7cb9f2, transparent: true, opacity: 0.20, side: THREE.DoubleSide, depthWrite: false })
+    );
+    lowerCloudDeck.rotation.x = -Math.PI / 2;
+    lowerCloudDeck.position.y = -150;
+    lowerCloudDeck.visible = false;
+    scene.add(lowerCloudDeck);
+
+    const regionPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(16800, 14400),
+      new THREE.MeshBasicMaterial({
+        map: new THREE.TextureLoader().load('data/regions_overlay.png'),
+        transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false
+      })
+    );
+    regionPlane.rotation.x = -Math.PI / 2;
+    regionPlane.scale.x = -1;
+    regionPlane.position.y = -290;
+    regionPlane.visible = false;
+    scene.add(regionPlane);
+
+    const gridHelper = new THREE.GridHelper(18000, 18, 0xaad4ff, 0x699fd9);
+    gridHelper.position.y = -315;
+    gridHelper.material.opacity = 0.22;
+    gridHelper.material.transparent = true;
+    gridHelper.visible = false;
+    scene.add(gridHelper);
+
+    // Exact 6 Moons from fldMoon2 in a099a.mld + subtle Moon Labels
+    const moonsGroup = new THREE.Group();
+    const moonLabelElems = [];
+    const moonDefs = [
+      { name: 'Green Moon',  color: 0x4be37a, emissive: 0x147d38, css: '#6ef09a', pos: [ 6500, 3200,  1800], r: 280 },
+      { name: 'Red Moon',    color: 0xff5a4a, emissive: 0xa81c10, css: '#ff8a80', pos: [-3100, 3200,  2400], r: 280 },
+      { name: 'Blue Moon',   color: 0x4da6ff, emissive: 0x1055a8, css: '#80c4ff', pos: [-6900, 3200,  3000], r: 280 },
+      { name: 'Purple Moon', color: 0xb870ff, emissive: 0x5c1fa8, css: '#d2a3ff', pos: [ 3200, 3200, -5401], r: 280 },
+      { name: 'Yellow Moon', color: 0xffd94a, emissive: 0xb58900, css: '#ffe580', pos: [ -600, 3200,  5800], r: 280 },
+      { name: 'Silver Moon', color: 0xe6f0ff, emissive: 0x8aa0bf, css: '#eef6ff', pos: [ 1800, 3200,   600], r: 280 },
+    ];
+    for (const md of moonDefs) {
+      const mMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(md.r, 24, 24),
+        new THREE.MeshStandardMaterial({ color: md.color, emissive: md.emissive, emissiveIntensity: 0.7, roughness: 0.6 })
+      );
+      mMesh.position.set(...md.pos);
+      const halo = new THREE.Mesh(
+        new THREE.SphereGeometry(md.r * 1.28, 20, 20),
+        new THREE.MeshBasicMaterial({ color: md.color, transparent: true, opacity: 0.16, depthWrite: false })
+      );
+      halo.position.set(...md.pos);
+      moonsGroup.add(mMesh, halo);
+
+      const ml = document.createElement('div');
+      ml.className = 'moon-label';
+      ml.style.borderColor = md.css;
+      ml.style.color = md.css;
+      ml.textContent = md.name;
+      labelsLayer.appendChild(ml);
+      moonLabelElems.push({ el: ml, pos: new THREE.Vector3(md.pos[0], md.pos[1] + md.r + 80, md.pos[2]) });
+    }
+    scene.add(moonsGroup);
+
+    // Stylized Region Titles (visible when Region Territories overlay is checked)
+    const regionLabelElems = [];
+    const regionTitleDefs = [
+      { name: 'MID OCEAN',           pos: [ 1739, -220,   557] },
+      { name: 'SOUTH OCEAN',         pos: [ 2000, -220, -1965] },
+      { name: 'NORTH OCEAN',         pos: [ 4000, -220,  4600] },
+      { name: 'NORTH DANNEL STRAIT', pos: [-2150, -220,  3347] },
+      { name: 'VALUA',               pos: [  540, -220,  5050] },
+      { name: 'NASR',                pos: [-3100, -220,  2400] },
+      { name: "IXA'TAKA",            pos: [ 6500, -220,  1800] },
+      { name: 'YAFUTOMA',            pos: [-7000, -220,  4000] },
+      { name: 'LANDS OF ICE',        pos: [ 3200, -220, -5401] },
+      { name: 'DARK RIFT',           pos: [-3700, -220, -2600] },
+    ];
+    for (const rt of regionTitleDefs) {
+      const rl = document.createElement('div');
+      rl.className = 'region-label';
+      rl.textContent = rt.name;
+      rl.style.display = 'none';
+      labelsLayer.appendChild(rl);
+      regionLabelElems.push({ el: rl, pos: new THREE.Vector3(...rt.pos) });
+    }
+
+    // ---------------- Camera Fly-To & WASD Flight ----------------
+    let flyAnim = null;
+    function flyTo(targetPos, camPos, duration = 680) {
+      flyAnim = {
+        start: performance.now(), duration,
+        fromTarget: controls.target.clone(), toTarget: targetPos.clone(),
+        fromCam: camera.position.clone(), toCam: camPos.clone(),
+      };
+    }
+    function setActiveCamBtn(mode) {
+      document.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('active', b.dataset.cam === mode));
+    }
+
+    const keysDown = new Set();
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'SELECT') {
+        if (e.key === 'Escape') document.activeElement.blur();
+        return;
+      }
+      if (e.key === '/') {
+        e.preventDefault();
+        document.getElementById('sidebar').classList.remove('collapsed');
+        document.getElementById('search-input').focus();
+        return;
+      }
+      if (e.key.toLowerCase() === 'r') {
+        setActiveCamBtn('full');
+        flyTo(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 12800, -11800));
+        return;
+      }
+      if (e.key === 'Escape') closeInfoCard();
+      keysDown.add(e.key.toLowerCase());
+    });
+    window.addEventListener('keyup', (e) => keysDown.delete(e.key.toLowerCase()));
+
+    // Auto-collapse sidebar on mobile/tablet screens
+    if (window.innerWidth <= 768) {
+      document.getElementById('sidebar').classList.add('collapsed');
+    }
+
+    // ---------------- Model Loader & World Changes ----------------
+    const loader = new GLTFLoader();
+    const loadedTiles = new Map();
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    let wanderingModelGroup = null;
+    let staticDiscModelGroup = null;
+    let enemyShipModelGroup = null;
+    let npcShipModelGroup = null;
+    let skyFishModelGroup = null;
+    let skyRiftsModelGroup = null;
+    let soltisFleetModelGroup = null;
+    let soltisRisen = false;
+
+    function loadTileGLB(tileId, visible = true) {
+      return new Promise((resolve) => {
+        if (loadedTiles.has(tileId)) {
+          loadedTiles.get(tileId).visible = visible;
+          resolve(loadedTiles.get(tileId));
+          return;
+        }
+        loader.load(`models/${tileId}.glb`, (gltf) => {
+          const root = gltf.scene;
+          root.name = tileId;
+          root.visible = visible;
+          root.traverse((obj) => {
+            if (obj.isMesh && obj.material) {
+              obj.material.side = THREE.DoubleSide;
+              if (obj.material.transparent) obj.material.depthWrite = false;
+            }
+          });
+          worldGroup.add(root);
+          loadedTiles.set(tileId, root);
+          resolve(root);
+        }, undefined, () => resolve(null));
+      });
+    }
+
+    const worldChangesConfig = [
+      { grid: 'fiel22', label: 'Pirate Isle',    focus: [1609, 11, -793],   opts: [['fiel22a','Default'], ['fiel22b','Bombarded']] },
+      { grid: 'fiel32', label: 'Vortex',         focus: [1739, -168, 557],  opts: [['fiel32a','Default'], ['fiel32d','Dangral Island Built'], ['fiel32f','Soltis Risen']] },
+      { grid: 'fiel43', label: 'Grand Fortress', focus: [0, 0, 3655],       opts: [['fiel43a','Default'], ['fiel43b','Damaged'], ['fiel43e','Ruined']] },
+      { grid: 'fiel44', label: 'Nasrad',         focus: [-3264, 8, 3652],   opts: [['fiel44a','Default'], ['fiel44b','Bombarded']] },
+      { grid: 'fiel53', label: 'Valua',          focus: [463, -40, 4716],   opts: [['fiel53a','Default'], ['fiel53b','Ruined']] },
+      { grid: 'fiel54', label: 'Maw of Tartas',  focus: [-1344, 9, 6173],   opts: [['fiel54a','Default'], ['fiel54b','Destroyed']] },
+      { grid: 'fiel55', label: 'Crescent Isle',  focus: [-3946, 0, 5496],   opts: [['fiel55a','Wilderness'], ['fiel55b','First Base'], ['fiel55c','Yafutoman Style'], ['fiel55d','Destroyed Base'], ['fiel55e','Destroyed Yafutoman Style']] },
+    ];
+
+    async function setGridVariant(grid, activeId) {
+      for (const [tid, grp] of loadedTiles.entries()) {
+        if (tid.startsWith(grid)) grp.visible = (tid === activeId);
+      }
+      await loadTileGLB(activeId, true);
+      if (grid === 'fiel32') {
+        soltisRisen = (activeId === 'fiel32f');
+        if (skyRiftsModelGroup) skyRiftsModelGroup.visible = !soltisRisen;
+        const chkRifts = document.getElementById('chk-rifts');
+        if (chkRifts) chkRifts.checked = !soltisRisen;
+        if (selectedMarker && getTag(selectedMarker).soltis_only && !soltisRisen) {
+          closeInfoCard();
+        }
+        applyAllFilters();
+      }
+    }
+
+    function buildWorldChangesUI() {
+      const wrapWc = document.getElementById('world-changes-list');
+      wrapWc.innerHTML = '';
+      for (const cfg of worldChangesConfig) {
+        const row = document.createElement('div');
+        row.className = 'wc-row';
+        const lbl = document.createElement('span');
+        lbl.className = 'wc-lbl';
+        lbl.textContent = cfg.label;
+        lbl.title = `Fly to ${cfg.label}`;
+        lbl.onclick = () => {
+          const [fx, fy, fz] = cfg.focus;
+          flyTo(new THREE.Vector3(fx, fy, fz), new THREE.Vector3(fx - 650, 1450, fz - 1500));
+        };
+        const sel = document.createElement('select');
+        for (const [val, txt] of cfg.opts) {
+          const o = document.createElement('option');
+          o.value = val; o.textContent = txt;
+          sel.appendChild(o);
+        }
+        sel.onchange = () => setGridVariant(cfg.grid, sel.value);
+        row.append(lbl, sel);
+        wrapWc.appendChild(row);
+      }
+    }
+
+    const regions = [
+      { name: 'Mid Ocean',    pos: [ 1739, 0,   557] }, // Directly above The Vortex
+      { name: 'Valua',        pos: [  540, 0,  5050] }, // Directly above Flying Flail / Imperial Palace
+      { name: 'Nasr',         pos: [-3100, 0,  2400] }, // Directly beneath the Red Moon
+      { name: "Ixa'taka",     pos: [ 6500, 0,  1800] }, // Directly beneath the Green Moon
+      { name: 'Yafutoma',     tile: 'fiel46a' },
+      { name: 'Lands of Ice', pos: [ 3200, 0, -5401] }, // Directly beneath the Purple Moon
+      { name: 'Dark Rift',    tile: 'fiel14a' },
+    ];
+
+    function buildRegionButtons(tilesMeta) {
+      const byId = Object.fromEntries(tilesMeta.map(t => [t.id, t]));
+      const wrapBtn = document.getElementById('region-btns');
+      wrapBtn.innerHTML = '';
+      for (const r of regions) {
+        let cx, cz;
+        if (r.pos) {
+          [cx, , cz] = r.pos;
+        } else {
+          const meta = byId[r.tile];
+          if (!meta || !meta.bbox) continue;
+          cx = (meta.bbox.min[0] + meta.bbox.max[0]) / 2;
+          cz = (meta.bbox.min[2] + meta.bbox.max[2]) / 2;
+        }
+        const btn = document.createElement('button');
+        btn.className = 'ui-btn';
+        btn.textContent = r.name;
+        btn.onclick = () => flyTo(new THREE.Vector3(cx, 0, cz), new THREE.Vector3(cx - 850, 2200, cz - 1850));
+        wrapBtn.appendChild(btn);
+      }
+    }
+
+    // ---------------- Markers, Patrol Routes & Filters ----------------
+    const locGroup = new THREE.Group();
+    const discGroup = new THREE.Group();
+    const wandGroup = new THREE.Group();
+    const enemyGroup = new THREE.Group();
+    const npcGroup = new THREE.Group();
+    const activePathGroup = new THREE.Group();
+    const allPathsGroup = new THREE.Group();
+    allPathsGroup.visible = false;
+    scene.add(locGroup, discGroup, wandGroup, enemyGroup, npcGroup, activePathGroup, allPathsGroup);
+
+    const pinMeshes = [];
+    const labelElems = new Map();
+    let allMarkers = [];
+    let locationTags = {};
+    let wanderingPaths = {};
+    let selectedMarker = null;
+    let activePathAnim = null;
+
+    let activeAlt = 'all';
+    let activeVer = 'all';
+    let searchQuery = '';
+
+    const PARENT_CATS = [
+      { id: 'locations',      label: 'Locations & Ports',      dot: 'dot-loc' },
+      { id: 'discoveries',    label: 'Discoveries',            dot: 'dot-disc' },
+      { id: 'giant_monsters', label: 'Giant Monsters',         dot: 'dot-enemy' },
+      { id: 'boss_bounties',  label: 'Boss & Bounty Battles',  dot: 'dot-enemy' },
+      { id: 'enemy_fleets',   label: 'Enemy Fleets',           dot: 'dot-enemy' },
+      { id: 'npc_ships',      label: 'Merchant & NPC Ships',   dot: 'dot-npc' },
+      { id: 'sky_fish',       label: 'Sky Fish',               dot: 'dot-fish' },
+    ];
+    const parentEnabled = Object.fromEntries(PARENT_CATS.map(c => [c.id, true]));
+    const parentOpen = { locations: true, discoveries: false, giant_monsters: false, boss_bounties: false, enemy_fleets: false, npc_ships: false, sky_fish: false };
+
+    function markerKey(m) { return `${m.type}_${m.obj_id}_${m.tile}`; }
+    function getTag(m) { return locationTags[markerKey(m)] || {}; }
+
+    function getParentCat(m) {
+      if (m.type === 'location') return 'locations';
+      if (m.type === 'discovery' || m.type === 'wandering') return 'discoveries';
+      if (m.type === 'npc_ship') return 'npc_ships';
+      if (m.type === 'sky_fish') return 'sky_fish';
+      const cat = getTag(m).category || '';
+      if (cat === 'giant_monster') return 'giant_monsters';
+      if (cat === 'bounty_boss' || cat === 'story_boss') return 'boss_bounties';
+      return 'enemy_fleets';
+    }
+
+    function parseJournalNum(m) {
+      if (m.type !== 'discovery' && m.type !== 'wandering') return null;
+      const match = (getTag(m).notes || '').match(/^\s*(\d+)\b/);
+      return match ? parseInt(match[1], 10) : null;
+    }
+
+    function isLegendsExclusive(m) {
+      const tag = getTag(m);
+      if (tag.legends_exclusive) return true;
+      const jNum = parseJournalNum(m);
+      return jNum !== null && jNum >= 65;
+    }
+
+    function getSkyBand(m) {
+      const notes = (getTag(m).notes || '').toLowerCase();
+      if (notes.includes('upper sky')) return 'upper';
+      if (notes.includes('lower sky') || notes.includes('deep sky')) return 'lower';
+      if (notes.includes('mid sky')) return 'mid';
+      if (m.y > 90) return 'upper';
+      if (m.y < -90) return 'lower';
+      return 'mid';
+    }
+
+    function cleanNotesText(m) {
+      let n = (getTag(m).notes || '').trim();
+      n = n.replace(/^\d+\.\s*/, '');
+      n = n.replace(/\b(in)?visible\.?\s*/gi, '');
+      n = n.replace(/\b(upper|mid|lower|deep)\s+sky\.?\s*/gi, '');
+      n = n.replace(/\bgamecube\s+only\.?\s*/gi, '');
+      n = n.replace(/\s*\(fiel[0-9a-z]+\)\.?/gi, '');
+      return n.replace(/^[\s.,;:-]+|[\s.,;:-]+$/g, '').trim();
+    }
+
+    function markerMatchesFilters(m) {
+      const tag = getTag(m);
+      if (tag.soltis_only && !soltisRisen) return false;
+      const pcat = getParentCat(m);
+      if (!parentEnabled[pcat]) return false;
+      if (activeAlt !== 'all' && getSkyBand(m) !== activeAlt) return false;
+      const leg = isLegendsExclusive(m);
+      if (activeVer === 'legends' && !leg) return false;
+      if (activeVer === 'orig' && leg) return false;
+      if (searchQuery) {
+        const hay = `${tag.name || ''} ${tag.notes || ''} ${tag.description || ''} ${pcat} ${m.type}`.toLowerCase();
+        if (!hay.includes(searchQuery)) return false;
+      }
+      return true;
+    }
+
+    function sync3DLayerModels() {
+      if (staticDiscModelGroup) staticDiscModelGroup.visible = parentEnabled.discoveries;
+      if (wanderingModelGroup) wanderingModelGroup.visible = parentEnabled.discoveries;
+      if (enemyShipModelGroup) {
+        enemyShipModelGroup.visible = parentEnabled.giant_monsters || parentEnabled.boss_bounties || parentEnabled.enemy_fleets;
+      }
+      if (npcShipModelGroup) npcShipModelGroup.visible = parentEnabled.npc_ships;
+      if (soltisFleetModelGroup) soltisFleetModelGroup.visible = soltisRisen && parentEnabled.npc_ships;
+      if (skyFishModelGroup) skyFishModelGroup.visible = parentEnabled.sky_fish && document.getElementById('chk-fish').checked;
+    }
+
+    function applyAllFilters() {
+      sync3DLayerModels();
+      for (const mesh of pinMeshes) {
+        const show = markerMatchesFilters(mesh.userData);
+        mesh.visible = show;
+        if (mesh.userData._stem) mesh.userData._stem.visible = show;
+      }
+      renderCategoryAccordions();
+    }
+
+    // Patrol Routes
+    function buildAllPatrolPaths() {
+      allPathsGroup.clear();
+      const mats = {
+        wandering:  new THREE.LineBasicMaterial({ color: 0xf472ff, transparent: true, opacity: 0.45 }),
+        enemy_ship: new THREE.LineBasicMaterial({ color: 0xff5c6c, transparent: true, opacity: 0.5 }),
+        npc_ship:   new THREE.LineBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.5 }),
+      };
+      for (const entry of Object.values(wanderingPaths)) {
+        if (!entry.waypoints || entry.waypoints.length < 2) continue;
+        const pts = entry.waypoints.map(([x, y, z]) => new THREE.Vector3(x, Math.max(y, -260), z));
+        if (pts.length >= 3) pts.push(pts[0].clone());
+        allPathsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mats[entry.type] || mats.wandering));
+      }
+    }
+
+    function showActivePath(m) {
+      activePathGroup.clear();
+      activePathAnim = null;
+      if (!m || !['wandering', 'enemy_ship', 'npc_ship'].includes(m.type)) return null;
+      const entry = wanderingPaths[markerKey(m)];
+      if (!entry || !entry.waypoints || entry.waypoints.length < 2) return null;
+
+      const colorHex = m.type === 'enemy_ship' ? 0xff4d5e : m.type === 'npc_ship' ? 0x34d399 : 0xff66ff;
+      const curve = new THREE.CatmullRomCurve3(
+        entry.waypoints.map(([x, y, z]) => new THREE.Vector3(x, Math.max(y, -260), z)),
+        entry.waypoints.length >= 3, 'catmullrom', 0.12
+      );
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(Math.max(64, entry.waypoints.length * 24)));
+      activePathGroup.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9 })));
+
+      // Sleek directional arrow pointing along the path in the same color with subtle opacity
+      const arrowGeo = new THREE.ConeGeometry(14, 38, 6);
+      arrowGeo.rotateX(Math.PI / 2); // Point tip along +Z so lookAt() aligns the tip forward!
+      const traveler = new THREE.Mesh(
+        arrowGeo,
+        new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.72, depthWrite: false })
+      );
+      activePathGroup.add(traveler);
+      activePathAnim = { curve, mesh: traveler, isLoop: entry.waypoints.length >= 3 };
+      return entry;
+    }
+
+    // Build 3D Pins & Floating Labels
+    const locGeo = new THREE.OctahedronGeometry(72, 0);
+    const locMat = new THREE.MeshStandardMaterial({ color: 0x3ef2d6, emissive: 0x10685c, roughness: 0.25 });
+    const discGeo = new THREE.SphereGeometry(52, 12, 12);
+    const discMat = new THREE.MeshStandardMaterial({ color: 0xffcb47, emissive: 0x8a5a00, roughness: 0.25 });
+    const wandGeo = new THREE.ConeGeometry(58, 120, 6);
+    const wandMat = new THREE.MeshStandardMaterial({ color: 0xf472ff, emissive: 0x7a1285, roughness: 0.25 });
+    const enemyGeo = new THREE.BoxGeometry(74, 74, 74);
+    const enemyMat = new THREE.MeshStandardMaterial({ color: 0xff5c6c, emissive: 0x8a1020, roughness: 0.25 });
+    const npcGeo = new THREE.CylinderGeometry(42, 42, 86, 6);
+    const npcMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x106e35, roughness: 0.25 });
+    const stemMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
+
+    function buildMarkers(markers) {
+      allMarkers = markers;
+      const groups = { location: locGroup, discovery: discGroup, wandering: wandGroup, enemy_ship: enemyGroup, npc_ship: npcGroup };
+      for (const m of markers) {
+        const name = getTag(m).name?.trim();
+        if (name) {
+          const baseY = Math.max(m.y, -280);
+          const topY = baseY + 115;
+          const stemLine = new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints([
+              new THREE.Vector3(m.x, baseY, m.z),
+              new THREE.Vector3(m.x, topY, m.z),
+            ]),
+            stemMat
+          );
+          m._stem = stemLine;
+          (groups[m.type] || discGroup).add(stemLine);
+
+          const el = document.createElement('div');
+          el.className = 'map-label' + (m.type === 'discovery' ? ' disc' : m.type === 'wandering' ? ' wand' : m.type === 'enemy_ship' ? ' enemy_ship' : m.type === 'npc_ship' ? ' npc_ship' : m.type === 'sky_fish' ? ' sky_fish' : '');
+          el.textContent = name;
+          el.onclick = () => selectMarker(m, true);
+          labelsLayer.appendChild(el);
+          labelElems.set(markerKey(m), { el, pos: new THREE.Vector3(m.x, topY, m.z), marker: m });
+        }
+      }
+      applyAllFilters();
+    }
+
+    // ---------------- Clean Player Info Card ----------------
+    function closeInfoCard() {
+      document.getElementById('info-card').style.display = 'none';
+      activePathGroup.clear();
+      activePathAnim = null;
+      selectedMarker = null;
+    }
+
+    function zoomToMarkerModel(m) {
+      const t = new THREE.Vector3(m.x, Math.max(m.y, -260), m.z);
+      const isLoc = m.type === 'location';
+      const c = isLoc
+        ? new THREE.Vector3(m.x - 420, Math.max(m.y, -200) + 880, m.z - 980)
+        : new THREE.Vector3(m.x - 160, Math.max(m.y, -260) + 210, m.z - 260);
+      flyTo(t, c);
+    }
+
+    function selectMarker(m, doFly = true) {
+      selectedMarker = m;
+      const tag = getTag(m);
+      const card = document.getElementById('info-card');
+      card.style.display = 'block';
+
+      const dotCls = m.type === 'location' ? 'dot-loc' : m.type === 'wandering' ? 'dot-wand' : m.type === 'enemy_ship' ? 'dot-enemy' : m.type === 'npc_ship' ? 'dot-npc' : m.type === 'sky_fish' ? 'dot-fish' : 'dot-disc';
+      document.getElementById('info-title').innerHTML = `<span class="dot ${dotCls}"></span> ${tag.name || 'Point of Interest'}`;
+
+      const chips = [];
+      const typeLabel = {
+        location: tag.category === 'dockable_dungeon' ? 'Dungeon' : tag.category === 'landmark' ? 'Landmark' : 'Town / Port',
+        discovery: 'Discovery',
+        wandering: 'Wandering Discovery',
+        enemy_ship:
+          tag.category === 'giant_monster' ? 'Giant Monster' :
+          tag.category === 'bounty_boss' ? 'Bounty Boss Battle' :
+          tag.category === 'story_boss' ? 'Story Boss Battle' : 'Enemy Fleet',
+        npc_ship: tag.category === 'soltis_fleet' ? 'Allied Soltis Fleet' : tag.category === 'story_npc' ? 'Story Cutscene Ship' : 'Merchant / NPC Ship',
+        sky_fish: 'Sky Fish School',
+      }[m.type] || 'Location';
+      chips.push(`<span class="info-chip">${typeLabel}</span>`);
+
+      const sky = getSkyBand(m);
+      chips.push(`<span class="info-chip">${sky === 'upper' ? 'Upper Sky' : sky === 'lower' ? 'Lower Sky' : 'Mid Sky'}</span>`);
+
+      const jNum = parseJournalNum(m);
+      if (jNum !== null) {
+        chips.push(`<span class="info-chip">Journal #${jNum}</span>`);
+      }
+      if (isLegendsExclusive(m)) {
+        chips.push(`<span class="ver-badge ver-gc" style="font-size:11px;padding:2px 8px;">Skies of Arcadia Legends Exclusive</span>`);
+      }
+      document.getElementById('info-tags').innerHTML = chips.join('');
+
+      const descEl = document.getElementById('info-desc');
+      if (tag.description) {
+        descEl.textContent = tag.description;
+        descEl.style.display = 'block';
+      } else {
+        descEl.style.display = 'none';
+      }
+
+      const sellEl = document.getElementById('info-sell');
+      if (tag.sells_for) {
+        document.getElementById('info-sell-val').textContent = tag.sells_for;
+        sellEl.style.display = 'flex';
+      } else {
+        sellEl.style.display = 'none';
+      }
+
+      const notes = cleanNotesText(m);
+      const notesEl = document.getElementById('info-notes');
+      if (notes) {
+        notesEl.textContent = notes;
+        notesEl.style.display = 'block';
+      } else {
+        notesEl.style.display = 'none';
+      }
+
+      const pathEntry = showActivePath(m);
+      document.getElementById('btn-view-loop').style.display = pathEntry ? 'block' : 'none';
+
+      if (doFly) zoomToMarkerModel(m);
+    }
+
+    function renderCategoryAccordions() {
+      const container = document.getElementById('category-accordions');
+      container.innerHTML = '';
+
+      let totalShown = 0;
+      for (const cat of PARENT_CATS) {
+        // Items belonging to this parent category (ignoring parentEnabled so user can still see count)
+        const items = allMarkers.filter(m => {
+          const tag = getTag(m);
+          if (tag.soltis_only && !soltisRisen) return false;
+          if (getParentCat(m) !== cat.id) return false;
+          if (activeAlt !== 'all' && getSkyBand(m) !== activeAlt) return false;
+          const leg = isLegendsExclusive(m);
+          if (activeVer === 'legends' && !leg) return false;
+          if (activeVer === 'orig' && leg) return false;
+          if (searchQuery) {
+            const hay = `${tag.name || ''} ${tag.notes || ''} ${tag.description || ''} ${cat.label} ${m.type}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+          }
+          return true;
+        }).sort((a, b) => {
+          if (cat.id === 'discoveries') {
+            return (parseJournalNum(a) ?? 999) - (parseJournalNum(b) ?? 999);
+          }
+          return (getTag(a).name || '').localeCompare(getTag(b).name || '');
+        });
+
+        if (parentEnabled[cat.id]) totalShown += items.length;
+        if (searchQuery && items.length === 0) continue;
+
+        const isOpen = Boolean(searchQuery) || parentOpen[cat.id];
+        const grp = document.createElement('div');
+        grp.className = 'acc-group' + (isOpen ? ' open' : '');
+
+        const hdr = document.createElement('div');
+        hdr.className = 'acc-header';
+        hdr.innerHTML = `
+          <span class="acc-left">
+            <span class="acc-arrow">▶</span>
+            <span class="dot ${cat.dot}"></span>
+            <span>${cat.label}</span>
+          </span>
+          <span class="acc-right">
+            <button class="solo-btn" title="Show only ${cat.label}">Only</button>
+            <span class="count-pill">${items.length}</span>
+            <input type="checkbox" ${parentEnabled[cat.id] ? 'checked' : ''} title="Toggle ${cat.label}" />
+          </span>
+        `;
+        const soloBtn = hdr.querySelector('.solo-btn');
+        soloBtn.onclick = (e) => {
+          e.stopPropagation();
+          for (const c of PARENT_CATS) {
+            parentEnabled[c.id] = (c.id === cat.id);
+            parentOpen[c.id] = (c.id === cat.id);
+          }
+          applyAllFilters();
+        };
+        const chk = hdr.querySelector('input[type="checkbox"]');
+        chk.onclick = (e) => e.stopPropagation();
+        chk.onchange = () => {
+          parentEnabled[cat.id] = chk.checked;
+          applyAllFilters();
+        };
+        hdr.onclick = () => {
+          parentOpen[cat.id] = !grp.classList.contains('open');
+          grp.classList.toggle('open');
+        };
+
+        const body = document.createElement('div');
+        body.className = 'acc-body';
+        for (const m of items) {
+          const tag = getTag(m);
+          const jNum = parseJournalNum(m);
+          const dotCls = m.type === 'location' ? 'dot-loc' : m.type === 'wandering' ? 'dot-wand' : m.type === 'enemy_ship' ? 'dot-enemy' : m.type === 'npc_ship' ? 'dot-npc' : m.type === 'sky_fish' ? 'dot-fish' : 'dot-disc';
+          const numPrefix = jNum !== null ? `<b style="color:#fff;">#${jNum}</b> ` : '';
+          const wandPill = m.type === 'wandering' ? `<span class="wand-pill">Wandering</span>` : '';
+          const legPill = isLegendsExclusive(m) ? `<span class="ver-badge ver-gc">Legends</span>` : '';
+          const sky = getSkyBand(m);
+          const skyTxt = sky === 'upper' ? 'Upper' : sky === 'lower' ? 'Lower' : 'Mid';
+
+          const div = document.createElement('div');
+          div.className = 'res-item';
+          div.innerHTML = `<span class="res-name"><span class="dot ${dotCls}"></span><span>${numPrefix}${tag.name || 'Unnamed'}</span>${wandPill}${legPill}</span><span class="res-sub">${skyTxt}</span>`;
+          div.onclick = () => selectMarker(m, true);
+          body.appendChild(div);
+        }
+
+        grp.append(hdr, body);
+        container.appendChild(grp);
+      }
+
+      document.getElementById('results-count').textContent = `${totalShown} visible`;
+    }
+
+    // ---------------- Pointer Raycasting ----------------
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downPos = null;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downPos = { x: e.clientX, y: e.clientY };
+      wrap.classList.add('grabbing');
+    });
+    window.addEventListener('pointerup', () => wrap.classList.remove('grabbing'));
+    window.addEventListener('pointercancel', () => wrap.classList.remove('grabbing'));
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (!downPos || Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 5) return;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const visiblePins = pinMeshes.filter(p => p.visible && p.parent.visible);
+      const hits = raycaster.intersectObjects(visiblePins, false);
+      if (hits.length > 0) selectMarker(hits[0].object.userData, true);
+    });
+
+    // Double-Click Anywhere on the 3D Map to Fly There (Google Maps style)
+    const fallbackPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const dblHitPt = new THREE.Vector3();
+    renderer.domElement.addEventListener('dblclick', (e) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const meshHits = raycaster.intersectObjects(worldGroup.children, true);
+      let target = null;
+      if (meshHits.length > 0) {
+        target = meshHits[0].point.clone();
+      } else if (raycaster.ray.intersectPlane(fallbackPlane, dblHitPt)) {
+        target = dblHitPt.clone();
+      }
+      if (target) {
+        const offset = camera.position.clone().sub(controls.target).multiplyScalar(0.55);
+        if (offset.length() < 450) offset.setLength(450);
+        flyTo(target, target.clone().add(offset), 600);
+      }
+    });
+
+    // ---------------- UI Event Wiring ----------------
+    document.getElementById('toggle-sidebar').onclick = () => document.getElementById('sidebar').classList.toggle('collapsed');
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${btn.dataset.tab}`));
+      };
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    searchInput.oninput = (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      searchClear.style.display = searchQuery ? 'block' : 'none';
+      // Switch to Explore tab automatically when typing a search
+      if (searchQuery) {
+        document.querySelector('[data-tab="explore"]').click();
+      }
+      applyAllFilters();
+    };
+    searchClear.onclick = () => {
+      searchInput.value = ''; searchQuery = ''; searchClear.style.display = 'none';
+      applyAllFilters();
+    };
+
+    // Altitude & Version segmented controls
+    document.querySelectorAll('#alt-bar .seg-btn').forEach(btn => {
+      btn.onclick = () => {
+        activeAlt = btn.dataset.alt;
+        document.querySelectorAll('#alt-bar .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        applyAllFilters();
+      };
+    });
+    document.querySelectorAll('#ver-bar .seg-btn').forEach(btn => {
+      btn.onclick = () => {
+        activeVer = btn.dataset.ver;
+        document.querySelectorAll('#ver-bar .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        applyAllFilters();
+      };
+    });
+
+    // Visual layer checkboxes
+    document.getElementById('chk-moons').onchange = (e) => { moonsGroup.visible = e.target.checked; };
+    document.getElementById('chk-fish').onchange = (e) => { if (skyFishModelGroup) skyFishModelGroup.visible = e.target.checked; };
+    document.getElementById('chk-rifts').onchange = (e) => { if (skyRiftsModelGroup) skyRiftsModelGroup.visible = e.target.checked; };
+    document.getElementById('chk-clouds').onchange = (e) => { cloudPlane.visible = e.target.checked; };
+    document.getElementById('chk-cloud-upper').onchange = (e) => { upperCloudDeck.visible = e.target.checked; };
+    document.getElementById('chk-cloud-lower').onchange = (e) => { lowerCloudDeck.visible = e.target.checked; };
+    document.getElementById('chk-all-paths').onchange = (e) => { allPathsGroup.visible = e.target.checked; };
+    document.getElementById('chk-regions').onchange = (e) => { regionPlane.visible = e.target.checked; };
+    document.getElementById('chk-grid').onchange = (e) => { gridHelper.visible = e.target.checked; };
+    document.getElementById('chk-labels').onchange = (e) => { labelsLayer.style.display = e.target.checked ? 'block' : 'none'; };
+
+    // All / None / Reset World quick links
+    document.getElementById('btn-cats-all').onclick = () => {
+      for (const c of PARENT_CATS) parentEnabled[c.id] = true;
+      applyAllFilters();
+    };
+    document.getElementById('btn-cats-none').onclick = () => {
+      for (const c of PARENT_CATS) parentEnabled[c.id] = false;
+      applyAllFilters();
+    };
+    const endgamePreset = {
+      fiel22: 'fiel22b',
+      fiel32: 'fiel32f',
+      fiel43: 'fiel43e',
+      fiel44: 'fiel44b',
+      fiel53: 'fiel53b',
+      fiel54: 'fiel54b',
+      fiel55: 'fiel55b',
+    };
+    document.getElementById('btn-endgame-world').onclick = async () => {
+      const selects = document.querySelectorAll('#world-changes-list select');
+      selects.forEach((sel, idx) => {
+        const grid = worldChangesConfig[idx].grid;
+        const targetVal = endgamePreset[grid] || worldChangesConfig[idx].opts[0][0];
+        if (sel.value !== targetVal) {
+          sel.value = targetVal;
+          setGridVariant(grid, targetVal);
+        }
+      });
+      flyTo(new THREE.Vector3(1800, 120, 600), new THREE.Vector3(600, 2600, -2400));
+    };
+    document.getElementById('btn-reset-world').onclick = async () => {
+      const selects = document.querySelectorAll('#world-changes-list select');
+      selects.forEach((sel, idx) => {
+        const defVal = worldChangesConfig[idx].opts[0][0];
+        if (sel.value !== defVal) {
+          sel.value = defVal;
+          setGridVariant(worldChangesConfig[idx].grid, defVal);
+        }
+      });
+    };
+
+    // Info Card actions + Shareable Deep-Link URLs
+    function markerSlug(m) {
+      const nm = (getTag(m).name || markerKey(m)).trim().replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+      return `${nm}_${m.obj_id}`;
+    }
+    document.getElementById('info-close').onclick = () => {
+      closeInfoCard();
+      history.replaceState(null, '', window.location.pathname);
+    };
+    document.getElementById('btn-zoom-model').onclick = () => { if (selectedMarker) zoomToMarkerModel(selectedMarker); };
+    document.getElementById('btn-copy-link').onclick = () => {
+      if (!selectedMarker) return;
+      const url = `${window.location.origin}${window.location.pathname}?pin=${encodeURIComponent(markerSlug(selectedMarker))}`;
+      history.replaceState(null, '', `?pin=${encodeURIComponent(markerSlug(selectedMarker))}`);
+      navigator.clipboard?.writeText(url);
+      const btn = document.getElementById('btn-copy-link');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Link'; }, 1300);
+    };
+    document.getElementById('btn-view-loop').onclick = () => {
+      if (!selectedMarker) return;
+      const entry = wanderingPaths[markerKey(selectedMarker)];
+      if (!entry || entry.waypoints.length < 2) return;
+      const box = new THREE.Box3();
+      for (const [wx, wy, wz] of entry.waypoints) box.expandByPoint(new THREE.Vector3(wx, Math.max(wy, -260), wz));
+      const c = new THREE.Vector3(); box.getCenter(c);
+      const sz = new THREE.Vector3(); box.getSize(sz);
+      const span = Math.max(sz.x, sz.z, 900);
+      flyTo(c, new THREE.Vector3(c.x - span * 0.25, c.y + Math.min(span * 1.15, 11000), c.z - span * 0.95));
+    };
+
+    // Floating Camera Bar
+    document.getElementById('btn-top').onclick = () => {
+      setActiveCamBtn('top');
+      const t = controls.target.clone();
+      flyTo(t, new THREE.Vector3(t.x, 16500, t.z - 25));
+    };
+    document.getElementById('btn-3d').onclick = () => {
+      setActiveCamBtn('3d');
+      const t = controls.target.clone();
+      flyTo(t, new THREE.Vector3(t.x - 1600, 5800, t.z - 5200));
+    };
+    document.getElementById('btn-reset').onclick = () => {
+      setActiveCamBtn('full');
+      flyTo(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 12800, -11800));
+    };
+    document.getElementById('compass').onclick = () => {
+      const t = controls.target.clone();
+      const dist = camera.position.distanceTo(t);
+      flyTo(t, new THREE.Vector3(t.x, Math.max(camera.position.y, 1800), t.z - dist * 0.75));
+    };
+
+    // ---------------- Bootstrap ----------------
+    async function init() {
+      const [tilesMeta, markers, diskTags, wPaths] = await Promise.all([
+        fetch('data/tiles.json').then(r => r.json()),
+        fetch('data/markers.json').then(r => r.json()),
+        fetch('data/location_tags.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch('data/wandering_paths.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      ]);
+      locationTags = diskTags;
+      wanderingPaths = wPaths;
+
+      buildWorldChangesUI();
+      buildRegionButtons(tilesMeta);
+      buildAllPatrolPaths();
+      buildMarkers(markers);
+
+      // Check for ?pin=<slug> deep-link URL parameter on load!
+      const pinParam = new URLSearchParams(window.location.search).get('pin');
+      if (pinParam) {
+        const q = pinParam.toLowerCase();
+        const found = markers.find(m =>
+          markerSlug(m).toLowerCase() === q ||
+          (getTag(m).name || '').toLowerCase().replace(/[^a-z0-9]+/g, '_') === q
+        );
+        if (found) {
+          if (getTag(found).soltis_only) {
+            const selects = document.querySelectorAll('#world-changes-list select');
+            worldChangesConfig.forEach((cfg, idx) => {
+              if (cfg.grid === 'fiel32' && selects[idx]) {
+                selects[idx].value = 'fiel32f';
+                setGridVariant('fiel32', 'fiel32f');
+              }
+            });
+          }
+          setTimeout(() => selectMarker(found, true), 400);
+        }
+      }
+
+      const baseTiles = tilesMeta.filter(t => t.is_base && t.tris > 0);
+      const fill = document.getElementById('loader-fill');
+      const status = document.getElementById('load-status');
+      const pill = document.getElementById('loading-pill');
+      const pillTxt = document.getElementById('loading-pill-text');
+      let done = 0;
+      const totalToLoad = baseTiles.length + 7;
+
+      const batchSize = 6;
+      for (let i = 0; i < baseTiles.length; i += batchSize) {
+        const chunk = baseTiles.slice(i, i + batchSize);
+        await Promise.all(chunk.map(async (t) => {
+          await loadTileGLB(t.id, true);
+          done++;
+          const pct = Math.round((done / totalToLoad) * 100);
+          fill.style.width = `${pct}%`;
+          status.textContent = `${pct}%`;
+          pillTxt.textContent = `Loading map… ${pct}%`;
+        }));
+      }
+      const [wandGrp, discGrp, enemyGrp, npcGrp, fishGrp, riftsGrp, soltisFleetGrp] = await Promise.all([
+        loadTileGLB('a099aa', true),
+        loadTileGLB('discoveries_static', true),
+        loadTileGLB('ships_enemy', true),
+        loadTileGLB('ships_npc', true),
+        loadTileGLB('sky_fish', true),
+        loadTileGLB('sky_rifts', !soltisRisen),
+        loadTileGLB('soltis_fleet', soltisRisen && parentEnabled.npc_ships),
+      ]);
+      wanderingModelGroup = wandGrp;
+      staticDiscModelGroup = discGrp;
+      enemyShipModelGroup = enemyGrp;
+      npcShipModelGroup = npcGrp;
+      skyFishModelGroup = fishGrp;
+      skyRiftsModelGroup = riftsGrp;
+      soltisFleetModelGroup = soltisFleetGrp;
+      sync3DLayerModels();
+      fill.style.width = '100%';
+      status.textContent = 'Ready';
+      pill.style.opacity = '0';
+      setTimeout(() => { fill.style.opacity = '0'; pill.style.display = 'none'; }, 500);
+    }
+
+    init();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ---------------- Render Loop (with WASD + Smart Zoom Labels) ----------------
+    const projV = new THREE.Vector3();
+    const fwdV = new THREE.Vector3();
+    const rightV = new THREE.Vector3();
+    let lastTime = performance.now();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (flyAnim) {
+        const t = Math.min(1, (now - flyAnim.start) / flyAnim.duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        controls.target.lerpVectors(flyAnim.fromTarget, flyAnim.toTarget, ease);
+        camera.position.lerpVectors(flyAnim.fromCam, flyAnim.toCam, ease);
+        if (t >= 1) flyAnim = null;
+      } else if (keysDown.size > 0) {
+        const speed = Math.max(800, camera.position.y * 0.85) * dt;
+        camera.getWorldDirection(fwdV);
+        fwdV.y = 0; fwdV.normalize();
+        rightV.crossVectors(fwdV, camera.up).normalize();
+        const move = new THREE.Vector3();
+        if (keysDown.has('w') || keysDown.has('arrowup')) move.addScaledVector(fwdV, speed);
+        if (keysDown.has('s') || keysDown.has('arrowdown')) move.addScaledVector(fwdV, -speed);
+        if (keysDown.has('d') || keysDown.has('arrowright')) move.addScaledVector(rightV, speed);
+        if (keysDown.has('a') || keysDown.has('arrowleft')) move.addScaledVector(rightV, -speed);
+        // Q / E airship altitude climb & dive!
+        if (keysDown.has('q')) move.y += speed * 0.65;
+        if (keysDown.has('e')) move.y -= speed * 0.65;
+        camera.position.add(move);
+        controls.target.add(move);
+        if (camera.position.y < -250) camera.position.y = -250;
+      }
+
+      locGroup.children.forEach(c => { if (c.isMesh) c.rotation.y += 0.015; });
+      wandGroup.children.forEach(c => { if (c.isMesh) c.rotation.y -= 0.02; });
+      if (activePathAnim) {
+        const raw = (now * 0.000075) % (activePathAnim.isLoop ? 1 : 2);
+        const forward = activePathAnim.isLoop || raw <= 1;
+        const u = raw <= 1 ? raw : 2 - raw;
+        const pos = activePathAnim.curve.getPointAt(u);
+        activePathAnim.mesh.position.copy(pos);
+        const aheadU = activePathAnim.isLoop
+          ? (u + 0.008) % 1
+          : Math.max(0, Math.min(1, u + (forward ? 0.008 : -0.008)));
+        const targetPt = activePathAnim.curve.getPointAt(aheadU);
+        if (targetPt.distanceToSquared(pos) > 1e-4) {
+          activePathAnim.mesh.lookAt(targetPt);
+        }
+      }
+
+      // Keep sky dome centered on camera so it is infinitely seamless from any angle/zoom
+      skyDome.position.copy(camera.position);
+      cloudTex.offset.x = (now * 0.000004) % 1;
+      cloudTex.offset.y = (now * 0.000002) % 1;
+
+      controls.update();
+      renderer.render(scene, camera);
+
+      // Project Moon Labels & Region Titles
+      const wScreen = window.innerWidth, hScreen = window.innerHeight;
+      const showMoons = moonsGroup.visible && labelsLayer.style.display !== 'none';
+      for (const ml of moonLabelElems) {
+        if (!showMoons) { ml.el.style.display = 'none'; continue; }
+        projV.copy(ml.pos).project(camera);
+        if (projV.z > 1 || projV.x < -1.05 || projV.x > 1.05 || projV.y < -1.05 || projV.y > 1.05) {
+          ml.el.style.display = 'none';
+        } else {
+          ml.el.style.display = 'block';
+          ml.el.style.left = `${(projV.x * 0.5 + 0.5) * wScreen}px`;
+          ml.el.style.top = `${(-projV.y * 0.5 + 0.5) * hScreen}px`;
+        }
+      }
+      const showRegions = regionPlane.visible && labelsLayer.style.display !== 'none';
+      for (const rl of regionLabelElems) {
+        if (!showRegions) { rl.el.style.display = 'none'; continue; }
+        projV.copy(rl.pos).project(camera);
+        if (projV.z > 1 || projV.x < -1.05 || projV.x > 1.05 || projV.y < -1.05 || projV.y > 1.05) {
+          rl.el.style.display = 'none';
+        } else {
+          rl.el.style.display = 'block';
+          rl.el.style.left = `${(projV.x * 0.5 + 0.5) * wScreen}px`;
+          rl.el.style.top = `${(-projV.y * 0.5 + 0.5) * hScreen}px`;
+        }
+      }
+
+      // Smart Zoom De-Cluttering + 2D Overlap Avoidance for Floating Labels & Stems
+      const labelsOn = labelsLayer.style.display !== 'none';
+      if (labelElems.size > 0) {
+        const w = window.innerWidth, h = window.innerHeight;
+        const zoomedOut = camera.position.y > 6500 && !searchQuery && activeVer === 'all' && activeAlt === 'all' && parentEnabled.locations;
+        const priorityOf = (m) => {
+          if (m === selectedMarker) return 0;
+          if (m.type === 'location') return 1;
+          const pc = getParentCat(m);
+          if (pc === 'giant_monsters' || pc === 'boss_bounties') return 2;
+          if (m.type === 'wandering' || m.type === 'discovery') return 3;
+          if (m.type === 'enemy_ship' || m.type === 'npc_ship') return 4;
+          return 5; // sky_fish
+        };
+
+        const candidates = [];
+        for (const item of labelElems.values()) {
+          const { el, pos, marker } = item;
+          const show = labelsOn && markerMatchesFilters(marker) && !(zoomedOut && marker.type !== 'location' && marker !== selectedMarker);
+          if (!show) {
+            el.style.display = 'none';
+            if (marker._stem) marker._stem.visible = false;
+            continue;
+          }
+          projV.copy(pos).project(camera);
+          if (projV.z > 1 || projV.x < -1.05 || projV.x > 1.05 || projV.y < -1.05 || projV.y > 1.05) {
+            el.style.display = 'none';
+            if (marker._stem) marker._stem.visible = false;
+            continue;
+          }
+          const sx = (projV.x * 0.5 + 0.5) * w;
+          const sy = (-projV.y * 0.5 + 0.5) * h;
+          candidates.push({ item, sx, sy, prio: priorityOf(marker), dist: projV.z });
+        }
+
+        // Highest priority (and closest to camera) wins when two labels would collide
+        candidates.sort((a, b) => (a.prio - b.prio) || (a.dist - b.dist));
+        const placed = []; // [x0, y0, x1, y1]
+        const pad = 4;
+
+        for (const c of candidates) {
+          const { el, marker } = c.item;
+          const isLocBanner = marker.type === 'location';
+          const estW = isLocBanner
+            ? Math.max(104, el.textContent.length * 9.5 + 50)
+            : Math.max(64, el.textContent.length * 8.4 + 22);
+          const estH = isLocBanner ? 38 : 28;
+          const x0 = c.sx - estW * 0.5 - pad, x1 = c.sx + estW * 0.5 + pad;
+          const y0 = c.sy - estH - pad,       y1 = c.sy + pad;
+
+          let overlaps = false;
+          if (c.prio > 0) { // Always show the currently selected marker
+            for (let i = 0; i < placed.length; i++) {
+              const p = placed[i];
+              if (x0 < p[2] && x1 > p[0] && y0 < p[3] && y1 > p[1]) {
+                overlaps = true;
+                break;
+              }
+            }
+          }
+          if (overlaps) {
+            el.style.display = 'none';
+            if (marker._stem) marker._stem.visible = false;
+          } else {
+            placed.push([x0, y0, x1, y1]);
+            el.style.display = 'block';
+            el.style.left = `${c.sx}px`;
+            el.style.top = `${c.sy}px`;
+            if (marker._stem) marker._stem.visible = true;
+          }
+        }
+      }
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

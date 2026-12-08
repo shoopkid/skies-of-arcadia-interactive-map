@@ -1,0 +1,226 @@
+{
+  "base_tiles": [
+    "fiel00a",
+    "fiel01a",
+    "fiel02a",
+    "fiel03a",
+    "fiel04a",
+    "fiel05a",
+    "fiel06a",
+    "fiel10a",
+    "fiel11a",
+    "fiel12a",
+    "fiel13a",
+    "fiel14a",
+    "fiel15a",
+    "fiel16a",
+    "fiel20a",
+    "fiel21a",
+    "fiel22a",
+    "fiel23a",
+    "fiel24a",
+    "fiel25a",
+    "fiel26a",
+    "fiel30a",
+    "fiel31a",
+    "fiel32a",
+    "fiel33a",
+    "fiel34a",
+    "fiel35a",
+    "fiel36a",
+    "fiel40a",
+    "fiel41a",
+    "fiel42a",
+    "fiel43a",
+    "fiel44a",
+    "fiel45a",
+    "fiel46a",
+    "fiel50a",
+    "fiel51a",
+    "fiel52a",
+    "fiel53a",
+    "fiel54a",
+    "fiel55a",
+    "fiel56a"
+  ],
+  "variants": {
+    "fiel00": [
+      "fiel00a"
+    ],
+    "fiel01": [
+      "fiel01a"
+    ],
+    "fiel02": [
+      "fiel02a"
+    ],
+    "fiel03": [
+      "fiel03a"
+    ],
+    "fiel04": [
+      "fiel04a",
+      "fiel04b"
+    ],
+    "fiel05": [
+      "fiel05a",
+      "fiel05b"
+    ],
+    "fiel06": [
+      "fiel06a",
+      "fiel06b"
+    ],
+    "fiel10": [
+      "fiel10a"
+    ],
+    "fiel11": [
+      "fiel11a",
+      "fiel11b"
+    ],
+    "fiel12": [
+      "fiel12a",
+      "fiel12b"
+    ],
+    "fiel13": [
+      "fiel13a",
+      "fiel13b"
+    ],
+    "fiel14": [
+      "fiel14a"
+    ],
+    "fiel15": [
+      "fiel15a"
+    ],
+    "fiel16": [
+      "fiel16a",
+      "fiel16b"
+    ],
+    "fiel20": [
+      "fiel20a",
+      "fiel20b"
+    ],
+    "fiel21": [
+      "fiel21a",
+      "fiel21b",
+      "fiel21c"
+    ],
+    "fiel22": [
+      "fiel22a",
+      "fiel22b",
+      "fiel22c",
+      "fiel22d",
+      "fiel22e"
+    ],
+    "fiel23": [
+      "fiel23a",
+      "fiel23b",
+      "fiel23c"
+    ],
+    "fiel24": [
+      "fiel24a",
+      "fiel24b"
+    ],
+    "fiel25": [
+      "fiel25a",
+      "fiel25b"
+    ],
+    "fiel26": [
+      "fiel26a",
+      "fiel26b"
+    ],
+    "fiel30": [
+      "fiel30a",
+      "fiel30b",
+      "fiel30c"
+    ],
+    "fiel31": [
+      "fiel31a",
+      "fiel31b",
+      "fiel31c",
+      "fiel31d"
+    ],
+    "fiel32": [
+      "fiel32a",
+      "fiel32b",
+      "fiel32c",
+      "fiel32d",
+      "fiel32e",
+      "fiel32f",
+      "fiel32g"
+    ],
+    "fiel33": [
+      "fiel33a",
+      "fiel33b",
+      "fiel33c"
+    ],
+    "fiel34": [
+      "fiel34a",
+      "fiel34b"
+    ],
+    "fiel35": [
+      "fiel35a"
+    ],
+    "fiel36": [
+      "fiel36a"
+    ],
+    "fiel40": [
+      "fiel40a"
+    ],
+    "fiel41": [
+      "fiel41a"
+    ],
+    "fiel42": [
+      "fiel42a",
+      "fiel42b",
+      "fiel42c"
+    ],
+    "fiel43": [
+      "fiel43a",
+      "fiel43b",
+      "fiel43c",
+      "fiel43d",
+      "fiel43e"
+    ],
+    "fiel44": [
+      "fiel44a",
+      "fiel44b",
+      "fiel44c",
+      "fiel44d"
+    ],
+    "fiel45": [
+      "fiel45a",
+      "fiel45b"
+    ],
+    "fiel46": [
+      "fiel46a"
+    ],
+    "fiel50": [
+      "fiel50a"
+    ],
+    "fiel51": [
+      "fiel51a"
+    ],
+    "fiel52": [
+      "fiel52a",
+      "fiel52b",
+      "fiel52c"
+    ],
+    "fiel53": [
+      "fiel53a",
+      "fiel53b"
+    ],
+    "fiel54": [
+      "fiel54a",
+      "fiel54b",
+      "fiel54c"
+    ],
+    "fiel55": [
+      "fiel55a",
+      "fiel55b",
+      "fiel55c",
+      "fiel55d",
+      "fiel55e"
+    ],
+    "fiel56": [
+      "fiel56a"
+    ]
+  }
+}

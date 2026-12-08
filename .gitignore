@@ -1,0 +1,17 @@
+# Raw GameCube / ISO data (never commit)
+raw_mld/
+*.iso
+*.gcm
+*.rvz
+*.mld
+
+# Python cache & local backups
+__pycache__/
+*.py[cod]
+*_backup.json
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
