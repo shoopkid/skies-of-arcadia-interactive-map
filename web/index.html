@@ -253,6 +253,7 @@
     .ver-badge { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 2px; flex-shrink: 0; }
     .ver-gc { background: rgba(168, 120, 215, 0.22); color: #dfc4f7; border: 1px solid rgba(168, 120, 215, 0.5); }
     .wand-pill { font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 2px; background: rgba(200,125,224,0.16); color: #e8c2f5; border: 1px solid rgba(200,125,224,0.36); flex-shrink: 0; }
+    .hidden-pill { font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 2px; background: rgba(147, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(147, 163, 184, 0.42); flex-shrink: 0; }
 
     /* Regions & World Changes */
     .btn-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
@@ -959,6 +960,13 @@
       return jNum !== null && jNum >= 65;
     }
 
+    function isHiddenDiscovery(m) {
+      if (m.type !== 'discovery' && m.type !== 'wandering') return false;
+      const tag = getTag(m);
+      if (typeof tag.hidden_until_discovered === 'boolean') return tag.hidden_until_discovered;
+      return /\binvisible\b/i.test(tag.notes || '');
+    }
+
     function getSkyBand(m) {
       const notes = (getTag(m).notes || '').toLowerCase();
       if (notes.includes('upper sky')) return 'upper';
@@ -1148,6 +1156,9 @@
       if (jNum !== null) {
         chips.push(`<span class="info-chip">Journal #${jNum}</span>`);
       }
+      if (isHiddenDiscovery(m)) {
+        chips.push(`<span class="hidden-pill" style="font-size:12px;padding:3px 8px;" title="Invisible in-game until discovered using your compass">Hidden Until Discovered</span>`);
+      }
       if (isLegendsExclusive(m)) {
         chips.push(`<span class="ver-badge ver-gc" style="font-size:11px;padding:2px 8px;">Skies of Arcadia Legends Exclusive</span>`);
       }
@@ -1260,13 +1271,14 @@
           const dotCls = m.type === 'location' ? 'dot-loc' : m.type === 'wandering' ? 'dot-wand' : m.type === 'enemy_ship' ? 'dot-enemy' : m.type === 'npc_ship' ? 'dot-npc' : m.type === 'sky_fish' ? 'dot-fish' : 'dot-disc';
           const numPrefix = jNum !== null ? `<b style="color:#fff;">#${jNum}</b> ` : '';
           const wandPill = m.type === 'wandering' ? `<span class="wand-pill">Wandering</span>` : '';
+          const hidPill = isHiddenDiscovery(m) ? `<span class="hidden-pill" title="Invisible in-game until discovered">Hidden</span>` : '';
           const legPill = isLegendsExclusive(m) ? `<span class="ver-badge ver-gc">Legends</span>` : '';
           const sky = getSkyBand(m);
           const skyTxt = sky === 'upper' ? 'Upper' : sky === 'lower' ? 'Lower' : 'Mid';
 
           const div = document.createElement('div');
           div.className = 'res-item';
-          div.innerHTML = `<span class="res-name"><span class="dot ${dotCls}"></span><span>${numPrefix}${tag.name || 'Unnamed'}</span>${wandPill}${legPill}</span><span class="res-sub">${skyTxt}</span>`;
+          div.innerHTML = `<span class="res-name"><span class="dot ${dotCls}"></span><span>${numPrefix}${tag.name || 'Unnamed'}</span>${wandPill}${hidPill}${legPill}</span><span class="res-sub">${skyTxt}</span>`;
           div.onclick = () => selectMarker(m, true);
           body.appendChild(div);
         }
