@@ -23,6 +23,8 @@
       --ivory: #eff3f7;
       --muted: #9aa8b8;
       --gold: #e0b34c;
+      --pin-red: #c93b3b;
+      --pin-green: #267d4b;
       --amethyst: #d97ef0;
       --sage: #5fb87c;
       --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
@@ -174,8 +176,8 @@
       margin: 0; flex-shrink: 0;
     }
     .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .dot-disc { background: var(--gold); }
-    .dot-wand { background: var(--amethyst); }
+    .dot-disc, .dot-wand { background: var(--pin-red); }
+    .disc-row.found .dot { background: var(--pin-green); }
     .disc-num {
       font-size: 12.5px; font-weight: 700; color: var(--brass-bright);
       min-width: 28px; flex-shrink: 0;
@@ -245,14 +247,11 @@
       font-size: var(--pin-fs); font-weight: 700; line-height: 1;
       pointer-events: none;
     }
-    .map-pin.static .pin-shape { fill: #e0b34c; stroke: #fff8e4; stroke-width: 1.8; }
-    .map-pin.static .pin-num { color: #140c02; }
-    .map-pin.wandering .pin-shape { fill: #9333ea; stroke: #f5d0fe; stroke-width: 1.8; }
-    .map-pin.wandering .pin-num { color: #ffffff; }
-    .map-pin.hidden-disc .pin-shape { stroke-dasharray: 3.4 2.1; }
-    .map-pin.found { opacity: 0.5; }
-    .map-pin.found .pin-shape { fill: #4e7a5d !important; stroke: #bfe8cd !important; }
-    .map-pin.found .pin-num { color: #e9f9ee !important; }
+    .map-pin .pin-shape { fill: var(--pin-red); stroke: #ffffff; stroke-width: 1.8; }
+    .map-pin .pin-num { color: #ffffff; }
+    .map-pin.found { opacity: 0.85; }
+    .map-pin.found .pin-shape { fill: var(--pin-green) !important; stroke: #ffffff !important; }
+    .map-pin.found .pin-num { color: #ffffff !important; }
     .map-pin:hover, .map-pin.hovered {
       transform: translate(-50%, -100%) scale(1.26);
       opacity: 1; z-index: 25;
@@ -381,9 +380,8 @@
     }
     .leg-item { display: inline-flex; align-items: center; gap: 5px; color: var(--ivory); }
     .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .leg-dot.static { background: var(--gold); border: 1.5px solid #fff8e4; }
-    .leg-dot.wand { background: #9333ea; border: 1.5px solid #f5d0fe; }
-    .leg-dot.hid { background: transparent; border: 1.5px dashed #dfd4c3; }
+    .leg-dot.unfound { background: var(--pin-red); border: 1.5px solid #ffffff; }
+    .leg-dot.found { background: var(--pin-green); border: 1.5px solid #ffffff; }
 
     /* Loading Bar & Pill */
     #loader-bar { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100; background: rgba(207,167,90,0.12); }
@@ -550,9 +548,8 @@
 
       <!-- Legend -->
       <div id="map-legend">
-        <span class="leg-item"><span class="leg-dot static"></span>Static</span>
-        <span class="leg-item"><span class="leg-dot wand"></span>Wandering</span>
-        <span class="leg-item"><span class="leg-dot hid"></span>Hidden</span>
+        <span class="leg-item"><span class="leg-dot unfound"></span>Unfound</span>
+        <span class="leg-item"><span class="leg-dot found"></span>Found</span>
         <span style="opacity:0.75;">Drag: Pan · Scroll / Pinch: Zoom</span>
       </div>
 
