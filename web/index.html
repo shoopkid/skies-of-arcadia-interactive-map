@@ -1073,24 +1073,44 @@
         if (!usedEdges.has(ek)) chains.push(traceFrom(ka, kb));
       }
 
-      // 4. Extrude every Sky Rift as a matching smooth, opaque rounded 3D cloud tube
+      // 4. Extrude every Sky Rift as a matching smooth, subtly translucent rounded 3D cloud tube with curved end caps
       const mat = mainRiftMat || new THREE.MeshStandardMaterial({ color: 0xdce4ec, roughness: 0.9, metalness: 0.0 });
-      mat.transparent = false;
-      mat.opacity = 1.0;
-      mat.depthWrite = true;
-      mat.side = THREE.DoubleSide;
+      mat.transparent = true;
+      mat.opacity = 0.78;
+      mat.depthWrite = false;
+      mat.side = THREE.FrontSide;
 
       const radius = 155;
-      const radialSegs = 8;
+      const radialSegs = 12;
+      const upAxis = new THREE.Vector3(0, 1, 0);
+      // Outward-facing hemisphere cap (+Y is pole) so it meets the open tube rim cleanly with zero overlap seam
+      const capBaseGeo = new THREE.SphereGeometry(radius, radialSegs, 8, 0, Math.PI * 2, 0, Math.PI * 0.5);
 
       for (const { pts, closed } of chains) {
         if (pts.length < 2) continue;
+        const isClosed = closed && pts.length >= 3;
         const pts3d = pts.map(([x, z]) => new THREE.Vector3(x, 40, z));
-        const curve = new THREE.CatmullRomCurve3(pts3d, closed && pts3d.length >= 3, 'centripetal', 0.2);
+        const curve = new THREE.CatmullRomCurve3(pts3d, isClosed, 'centripetal', 0.2);
         const samples = Math.max(24, pts3d.length * 4);
-        const tubeGeo = new THREE.TubeGeometry(curve, samples, radius, radialSegs, closed && pts3d.length >= 3);
+        const tubeGeo = new THREE.TubeGeometry(curve, samples, radius, radialSegs, isClosed);
         tubeGeo.scale(1, 0.55, 1);
         skyRiftsRoot.add(new THREE.Mesh(tubeGeo, mat));
+
+        if (!isClosed) {
+          // Add curved semicircle end caps at both open endpoints
+          const startPos = curve.getPoint(0);
+          const startDir = curve.getTangent(0).negate().normalize();
+          const endPos = curve.getPoint(1);
+          const endDir = curve.getTangent(1).normalize();
+
+          for (const [ep, dir] of [[startPos, startDir], [endPos, endDir]]) {
+            const cap = new THREE.Mesh(capBaseGeo, mat);
+            cap.quaternion.setFromUnitVectors(upAxis, dir);
+            cap.position.set(ep.x, ep.y * 0.55, ep.z);
+            cap.scale.set(1, 0.55, 1);
+            skyRiftsRoot.add(cap);
+          }
+        }
       }
     }
     const FOUND_STORAGE_KEY = 'arcadia_discoveries_found_v1';
