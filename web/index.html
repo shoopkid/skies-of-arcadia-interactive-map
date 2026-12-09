@@ -1669,6 +1669,9 @@
         if (targetPt.distanceToSquared(pos) > 1e-4) {
           activePathAnim.mesh.lookAt(targetPt);
         }
+        // Keep the directional arrow a crisp ~16px on screen at any zoom level
+        const worldPerPx = (2 * BASE_HALF_H) / (Math.max(1, stageH) * camZoom);
+        activePathAnim.mesh.scale.setScalar((16 / 220) * worldPerPx);
       }
 
       renderer.render(scene, camera);
