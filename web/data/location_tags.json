@@ -1153,17 +1153,6 @@
     "y": 30,
     "z": -5433
   },
-  "wandering_4588_a099aa": {
-    "name": "Gold Hamachou",
-    "category": "discovery_wandering",
-    "notes": "89. Gamecube only. Vyse the Legend rating required.",
-    "type": "wandering",
-    "obj_id": 4588,
-    "tile": "a099aa",
-    "x": 733,
-    "y": 196,
-    "z": 1864
-  },
   "discovery_4539_fiel04a": {
     "name": "Balloon Flower",
     "category": "discovery_static",
@@ -2659,5 +2648,16 @@
     "x": 1728.0,
     "y": 53.0,
     "z": 2043.0
+  },
+  "discovery_4588_a099aa": {
+    "name": "Gold Hamachou",
+    "category": "discovery_static",
+    "notes": "89. Gamecube only. Vyse the Legend rating required.",
+    "type": "discovery",
+    "obj_id": 4588,
+    "tile": "a099aa",
+    "x": 733,
+    "y": 196,
+    "z": 1864
   }
 }
