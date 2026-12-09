@@ -355,6 +355,41 @@
       padding: 8px 10px; margin-bottom: 11px; display: none;
     }
     .info-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .info-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--brass-faint);
+    }
+    .info-nav button { flex: 0 0 auto; padding: 6px 12px; min-height: 34px; font-size: 12.5px; }
+    #info-nav-pos { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Backup / Restore Progress Modal */
+    #backup-modal {
+      display: none; position: fixed; inset: 0; z-index: 60;
+      background: rgba(8, 12, 18, 0.72); align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    #backup-modal.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 400px; background: var(--hull);
+      border: 1px solid var(--brass); border-radius: 6px; padding: 18px 18px 16px;
+      box-shadow: inset 0 0 0 1px var(--brass-faint), 0 18px 48px rgba(0,0,0,0.72);
+      position: relative;
+    }
+    .modal-title { margin: 0 0 6px; font-size: 16.5px; font-weight: 700; color: var(--brass-bright); }
+    .modal-sub { margin: 0 0 13px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .modal-close {
+      position: absolute; top: 10px; right: 10px; background: none; border: none;
+      color: var(--muted); font-size: 22px; width: 34px; height: 34px; cursor: pointer;
+    }
+    .modal-close:hover { color: var(--brass-bright); }
+    .modal-field { display: flex; gap: 6px; margin-bottom: 12px; }
+    .modal-field input {
+      flex: 1; background: var(--hull-deep); border: 1px solid var(--brass-dim);
+      border-radius: 4px; padding: 8px 10px; color: var(--ivory); font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; user-select: text; outline: none;
+    }
+    .modal-field input:focus { border-color: var(--brass-bright); }
+    #backup-msg { font-size: 12.5px; min-height: 18px; color: var(--sage); font-weight: 600; }
     button.ui-btn {
       background: var(--hull-deep); color: var(--ivory);
       border: 1px solid rgba(207,167,90,0.32); border-radius: 4px;
@@ -521,6 +556,7 @@
         <div class="progress-top">
           <span class="progress-stats">
             <span id="found-count">Found: 0 / 81</span>
+            <button class="mini-link" id="btn-backup-found" title="Export or import your found discoveries code">Backup</button>
             <button class="mini-link" id="btn-reset-found" style="display:none;">Reset</button>
           </span>
           <span id="results-count">0 / 81</span>
@@ -560,6 +596,11 @@
           <button class="ui-btn" id="btn-fit-path" style="display:none;">Fit Path</button>
           <button class="ui-btn" id="btn-copy-link">Copy Link</button>
         </div>
+        <div class="info-nav">
+          <button class="ui-btn" id="btn-prev-disc" title="Previous Discovery (Left Arrow)">← Prev</button>
+          <span id="info-nav-pos">1 / 81</span>
+          <button class="ui-btn" id="btn-next-disc" title="Next Discovery (Right Arrow)">Next →</button>
+        </div>
       </div>
 
       <!-- Legend -->
@@ -581,6 +622,26 @@
   <div id="pin-tooltip">
     <div class="tt-title"></div>
     <div class="tt-meta"></div>
+  </div>
+
+  <!-- Backup / Restore Progress Modal -->
+  <div id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-backup-close" title="Close">×</button>
+      <h3 class="modal-title" id="backup-title">Backup &amp; Sync Progress</h3>
+      <p class="modal-sub">Copy your short progress code to back up your Found checklist or transfer it between desktop and mobile.</p>
+      <div class="sec-label" style="margin-bottom:5px;">Your Progress Code</div>
+      <div class="modal-field">
+        <input type="text" id="backup-export-input" readonly />
+        <button class="ui-btn" id="btn-backup-copy">Copy</button>
+      </div>
+      <div class="sec-label" style="margin-bottom:5px;">Restore From Code</div>
+      <div class="modal-field">
+        <input type="text" id="backup-import-input" placeholder="Paste SOA1-... code here" autocomplete="off" />
+        <button class="ui-btn" id="btn-backup-restore">Restore</button>
+      </div>
+      <div id="backup-msg"></div>
+    </div>
   </div>
 
   <script type="module">
@@ -936,8 +997,17 @@
 
     // Keyboard Shortcuts
     window.addEventListener('keydown', (e) => {
-      if (document.activeElement === document.getElementById('search-input')) {
-        if (e.key === 'Escape') document.getElementById('search-input').blur();
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) {
+        if (e.key === 'Escape') ae.blur();
+        return;
+      }
+      if (e.key === 'Escape') {
+        if (document.getElementById('backup-modal').classList.contains('open')) {
+          document.getElementById('backup-modal').classList.remove('open');
+        } else {
+          closeInfoCard();
+        }
         return;
       }
       if (e.key === '/') {
@@ -947,8 +1017,10 @@
         document.getElementById('search-input').focus();
       } else if (e.key === 'r' || e.key === 'R') {
         panZoomTo(0, 0, 1.0, 500);
-      } else if (e.key === 'Escape') {
-        closeInfoCard();
+      } else if (e.key === 'ArrowRight' && selectedDisc) {
+        stepDiscovery(1);
+      } else if (e.key === 'ArrowLeft' && selectedDisc) {
+        stepDiscovery(-1);
       } else if (e.key === '+' || e.key === '=') {
         panZoomTo(camX, camZ, camZoom * 1.5, 250);
       } else if (e.key === '-' || e.key === '_') {
@@ -1175,6 +1247,7 @@
     let locationTags = {};
     let wanderingPaths = {};
     let allDiscoveries = [];
+    let currentFilteredList = [];
     let selectedDisc = null;
     const pinElems = new Map();
     const rowElems = new Map();
@@ -1397,6 +1470,7 @@
       const list = document.getElementById('disc-list');
       list.innerHTML = '';
       rowElems.clear();
+      currentFilteredList = [];
 
       let shown = 0;
       for (const m of allDiscoveries) {
@@ -1405,6 +1479,7 @@
         const pinObj = pinElems.get(key);
         if (pinObj) pinObj.visible = visible;
         if (!visible) continue;
+        currentFilteredList.push(m);
         shown++;
 
         const tag = getTag(m);
@@ -1444,6 +1519,62 @@
         rowElems.set(key, row);
       }
       document.getElementById('results-count').textContent = `Showing ${shown} / ${allDiscoveries.length}`;
+      if (selectedDisc) updateInfoNav();
+    }
+
+    function updateInfoNav() {
+      const navPos = document.getElementById('info-nav-pos');
+      const prevBtn = document.getElementById('btn-prev-disc');
+      const nextBtn = document.getElementById('btn-next-disc');
+      const pool = currentFilteredList.length > 0 ? currentFilteredList : allDiscoveries;
+      const idx = pool.indexOf(selectedDisc);
+      if (idx >= 0) {
+        navPos.textContent = `${idx + 1} / ${pool.length}`;
+      } else {
+        navPos.textContent = `${pool.length} shown`;
+      }
+      prevBtn.disabled = pool.length <= 1;
+      nextBtn.disabled = pool.length <= 1;
+    }
+
+    function stepDiscovery(delta) {
+      const pool = currentFilteredList.length > 0 ? currentFilteredList : allDiscoveries;
+      if (pool.length === 0) return;
+      const idx = pool.indexOf(selectedDisc);
+      let nextIdx;
+      if (idx === -1) {
+        nextIdx = delta > 0 ? 0 : pool.length - 1;
+      } else {
+        nextIdx = (idx + delta + pool.length) % pool.length;
+      }
+      selectDiscovery(pool[nextIdx], true);
+    }
+
+    // Compact Bitmask Progress Code (SOA1-<hex>) for Backup / Sync between devices
+    function encodeProgressCode() {
+      let bits = 0n;
+      for (let i = 0; i < allDiscoveries.length; i++) {
+        if (foundSet.has(markerKey(allDiscoveries[i]))) {
+          bits |= (1n << BigInt(i));
+        }
+      }
+      return 'SOA1-' + bits.toString(36).toUpperCase();
+    }
+
+    function decodeProgressCode(raw) {
+      const clean = (raw || '').trim().toUpperCase();
+      if (!clean.startsWith('SOA1-')) return null;
+      const payload = clean.slice(5);
+      if (!/^[0-9A-Z]+$/.test(payload)) return null;
+      let bits = 0n;
+      for (const ch of payload) {
+        bits = bits * 36n + BigInt(parseInt(ch, 36));
+      }
+      const keys = [];
+      for (let i = 0; i < allDiscoveries.length; i++) {
+        if ((bits >> BigInt(i)) & 1n) keys.push(markerKey(allDiscoveries[i]));
+      }
+      return keys;
     }
 
     function closeInfoCard() {
@@ -1537,6 +1668,7 @@
       }
 
       syncInfoCardFoundState(m);
+      updateInfoNav();
 
       const pathEntry = showActivePath(m);
       document.getElementById('btn-fit-path').style.display = pathEntry ? 'block' : 'none';
@@ -1588,6 +1720,47 @@
     document.getElementById('chk-labels').onchange = (e) => { document.body.classList.toggle('show-labels', e.target.checked); };
     document.getElementById('chk-soltis').onchange = (e) => { setSoltisRaised(e.target.checked); };
     document.getElementById('chk-hide-found').onchange = (e) => { hideFound = e.target.checked; renderList(); };
+
+    document.getElementById('btn-prev-disc').onclick = () => stepDiscovery(-1);
+    document.getElementById('btn-next-disc').onclick = () => stepDiscovery(1);
+
+    const backupModal = document.getElementById('backup-modal');
+    const backupExportInput = document.getElementById('backup-export-input');
+    const backupImportInput = document.getElementById('backup-import-input');
+    const backupMsg = document.getElementById('backup-msg');
+
+    document.getElementById('btn-backup-found').onclick = () => {
+      backupExportInput.value = encodeProgressCode();
+      backupImportInput.value = '';
+      backupMsg.textContent = '';
+      backupModal.classList.add('open');
+    };
+    document.getElementById('btn-backup-close').onclick = () => backupModal.classList.remove('open');
+    backupModal.onclick = (e) => { if (e.target === backupModal) backupModal.classList.remove('open'); };
+    document.getElementById('btn-backup-copy').onclick = () => {
+      backupExportInput.select();
+      navigator.clipboard?.writeText(backupExportInput.value);
+      backupMsg.style.color = 'var(--sage)';
+      backupMsg.textContent = 'Progress code copied to clipboard!';
+    };
+    document.getElementById('btn-backup-restore').onclick = () => {
+      const keys = decodeProgressCode(backupImportInput.value);
+      if (keys === null) {
+        backupMsg.style.color = '#f87171';
+        backupMsg.textContent = 'Invalid code. Expected a code starting with SOA1-...';
+        return;
+      }
+      foundSet.clear();
+      keys.forEach(k => foundSet.add(k));
+      saveFoundSet();
+      pinElems.forEach((p, k) => p.el.classList.toggle('found', foundSet.has(k)));
+      updateProgressBar();
+      renderList();
+      if (selectedDisc) syncInfoCardFoundState(selectedDisc);
+      backupExportInput.value = encodeProgressCode();
+      backupMsg.style.color = 'var(--sage)';
+      backupMsg.textContent = `Restored ${keys.length} found ${keys.length === 1 ? 'discovery' : 'discoveries'}!`;
+    };
 
     document.getElementById('btn-reset-found').onclick = () => {
       if (!confirm('Reset all found discovery checkmarks?')) return;
