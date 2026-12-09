@@ -298,7 +298,8 @@
     "tile": "fiel01a",
     "x": 5400,
     "y": 200,
-    "z": -6900
+    "z": -6900,
+    "artwork": "data/discoveries/hakken58.webp"
   },
   "discovery_4554_fiel02a": {
     "name": "The Frozen Giant",
@@ -309,7 +310,8 @@
     "tile": "fiel02a",
     "x": 2433.5,
     "y": -50,
-    "z": -3634.2
+    "z": -3634.2,
+    "artwork": "data/discoveries/hakken54.webp"
   },
   "discovery_4529_fiel03a": {
     "name": "Philosophy Stone",
@@ -320,7 +322,8 @@
     "tile": "fiel03a",
     "x": -560,
     "y": -7,
-    "z": -6470
+    "z": -6470,
+    "artwork": "data/discoveries/hakken29.webp"
   },
   "discovery_4559_fiel06a": {
     "name": "Mother Tree",
@@ -331,7 +334,8 @@
     "tile": "fiel06a",
     "x": -7098,
     "y": 230,
-    "z": -6309
+    "z": -6309,
+    "artwork": "data/discoveries/hakken59.webp"
   },
   "discovery_4578_fiel06a": {
     "name": "Ryuguu Island",
@@ -342,7 +346,8 @@
     "tile": "fiel06a",
     "x": -7878,
     "y": 270,
-    "z": -6646
+    "z": -6646,
+    "artwork": "data/discoveries/hakken78.webp"
   },
   "discovery_4546_fiel10a": {
     "name": "Mystic Orchard",
@@ -353,7 +358,8 @@
     "tile": "fiel10a",
     "x": 7755,
     "y": 50,
-    "z": -3067
+    "z": -3067,
+    "artwork": "data/discoveries/hakken46.webp"
   },
   "discovery_4585_fiel11a": {
     "name": "Deep Snow",
@@ -364,7 +370,8 @@
     "tile": "fiel11a",
     "x": 5147,
     "y": -249.6,
-    "z": -2812
+    "z": -2812,
+    "artwork": "data/discoveries/hakken85.webp"
   },
   "discovery_4562_fiel12a": {
     "name": "Southern Cross",
@@ -375,7 +382,8 @@
     "tile": "fiel12a",
     "x": 3720,
     "y": -230,
-    "z": -2750
+    "z": -2750,
+    "artwork": "data/discoveries/hakken62.webp"
   },
   "discovery_4514_fiel12a": {
     "name": "Icebird",
@@ -386,7 +394,8 @@
     "tile": "fiel12a",
     "x": 3954,
     "y": 17.8,
-    "z": -4779
+    "z": -4779,
+    "artwork": "data/discoveries/hakken14.webp"
   },
   "discovery_4573_fiel12a": {
     "name": "Ice Lens",
@@ -397,7 +406,8 @@
     "tile": "fiel12a",
     "x": 3471.1,
     "y": 102,
-    "z": -4640.7
+    "z": -4640.7,
+    "artwork": "data/discoveries/hakken73.webp"
   },
   "discovery_4579_fiel12a": {
     "name": "Tomb of Ice",
@@ -408,7 +418,8 @@
     "tile": "fiel12a",
     "x": 1673.3,
     "y": 244.4,
-    "z": -4652.7
+    "z": -4652.7,
+    "artwork": "data/discoveries/hakken79.webp"
   },
   "discovery_4538_fiel14a": {
     "name": "Blimp Wreck",
@@ -419,7 +430,8 @@
     "tile": "fiel14a",
     "x": -2633,
     "y": -76,
-    "z": -3005
+    "z": -3005,
+    "artwork": "data/discoveries/hakken38.webp"
   },
   "discovery_4528_fiel15a": {
     "name": "Giant Squid Nest",
@@ -430,7 +442,8 @@
     "tile": "fiel15a",
     "x": -4112,
     "y": 20,
-    "z": -4378
+    "z": -4378,
+    "artwork": "data/discoveries/hakken28.webp"
   },
   "discovery_4543_fiel15a": {
     "name": "Ancient Fish",
@@ -441,7 +454,8 @@
     "tile": "fiel15a",
     "x": -3351,
     "y": -265,
-    "z": -4149
+    "z": -4149,
+    "artwork": "data/discoveries/hakken43.webp"
   },
   "discovery_4510_fiel20a": {
     "name": "Ixa'ness Village",
@@ -452,7 +466,8 @@
     "tile": "fiel20a",
     "x": 6149,
     "y": -76,
-    "z": -364
+    "z": -364,
+    "artwork": "data/discoveries/hakken10.webp"
   },
   "discovery_4519_fiel20a": {
     "name": "Grieving Prince",
@@ -463,7 +478,8 @@
     "tile": "fiel20a",
     "x": 7075,
     "y": -11,
-    "z": -853
+    "z": -853,
+    "artwork": "data/discoveries/hakken19.webp"
   },
   "discovery_4542_fiel22a": {
     "name": "Beak Rock",
@@ -474,7 +490,8 @@
     "tile": "fiel22a",
     "x": 3345.5,
     "y": 30,
-    "z": -1889.6
+    "z": -1889.6,
+    "artwork": "data/discoveries/hakken42.webp"
   },
   "discovery_4518_fiel22a": {
     "name": "Moonstone Lake",
@@ -485,7 +502,8 @@
     "tile": "fiel22a",
     "x": 2744,
     "y": 230,
-    "z": -842
+    "z": -842,
+    "artwork": "data/discoveries/hakken18.webp"
   },
   "discovery_4548_fiel23a": {
     "name": "Sky Anemone",
@@ -496,7 +514,8 @@
     "tile": "fiel23a",
     "x": 1067,
     "y": 15.3,
-    "z": -2180
+    "z": -2180,
+    "artwork": "data/discoveries/hakken48.webp"
   },
   "discovery_4547_fiel26a": {
     "name": "Inverse Isle",
@@ -507,7 +526,8 @@
     "tile": "fiel26a",
     "x": -6966,
     "y": 45,
-    "z": -1533
+    "z": -1533,
+    "artwork": "data/discoveries/hakken47.webp"
   },
   "discovery_4506_fiel30a": {
     "name": "The Great Bird",
@@ -518,7 +538,8 @@
     "tile": "fiel30a",
     "x": 6332,
     "y": -31,
-    "z": 1788
+    "z": 1788,
+    "artwork": "data/discoveries/hakken06.webp"
   },
   "discovery_4503_fiel30a": {
     "name": "Observatory",
@@ -529,7 +550,8 @@
     "tile": "fiel30a",
     "x": 7118,
     "y": 205,
-    "z": 2313
+    "z": 2313,
+    "artwork": "data/discoveries/hakken03.webp"
   },
   "discovery_4504_fiel30a": {
     "name": "Alupas",
@@ -540,7 +562,8 @@
     "tile": "fiel30a",
     "x": 6748,
     "y": 323.7,
-    "z": 1801
+    "z": 1801,
+    "artwork": "data/discoveries/hakken04.webp"
   },
   "discovery_4567_fiel30a": {
     "name": "Turtula Pole",
@@ -551,7 +574,8 @@
     "tile": "fiel30a",
     "x": 6707.4,
     "y": -26.6,
-    "z": 293.3
+    "z": 293.3,
+    "artwork": "data/discoveries/hakken67.webp"
   },
   "discovery_4516_fiel31a": {
     "name": "The Golden Man",
@@ -562,7 +586,8 @@
     "tile": "fiel31a",
     "x": 5721,
     "y": 128,
-    "z": 2161
+    "z": 2161,
+    "artwork": "data/discoveries/hakken16.webp"
   },
   "discovery_4505_fiel31a": {
     "name": "Garpa Fruits",
@@ -573,7 +598,8 @@
     "tile": "fiel31a",
     "x": 5240,
     "y": -1.5,
-    "z": 910
+    "z": 910,
+    "artwork": "data/discoveries/hakken05.webp"
   },
   "discovery_4512_fiel31a": {
     "name": "Ixa'takan Palace",
@@ -584,7 +610,8 @@
     "tile": "fiel31a",
     "x": 5783,
     "y": -40,
-    "z": 1849
+    "z": 1849,
+    "artwork": "data/discoveries/hakken12.webp"
   },
   "discovery_4517_fiel32a": {
     "name": "Pirate's Grave",
@@ -597,7 +624,8 @@
     "tile": "fiel32a",
     "x": 3040.3,
     "y": -31.5,
-    "z": 417
+    "z": 417,
+    "artwork": "data/discoveries/hakken17.webp"
   },
   "discovery_4557_fiel32a": {
     "name": "Flying Machine",
@@ -608,7 +636,8 @@
     "tile": "fiel32a",
     "x": 2047,
     "y": -235,
-    "z": 560
+    "z": 560,
+    "artwork": "data/discoveries/hakken57.webp"
   },
   "discovery_4520_fiel33a": {
     "name": "Sky Coral",
@@ -621,7 +650,8 @@
     "tile": "fiel33a",
     "x": 500,
     "y": 5,
-    "z": 50
+    "z": 50,
+    "artwork": "data/discoveries/hakken20.webp"
   },
   "discovery_4527_fiel33a": {
     "name": "Silver Moon Pit",
@@ -632,7 +662,8 @@
     "tile": "fiel33a",
     "x": 491,
     "y": -40,
-    "z": 963
+    "z": 963,
+    "artwork": "data/discoveries/hakken27.webp"
   },
   "discovery_4565_fiel33a": {
     "name": "Maroon Isle",
@@ -643,7 +674,8 @@
     "tile": "fiel33a",
     "x": -1043,
     "y": 77,
-    "z": -285
+    "z": -285,
+    "artwork": "data/discoveries/hakken65.webp"
   },
   "discovery_4535_fiel34a": {
     "name": "Sandfalls",
@@ -654,7 +686,8 @@
     "tile": "fiel34a",
     "x": -2866,
     "y": 168,
-    "z": 1068
+    "z": 1068,
+    "artwork": "data/discoveries/hakken35.webp"
   },
   "discovery_4536_fiel34a": {
     "name": "Oasis",
@@ -665,7 +698,8 @@
     "tile": "fiel34a",
     "x": -3180,
     "y": -80,
-    "z": 650
+    "z": 650,
+    "artwork": "data/discoveries/hakken36.webp"
   },
   "discovery_4549_fiel34a": {
     "name": "Topple Rocks",
@@ -676,7 +710,8 @@
     "tile": "fiel34a",
     "x": -1949,
     "y": 13,
-    "z": 1468
+    "z": 1468,
+    "artwork": "data/discoveries/hakken49.webp"
   },
   "discovery_4564_fiel34a": {
     "name": "Star Sand",
@@ -687,7 +722,8 @@
     "tile": "fiel34a",
     "x": -1448.3,
     "y": -51,
-    "z": 126.9
+    "z": 126.9,
+    "artwork": "data/discoveries/hakken64.webp"
   },
   "discovery_4537_fiel35a": {
     "name": "Spice Island",
@@ -698,7 +734,8 @@
     "tile": "fiel35a",
     "x": -5390,
     "y": 20,
-    "z": 1970
+    "z": 1970,
+    "artwork": "data/discoveries/hakken37.webp"
   },
   "discovery_4540_fiel35a": {
     "name": "Ruins of Rolana",
@@ -709,7 +746,8 @@
     "tile": "fiel35a",
     "x": -3867,
     "y": 5,
-    "z": 1557
+    "z": 1557,
+    "artwork": "data/discoveries/hakken40.webp"
   },
   "discovery_4560_fiel36a": {
     "name": "Uguisu's Nest",
@@ -720,7 +758,8 @@
     "tile": "fiel36a",
     "x": -5420,
     "y": -59,
-    "z": -350
+    "z": -350,
+    "artwork": "data/discoveries/hakken60.webp"
   },
   "discovery_4561_fiel36a": {
     "name": "Guardian Walls",
@@ -731,7 +770,8 @@
     "tile": "fiel36a",
     "x": -6600,
     "y": 0,
-    "z": -160
+    "z": -160,
+    "artwork": "data/discoveries/hakken61.webp"
   },
   "discovery_4522_fiel40a": {
     "name": "Roc's Nest",
@@ -742,7 +782,8 @@
     "tile": "fiel40a",
     "x": 6271,
     "y": 90.5,
-    "z": 3769.5
+    "z": 3769.5,
+    "artwork": "data/discoveries/hakken22.webp"
   },
   "discovery_4508_fiel41a": {
     "name": "Mysterious Rings",
@@ -753,7 +794,8 @@
     "tile": "fiel41a",
     "x": 5398,
     "y": 68,
-    "z": 3813
+    "z": 3813,
+    "artwork": "data/discoveries/hakken08.webp"
   },
   "discovery_4509_fiel41a": {
     "name": "Will o' Wisps",
@@ -764,7 +806,8 @@
     "tile": "fiel41a",
     "x": 5412,
     "y": 78,
-    "z": 4098
+    "z": 4098,
+    "artwork": "data/discoveries/hakken09.webp"
   },
   "discovery_4507_fiel42a": {
     "name": "Giant's Throne",
@@ -775,7 +818,8 @@
     "tile": "fiel42a",
     "x": 3453,
     "y": 30,
-    "z": 4121
+    "z": 4121,
+    "artwork": "data/discoveries/hakken07.webp"
   },
   "discovery_4550_fiel42a": {
     "name": "Bottomless Pit",
@@ -786,7 +830,8 @@
     "tile": "fiel42a",
     "x": 3711,
     "y": -251,
-    "z": 1523
+    "z": 1523,
+    "artwork": "data/discoveries/hakken50.webp"
   },
   "discovery_4575_fiel42a": {
     "name": "Mirage Island",
@@ -797,7 +842,8 @@
     "tile": "fiel42a",
     "x": 1876,
     "y": -160,
-    "z": 4496
+    "z": 4496,
+    "artwork": "data/discoveries/hakken75.webp"
   },
   "discovery_4525_fiel43a": {
     "name": "Guidestones",
@@ -810,7 +856,8 @@
     "tile": "fiel43a",
     "x": -159,
     "y": 20,
-    "z": 3335
+    "z": 3335,
+    "artwork": "data/discoveries/hakken25.webp"
   },
   "discovery_4533_fiel43a": {
     "name": "Valuan Wreckage",
@@ -821,7 +868,8 @@
     "tile": "fiel43a",
     "x": -1183,
     "y": -215,
-    "z": 3593
+    "z": 3593,
+    "artwork": "data/discoveries/hakken33.webp"
   },
   "discovery_4532_fiel44a": {
     "name": "Ship Graveyard",
@@ -832,7 +880,8 @@
     "tile": "fiel44a",
     "x": -2150,
     "y": -62,
-    "z": 3347
+    "z": 3347,
+    "artwork": "data/discoveries/hakken32.webp"
   },
   "discovery_4563_fiel45a": {
     "name": "Iron Star",
@@ -843,7 +892,8 @@
     "tile": "fiel45a",
     "x": -3800,
     "y": 370,
-    "z": 4000
+    "z": 4000,
+    "artwork": "data/discoveries/hakken63.webp"
   },
   "discovery_4531_fiel45a": {
     "name": "Rainbow Island",
@@ -854,7 +904,8 @@
     "tile": "fiel45a",
     "x": -4338,
     "y": 380,
-    "z": 4730
+    "z": 4730,
+    "artwork": "data/discoveries/hakken31.webp"
   },
   "discovery_4545_fiel46a": {
     "name": "Dheerse",
@@ -865,7 +916,8 @@
     "tile": "fiel46a",
     "x": -7708,
     "y": 36,
-    "z": 4563
+    "z": 4563,
+    "artwork": "data/discoveries/hakken45.webp"
   },
   "discovery_4580_fiel46a": {
     "name": "Stone Lovers",
@@ -876,7 +928,8 @@
     "tile": "fiel46a",
     "x": -6470.3,
     "y": -240,
-    "z": 4177.4
+    "z": 4177.4,
+    "artwork": "data/discoveries/hakken80.webp"
   },
   "discovery_4526_fiel51a": {
     "name": "Looper's Nest",
@@ -887,7 +940,8 @@
     "tile": "fiel51a",
     "x": 5436,
     "y": 7,
-    "z": 5252
+    "z": 5252,
+    "artwork": "data/discoveries/hakken26.webp"
   },
   "discovery_4569_fiel51a": {
     "name": "Giant's Hammer",
@@ -898,7 +952,8 @@
     "tile": "fiel51a",
     "x": 4411.6,
     "y": -30.4,
-    "z": 5002.4
+    "z": 5002.4,
+    "artwork": "data/discoveries/hakken69.webp"
   },
   "discovery_4515_fiel52a": {
     "name": "Lighthouse Ruins",
@@ -909,7 +964,8 @@
     "tile": "fiel52a",
     "x": 2392,
     "y": -2,
-    "z": 6261
+    "z": 6261,
+    "artwork": "data/discoveries/hakken15.webp"
   },
   "discovery_4523_fiel53a": {
     "name": "Stone City",
@@ -920,7 +976,8 @@
     "tile": "fiel53a",
     "x": -896,
     "y": 2.2,
-    "z": 6900
+    "z": 6900,
+    "artwork": "data/discoveries/hakken23.webp"
   },
   "discovery_4524_fiel53a": {
     "name": "Ancient Palace",
@@ -931,7 +988,8 @@
     "tile": "fiel53a",
     "x": -292,
     "y": 42,
-    "z": 5093
+    "z": 5093,
+    "artwork": "data/discoveries/hakken24.webp"
   },
   "discovery_4500_fiel54a": {
     "name": "Dancing Lights",
@@ -942,7 +1000,8 @@
     "tile": "fiel54a",
     "x": -2100,
     "y": -220,
-    "z": 4870
+    "z": 4870,
+    "artwork": "data/discoveries/hakken00.webp"
   },
   "discovery_4502_fiel54a": {
     "name": "Rabbats",
@@ -953,7 +1012,8 @@
     "tile": "fiel54a",
     "x": -2128,
     "y": -210.4,
-    "z": 5582
+    "z": 5582,
+    "artwork": "data/discoveries/hakken02.webp"
   },
   "discovery_4530_fiel54a": {
     "name": "Skull Rock",
@@ -964,7 +1024,8 @@
     "tile": "fiel54a",
     "x": -3293.7,
     "y": 55.1,
-    "z": 6681
+    "z": 6681,
+    "artwork": "data/discoveries/hakken30.webp"
   },
   "discovery_4577_fiel54a": {
     "name": "Sky Ladder",
@@ -975,7 +1036,8 @@
     "tile": "fiel54a",
     "x": -1592.2,
     "y": 239.7,
-    "z": 6287
+    "z": 6287,
+    "artwork": "data/discoveries/hakken77.webp"
   },
   "wandering_4541_a099aa": {
     "name": "Flutterflies",
@@ -986,7 +1048,8 @@
     "tile": "a099aa",
     "x": 4979,
     "y": 223,
-    "z": 3082
+    "z": 3082,
+    "artwork": "data/discoveries/hakken41.webp"
   },
   "wandering_4555_a099aa": {
     "name": "The Ghost Ship",
@@ -997,7 +1060,8 @@
     "tile": "a099aa",
     "x": -641,
     "y": 260,
-    "z": -3834
+    "z": -3834,
+    "artwork": "data/discoveries/hakken55.webp"
   },
   "wandering_4501_a099aa": {
     "name": "Wanderbirds",
@@ -1008,7 +1072,8 @@
     "tile": "a099aa",
     "x": -6329,
     "y": 102,
-    "z": 5710
+    "z": 5710,
+    "artwork": "data/discoveries/hakken01.webp"
   },
   "wandering_4534_a099aa": {
     "name": "Wandering Lake",
@@ -1019,7 +1084,8 @@
     "tile": "a099aa",
     "x": -2689,
     "y": -29,
-    "z": 1943
+    "z": 1943,
+    "artwork": "data/discoveries/hakken34.webp"
   },
   "wandering_4566_a099aa": {
     "name": "Comma Rock",
@@ -1030,7 +1096,8 @@
     "tile": "a099aa",
     "x": 2608,
     "y": -62,
-    "z": -2430
+    "z": -2430,
+    "artwork": "data/discoveries/hakken66.webp"
   },
   "wandering_4568_a099aa": {
     "name": "Wings of Gold",
@@ -1041,7 +1108,8 @@
     "tile": "a099aa",
     "x": 6807,
     "y": 140,
-    "z": 1699
+    "z": 1699,
+    "artwork": "data/discoveries/hakken68.webp"
   },
   "wandering_4570_a099aa": {
     "name": "Tricyclone",
@@ -1052,7 +1120,8 @@
     "tile": "a099aa",
     "x": 4313,
     "y": -98,
-    "z": 4321
+    "z": 4321,
+    "artwork": "data/discoveries/hakken70.webp"
   },
   "wandering_4571_a099aa": {
     "name": "Map of Ages",
@@ -1063,7 +1132,8 @@
     "tile": "a099aa",
     "x": -3355,
     "y": -110,
-    "z": 4700
+    "z": 4700,
+    "artwork": "data/discoveries/hakken71.webp"
   },
   "wandering_4572_a099aa": {
     "name": "Balloon Seed",
@@ -1074,7 +1144,8 @@
     "tile": "a099aa",
     "x": -3626,
     "y": 95,
-    "z": 7000
+    "z": 7000,
+    "artwork": "data/discoveries/hakken72.webp"
   },
   "wandering_4574_a099aa": {
     "name": "Paper Airship",
@@ -1085,7 +1156,8 @@
     "tile": "a099aa",
     "x": 5647,
     "y": 120,
-    "z": -2812
+    "z": -2812,
+    "artwork": "data/discoveries/hakken74.webp"
   },
   "wandering_4576_a099aa": {
     "name": "Ryuguu Turtle",
@@ -1096,7 +1168,8 @@
     "tile": "a099aa",
     "x": -7878,
     "y": 340,
-    "z": -6646
+    "z": -6646,
+    "artwork": "data/discoveries/hakken76.webp"
   },
   "wandering_4581_a099aa": {
     "name": "Deep Iron Star",
@@ -1107,7 +1180,8 @@
     "tile": "a099aa",
     "x": -8362,
     "y": -219,
-    "z": -202
+    "z": -202,
+    "artwork": "data/discoveries/hakken81.webp"
   },
   "wandering_4582_a099aa": {
     "name": "Sky Train",
@@ -1118,7 +1192,8 @@
     "tile": "a099aa",
     "x": -3867,
     "y": 323,
-    "z": 1557
+    "z": 1557,
+    "artwork": "data/discoveries/hakken82.webp"
   },
   "wandering_4583_a099aa": {
     "name": "Flying Flail",
@@ -1129,7 +1204,8 @@
     "tile": "a099aa",
     "x": 540,
     "y": 323,
-    "z": 5050
+    "z": 5050,
+    "artwork": "data/discoveries/hakken83.webp"
   },
   "wandering_4584_a099aa": {
     "name": "Rolling Stone",
@@ -1140,7 +1216,8 @@
     "tile": "a099aa",
     "x": -7220,
     "y": -251,
-    "z": -1160
+    "z": -1160,
+    "artwork": "data/discoveries/hakken84.webp"
   },
   "wandering_4586_a099aa": {
     "name": "Longline",
@@ -1151,7 +1228,8 @@
     "tile": "a099aa",
     "x": 5696,
     "y": 30,
-    "z": -5433
+    "z": -5433,
+    "artwork": "data/discoveries/hakken86.webp"
   },
   "discovery_4539_fiel04a": {
     "name": "Balloon Flower",
@@ -1162,7 +1240,8 @@
     "tile": "fiel04a",
     "x": -3330,
     "y": 100,
-    "z": -6800
+    "z": -6800,
+    "artwork": "data/discoveries/hakken39.webp"
   },
   "discovery_5885_fiel02a": {
     "name": "Aurora",
@@ -1173,7 +1252,8 @@
     "tile": "fiel02a",
     "x": 3000,
     "y": 400,
-    "z": -5400
+    "z": -5400,
+    "artwork": "data/discoveries/hakken21.webp"
   },
   "enemy_ship_8511_fiel02a": {
     "name": "Alania",
@@ -2658,6 +2738,7 @@
     "tile": "a099aa",
     "x": 733,
     "y": 196,
-    "z": 1864
+    "z": 1864,
+    "artwork": "data/discoveries/hakken88.webp"
   }
 }

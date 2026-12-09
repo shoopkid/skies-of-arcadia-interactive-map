@@ -299,11 +299,20 @@
 
     /* Discovery Detail Card (Top-Right Desktop / Bottom-Sheet Mobile) */
     #info-card {
-      position: absolute; top: 12px; right: 12px; width: 348px; max-width: calc(100% - 24px); z-index: 28;
+      position: absolute; top: 12px; right: 12px; width: 348px; max-width: calc(100% - 24px);
+      max-height: calc(100dvh - 88px); overflow-y: auto; z-index: 28;
       background: rgba(20, 27, 36, 0.97); border: 1px solid var(--brass); border-radius: 5px;
       padding: 16px 17px;
       box-shadow: inset 0 0 0 1px var(--brass-faint), 0 14px 40px rgba(0,0,0,0.65);
       display: none;
+    }
+    #info-art-wrap {
+      display: none; justify-content: center; align-items: center;
+      margin: 4px 0 12px;
+    }
+    #info-art {
+      width: 204px; height: 204px; object-fit: contain; display: block;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.68));
     }
     .sheet-handle {
       display: none; width: 38px; height: 4px; border-radius: 2px;
@@ -429,6 +438,7 @@
         max-height: 54dvh; overflow-y: auto;
       }
       .sheet-handle { display: block; }
+      #info-art { width: 156px; height: 156px; }
     }
   </style>
   <script type="importmap">
@@ -535,6 +545,7 @@
         <button id="info-close" title="Close">×</button>
         <h2 id="info-title"></h2>
         <div class="info-tags" id="info-tags"></div>
+        <div id="info-art-wrap"><img id="info-art" alt="Discovery artwork" /></div>
         <div id="info-desc"></div>
         <div id="info-sell"><span class="sell-lbl">Sells for</span><span class="sell-val" id="info-sell-val"></span></div>
         <div id="info-notes"></div>
@@ -1477,6 +1488,16 @@
         chips.push(`<span class="pill pill-gc" style="font-size:12px;padding:3px 8px;">Legends Exclusive</span>`);
       }
       document.getElementById('info-tags').innerHTML = chips.join('');
+
+      const artWrap = document.getElementById('info-art-wrap');
+      const artImg = document.getElementById('info-art');
+      if (tag.artwork) {
+        artImg.src = tag.artwork;
+        artImg.alt = `${tag.name || 'Discovery'} artwork`;
+        artWrap.style.display = 'flex';
+      } else {
+        artWrap.style.display = 'none';
+      }
 
       const descEl = document.getElementById('info-desc');
       if (tag.description) {
