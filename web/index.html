@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Skies of Arcadia Discoveries Map</title>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -12,67 +12,73 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #081220;
-      --hull: #0b1627;
-      --hull-deep: #07101e;
-      --hull-hover: rgba(207, 167, 90, 0.12);
+      --bg: #17120d;
+      --hull: #1f1812;
+      --hull-deep: #15100c;
+      --hull-hover: rgba(207, 167, 90, 0.14);
       --brass: #cfa75a;
-      --brass-bright: #ebd096;
-      --brass-dim: rgba(207, 167, 90, 0.34);
+      --brass-bright: #ecd29b;
+      --brass-dim: rgba(207, 167, 90, 0.36);
       --brass-faint: rgba(207, 167, 90, 0.16);
-      --ivory: #f2ead9;
-      --muted: #93a3b8;
+      --ivory: #f4ecdc;
+      --muted: #a99b86;
       --gold: #e0b34c;
-      --amethyst: #c87de0;
+      --amethyst: #b967d6;
+      --sage: #5fb87c;
       --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
       overflow: hidden; background: var(--bg);
       font-family: var(--sans); color: var(--ivory); user-select: none;
     }
 
-    /* 30/70 Split Layout (rdr2map / MapGenie style) */
-    #app {
-      display: flex; width: 100vw; height: 100vh; overflow: hidden;
-    }
+    /* 30/70 Split Layout */
+    #app { display: flex; width: 100vw; height: 100dvh; overflow: hidden; }
 
-    /* Left 30% Guide Sidebar */
+    /* Left 30% Warm Walnut & Brass Guide Sidebar */
     #sidebar {
-      width: 30%; min-width: 330px; max-width: 440px; height: 100%;
-      flex-shrink: 0; z-index: 20;
+      width: 30%; min-width: 332px; max-width: 440px; height: 100%;
+      flex-shrink: 0; z-index: 30;
       background: var(--hull); border-right: 1px solid var(--brass-dim);
       display: flex; flex-direction: column; overflow: hidden;
-      transition: margin-left 0.22s ease;
+      transition: transform 0.24s ease, margin-left 0.24s ease;
     }
     #sidebar.collapsed { margin-left: -440px; }
 
     .sb-top {
-      padding: 15px 16px 12px;
-      background: linear-gradient(180deg, rgba(207,167,90,0.09) 0%, rgba(0,0,0,0) 100%);
+      padding: 14px 16px 12px;
+      background: linear-gradient(180deg, rgba(207,167,90,0.11) 0%, rgba(0,0,0,0) 100%);
       border-bottom: 1px solid var(--brass-dim);
     }
     .sb-brand {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
       margin-bottom: 10px;
     }
     .sb-title {
       font-size: 16px; font-weight: 700; letter-spacing: 0.1px; color: var(--brass-bright);
     }
-    #load-status { font-size: 12px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+    .sb-top-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    #load-status { font-size: 12px; color: var(--muted); font-weight: 600; }
+    #sb-close-mobile {
+      display: none; background: var(--hull-deep); border: 1px solid var(--brass-dim);
+      color: var(--brass-bright); border-radius: 4px; width: 34px; height: 34px;
+      font-size: 20px; line-height: 1; cursor: pointer; align-items: center; justify-content: center;
+    }
 
     .search-wrap { position: relative; }
     #search-input {
-      width: 100%; background: var(--hull-deep); border: 1px solid rgba(207,167,90,0.28);
-      border-radius: 3px; padding: 8px 30px 8px 11px; color: var(--ivory); font-size: 13.5px;
+      width: 100%; background: var(--hull-deep); border: 1px solid rgba(207,167,90,0.3);
+      border-radius: 4px; padding: 9px 32px 9px 11px; color: var(--ivory); font-size: 14px;
       outline: none; font-family: var(--sans); user-select: text;
     }
-    #search-input::placeholder { color: #6f8096; }
+    #search-input::placeholder { color: #837563; }
     #search-input:focus { border-color: var(--brass-bright); }
     #search-clear {
-      position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
-      background: none; border: none; color: var(--muted); cursor: pointer; font-size: 17px; display: none;
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-size: 19px; width: 28px; height: 28px; display: none;
     }
     #search-clear:hover { color: var(--brass-bright); }
 
@@ -80,12 +86,12 @@
     .sb-filters {
       padding: 11px 16px 10px; border-bottom: 1px solid var(--brass-dim);
       display: flex; flex-direction: column; gap: 9px; flex-shrink: 0;
-      background: rgba(7, 14, 26, 0.55);
+      background: rgba(16, 12, 8, 0.55);
     }
     .filter-row { display: flex; flex-direction: column; gap: 4px; }
     .sec-label {
       font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 1px; color: var(--brass);
+      letter-spacing: 0.9px; color: var(--brass);
       display: flex; justify-content: space-between; align-items: center;
     }
     .seg-bar { display: grid; gap: 4px; }
@@ -94,49 +100,78 @@
     .seg-btn {
       background: var(--hull-deep); color: var(--muted);
       border: 1px solid var(--brass-faint); border-radius: 3px;
-      padding: 5px 4px; font-size: 12px; font-weight: 600; cursor: pointer;
-      transition: all 0.13s ease; text-align: center;
+      padding: 6px 4px; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.13s ease; text-align: center; min-height: 30px;
     }
     .seg-btn:hover { color: var(--ivory); border-color: var(--brass-dim); }
     .seg-btn.active {
-      background: rgba(207, 167, 90, 0.22); color: var(--brass-bright);
+      background: rgba(207, 167, 90, 0.24); color: var(--brass-bright);
       border-color: var(--brass-bright);
     }
 
     .map-toggles {
-      display: flex; flex-wrap: wrap; gap: 10px; padding-top: 2px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding-top: 2px;
     }
     .chk-inline {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12.5px; color: var(--ivory); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12.5px; color: var(--ivory); cursor: pointer; min-height: 26px;
     }
-    .chk-inline input { accent-color: var(--brass); width: 14px; height: 14px; cursor: pointer; margin: 0; }
+    .chk-inline input { accent-color: var(--brass); width: 15px; height: 15px; cursor: pointer; margin: 0; flex-shrink: 0; }
 
-    /* Discovery List Header & Scrollable List */
-    .list-hdr {
-      padding: 9px 16px 7px; border-bottom: 1px solid var(--brass-faint);
-      display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+    /* Progress Tracker Bar */
+    .progress-wrap {
+      padding: 9px 16px 8px; border-bottom: 1px solid var(--brass-faint);
+      display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;
+      background: rgba(207, 167, 90, 0.05);
     }
-    #results-count { font-size: 12px; font-weight: 600; color: var(--brass-bright); }
+    .progress-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12px;
+    }
+    .progress-stats { display: flex; align-items: center; gap: 8px; }
+    #found-count { color: var(--sage); font-weight: 700; }
+    #results-count { color: var(--brass-bright); font-weight: 600; }
+    .mini-link {
+      background: none; border: none; color: var(--muted); font-size: 11.5px;
+      cursor: pointer; padding: 0; text-decoration: underline;
+    }
+    .mini-link:hover { color: var(--brass-bright); }
+    .progress-track {
+      height: 5px; border-radius: 3px; background: var(--hull-deep);
+      border: 1px solid var(--brass-faint); overflow: hidden;
+    }
+    #progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #4da368, #7fd89b);
+      transition: width 0.25s ease;
+    }
 
+    /* Scrollable Discovery Guide List */
     #disc-list {
-      flex: 1; overflow-y: auto; padding: 6px 10px 14px;
+      flex: 1; overflow-y: auto; padding: 6px 10px 18px;
       display: flex; flex-direction: column; gap: 3px;
+      -webkit-overflow-scrolling: touch;
     }
     #disc-list::-webkit-scrollbar { width: 6px; }
     #disc-list::-webkit-scrollbar-thumb { background: var(--brass-dim); border-radius: 3px; }
 
     .disc-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px; border-radius: 3px; cursor: pointer;
-      border: 1px solid transparent; transition: background 0.12s ease, border-color 0.12s ease;
+      padding: 8px 9px; border-radius: 4px; cursor: pointer; min-height: 40px;
+      border: 1px solid transparent; transition: background 0.12s ease, border-color 0.12s ease, opacity 0.15s ease;
     }
     .disc-row:hover { background: var(--hull-hover); border-color: var(--brass-dim); }
     .disc-row.active {
-      background: rgba(207, 167, 90, 0.2); border-color: var(--brass-bright);
+      background: rgba(207, 167, 90, 0.22); border-color: var(--brass-bright);
     }
+    .disc-row.found { opacity: 0.58; }
+    .disc-row.found .disc-name { text-decoration: line-through; color: var(--muted); }
     .disc-left {
-      display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+      display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1;
+    }
+    .row-found-chk {
+      accent-color: var(--sage); width: 16px; height: 16px; cursor: pointer;
+      margin: 0; flex-shrink: 0;
     }
     .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .dot-disc { background: var(--gold); }
@@ -153,65 +188,92 @@
     .pill {
       font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 2px;
     }
-    .pill-wand { background: rgba(200,125,224,0.18); color: #e8c2f5; border: 1px solid rgba(200,125,224,0.4); }
-    .pill-hid { background: rgba(147,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(147,163,184,0.4); }
-    .pill-gc { background: rgba(168,120,215,0.22); color: #dfc4f7; border: 1px solid rgba(168,120,215,0.5); }
-    .disc-sky { font-size: 11.5px; color: var(--muted); min-width: 36px; text-align: right; flex-shrink: 0; }
+    .pill-wand { background: rgba(185,103,214,0.2); color: #ebc6f8; border: 1px solid rgba(185,103,214,0.45); }
+    .pill-hid { background: rgba(169,155,134,0.16); color: #dfd4c3; border: 1px solid rgba(169,155,134,0.42); }
+    .pill-gc { background: rgba(168,120,215,0.22); color: #e2c9f7; border: 1px solid rgba(168,120,215,0.5); }
+    .pill-found { background: rgba(95,184,124,0.2); color: #9de5b4; border: 1px solid rgba(95,184,124,0.48); }
+    .disc-sky { font-size: 11.5px; color: var(--muted); min-width: 34px; text-align: right; flex-shrink: 0; }
 
     /* Right 70% Map Stage */
     #map-stage {
       flex: 1; position: relative; height: 100%; overflow: hidden;
-      background: #1a1510;
+      background: #17120d;
     }
-    #canvas-wrap { position: absolute; inset: 0; cursor: grab; }
+    #canvas-wrap {
+      position: absolute; inset: 0; cursor: grab;
+      touch-action: none;
+    }
     #canvas-wrap.grabbing { cursor: grabbing; }
-    #pins-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+    #towns-layer {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+      z-index: 8; display: none;
+    }
+    body.show-towns #towns-layer { display: block; }
+    .town-banner {
+      position: absolute; transform: translate(-50%, -50%);
+      background: url('data/map-label.png') center / 100% 100% no-repeat;
+      color: #000000; padding: 4px 16px 5px 18px;
+      font-size: 12.5px; font-weight: 700; white-space: nowrap;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));
+      opacity: 0.92; pointer-events: none;
+    }
 
-    /* Dotted Map Icons (rdr2map.com style) */
+    #pins-layer {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 12;
+      --pin-sz: 20px; --pin-fs: 9.5px;
+    }
+
+    /* Dotted Map Icons (Dynamically Scaled with Zoom) */
     .map-pin {
       position: absolute; transform: translate(-50%, -50%);
-      width: 24px; height: 24px; border-radius: 50%;
+      width: var(--pin-sz); height: var(--pin-sz); border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 10.5px; font-weight: 700; line-height: 1;
+      font-size: var(--pin-fs); font-weight: 700; line-height: 1;
       pointer-events: auto; cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
-      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.72);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.72);
+    }
+    /* Generous invisible touch hit area without visually enlarging the dot */
+    .map-pin::after {
+      content: ''; position: absolute; inset: -7px; border-radius: 50%;
     }
     .map-pin.static {
-      background: #e0b34c; color: #120c02; border: 2px solid #fff7e0;
+      background: #e0b34c; color: #140c02; border: 2px solid #fff8e4;
     }
     .map-pin.wandering {
-      background: #c87de0; color: #16051d; border: 2px solid #fae8ff;
+      background: #9333ea; color: #ffffff; border: 2px solid #f5d0fe;
     }
-    .map-pin.hidden-disc {
-      border-style: dashed;
+    .map-pin.hidden-disc { border-style: dashed; }
+    .map-pin.found {
+      opacity: 0.45;
+      background: #4e7a5d !important; color: #e9f9ee !important;
+      border-color: #bfe8cd !important;
     }
     .map-pin:hover, .map-pin.hovered {
-      transform: translate(-50%, -50%) scale(1.28);
-      z-index: 25;
-      box-shadow: 0 0 0 3px rgba(235, 208, 150, 0.55), 0 4px 12px rgba(0,0,0,0.85);
+      transform: translate(-50%, -50%) scale(1.3);
+      opacity: 1; z-index: 25;
+      box-shadow: 0 0 0 3px rgba(236, 210, 155, 0.65), 0 4px 12px rgba(0,0,0,0.85);
     }
     .map-pin.selected {
-      transform: translate(-50%, -50%) scale(1.36);
-      z-index: 30;
-      box-shadow: 0 0 0 4px #ffffff, 0 0 18px rgba(235, 208, 150, 0.9);
+      transform: translate(-50%, -50%) scale(1.38);
+      opacity: 1; z-index: 30;
+      box-shadow: 0 0 0 4px #ffffff, 0 0 18px rgba(236, 210, 155, 0.95);
     }
 
-    /* Optional Compact Map Name Labels under dots */
     .pin-lbl {
       position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
       margin-top: 3px; padding: 2px 6px; border-radius: 2px;
-      background: rgba(8, 16, 30, 0.9); border: 1px solid rgba(207, 167, 90, 0.45);
+      background: rgba(24, 18, 12, 0.92); border: 1px solid rgba(207, 167, 90, 0.5);
       color: var(--ivory); font-size: 11.5px; font-weight: 600;
       white-space: nowrap; pointer-events: none; display: none;
     }
     body.show-labels .pin-lbl { display: block; }
     .map-pin:hover .pin-lbl, .map-pin.selected .pin-lbl { display: block; }
 
-    /* Hover Tooltip */
+    /* Hover Tooltip (Desktop) */
     #pin-tooltip {
-      position: fixed; z-index: 40; pointer-events: none; display: none;
-      background: rgba(9, 18, 33, 0.96); border: 1px solid var(--brass);
+      position: fixed; z-index: 45; pointer-events: none; display: none;
+      background: rgba(24, 18, 12, 0.96); border: 1px solid var(--brass);
       border-radius: 3px; padding: 6px 10px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
       font-size: 12.5px; color: var(--ivory); white-space: nowrap;
@@ -222,29 +284,37 @@
     /* Sidebar Toggle Button */
     #toggle-sidebar {
       position: absolute; top: 12px; left: 12px; z-index: 25;
-      background: rgba(11, 22, 39, 0.92); color: var(--brass-bright);
+      background: rgba(31, 24, 18, 0.94); color: var(--brass-bright);
       border: 1px solid var(--brass-dim); border-radius: 4px;
-      padding: 7px 11px; cursor: pointer; font-size: 15px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      padding: 8px 12px; min-height: 40px; cursor: pointer;
+      font-size: 14px; font-weight: 600; font-family: var(--sans);
+      display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.48);
     }
     #toggle-sidebar:hover { border-color: var(--brass-bright); color: #fff; }
+    .toggle-txt { display: none; }
 
-    /* Discovery Detail Card (Top-Right of Map Stage) */
+    /* Discovery Detail Card (Top-Right Desktop / Bottom-Sheet Mobile) */
     #info-card {
-      position: absolute; top: 12px; right: 12px; width: 340px; max-width: calc(100% - 24px); z-index: 25;
-      background: rgba(11, 22, 39, 0.96); border: 1px solid var(--brass); border-radius: 4px;
+      position: absolute; top: 12px; right: 12px; width: 348px; max-width: calc(100% - 24px); z-index: 28;
+      background: rgba(31, 24, 18, 0.97); border: 1px solid var(--brass); border-radius: 5px;
       padding: 16px 17px;
-      box-shadow: inset 0 0 0 1px var(--brass-faint), 0 14px 40px rgba(0,0,0,0.62);
+      box-shadow: inset 0 0 0 1px var(--brass-faint), 0 14px 40px rgba(0,0,0,0.65);
       display: none;
     }
+    .sheet-handle {
+      display: none; width: 38px; height: 4px; border-radius: 2px;
+      background: var(--brass-dim); margin: -4px auto 10px;
+    }
     #info-close {
-      position: absolute; top: 9px; right: 12px; background: none; border: none;
-      color: var(--muted); cursor: pointer; font-size: 20px;
+      position: absolute; top: 8px; right: 10px; background: none; border: none;
+      color: var(--muted); cursor: pointer; font-size: 22px; width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
     }
     #info-close:hover { color: var(--brass-bright); }
     #info-title {
       margin: 0 0 10px; font-size: 17.5px; font-weight: 700;
-      color: var(--brass-bright); display: flex; align-items: center; gap: 8px; padding-right: 24px;
+      color: var(--brass-bright); display: flex; align-items: center; gap: 8px; padding-right: 30px;
     }
     .info-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
     .info-chip {
@@ -254,66 +324,69 @@
     #info-desc {
       font-size: 13.5px; line-height: 1.58; color: var(--ivory);
       background: var(--hull-deep); border: 1px solid var(--brass-faint);
-      border-left: 2px solid var(--brass); border-radius: 2px;
+      border-left: 2px solid var(--brass); border-radius: 3px;
       padding: 10px 12px; margin-bottom: 10px; display: none; user-select: text;
       white-space: pre-line;
     }
     #info-sell {
       display: none; justify-content: space-between; align-items: center;
-      font-size: 13px; padding: 7px 11px; margin-bottom: 10px; border-radius: 2px;
-      background: rgba(207, 167, 90, 0.12); border: 1px solid var(--brass-dim);
+      font-size: 13px; padding: 7px 11px; margin-bottom: 10px; border-radius: 3px;
+      background: rgba(207, 167, 90, 0.13); border: 1px solid var(--brass-dim);
     }
     #info-sell .sell-lbl { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; }
     #info-sell .sell-val { color: var(--brass-bright); font-weight: 700; font-size: 14px; }
     #info-notes {
-      font-size: 13px; line-height: 1.5; color: #e2dac9;
+      font-size: 13px; line-height: 1.5; color: #e2d8c5;
       background: var(--hull-deep); border-left: 2px solid var(--brass);
       padding: 8px 10px; margin-bottom: 11px; display: none;
     }
-    .info-actions { display: flex; gap: 6px; }
+    .info-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     button.ui-btn {
       background: var(--hull-deep); color: var(--ivory);
-      border: 1px solid rgba(207,167,90,0.3); border-radius: 3px;
-      padding: 7px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      border: 1px solid rgba(207,167,90,0.32); border-radius: 4px;
+      padding: 8px 10px; min-height: 36px; font-size: 12.5px; font-weight: 600; cursor: pointer;
       transition: all 0.13s ease; font-family: var(--sans);
     }
     button.ui-btn:hover { background: var(--hull-hover); border-color: var(--brass-bright); color: #fff; }
-    .info-actions button { flex: 1; }
+    button.ui-btn.found-on {
+      background: rgba(95, 184, 124, 0.22); border-color: var(--sage); color: #a7ebc0;
+    }
+    .info-actions button { flex: 1 1 auto; }
 
-    /* Bottom-Right Zoom Controls (Leaflet / rdr2map style) */
+    /* Bottom-Right Zoom Controls */
     #zoom-controls {
-      position: absolute; bottom: 16px; right: 16px; z-index: 20;
-      display: flex; flex-direction: column; gap: 4px;
+      position: absolute; bottom: 16px; right: 16px; z-index: 22;
+      display: flex; flex-direction: column; gap: 5px;
     }
     #zoom-controls button {
-      width: 38px; height: 38px; padding: 0; font-size: 17px; font-weight: 700;
+      width: 42px; height: 42px; padding: 0; font-size: 18px; font-weight: 700;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(11, 22, 39, 0.94); border: 1px solid var(--brass-dim);
-      color: var(--brass-bright); border-radius: 4px; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+      background: rgba(31, 24, 18, 0.94); border: 1px solid var(--brass-dim);
+      color: var(--brass-bright); border-radius: 5px; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.52);
     }
-    #zoom-controls button:hover { border-color: var(--brass-bright); background: #142744; color: #fff; }
+    #zoom-controls button:hover { border-color: var(--brass-bright); background: #2d2219; color: #fff; }
     #zoom-controls button.fit-btn { font-size: 11px; letter-spacing: 0.4px; }
 
-    /* Bottom-Left Map Legend & Hint */
+    /* Bottom-Left Map Legend */
     #map-legend {
       position: absolute; bottom: 16px; left: 16px; z-index: 15;
-      background: rgba(10, 19, 34, 0.88); border: 1px solid var(--brass-faint);
-      border-radius: 3px; padding: 6px 11px; font-size: 12px; color: var(--muted);
+      background: rgba(25, 19, 14, 0.9); border: 1px solid var(--brass-faint);
+      border-radius: 4px; padding: 6px 11px; font-size: 12px; color: var(--muted);
       display: flex; align-items: center; gap: 12px;
     }
     .leg-item { display: inline-flex; align-items: center; gap: 5px; color: var(--ivory); }
     .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .leg-dot.static { background: var(--gold); border: 1.5px solid #fff7e0; }
-    .leg-dot.wand { background: var(--amethyst); border: 1.5px solid #fae8ff; }
-    .leg-dot.hid { background: transparent; border: 1.5px dashed #cbd5e1; }
+    .leg-dot.static { background: var(--gold); border: 1.5px solid #fff8e4; }
+    .leg-dot.wand { background: #9333ea; border: 1.5px solid #f5d0fe; }
+    .leg-dot.hid { background: transparent; border: 1.5px dashed #dfd4c3; }
 
     /* Loading Bar & Pill */
     #loader-bar { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100; background: rgba(207,167,90,0.12); }
     #loader-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brass), var(--brass-bright)); transition: width 0.2s ease, opacity 0.5s ease; }
     #loading-pill {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 90;
-      background: rgba(11, 22, 39, 0.95); border: 1px solid var(--brass); border-radius: 3px;
+      background: rgba(31, 24, 18, 0.96); border: 1px solid var(--brass); border-radius: 4px;
       box-shadow: 0 12px 36px rgba(0,0,0,0.6);
       padding: 10px 22px; font-size: 13.5px; font-weight: 600; color: var(--brass-bright);
       display: flex; align-items: center; gap: 10px; transition: opacity 0.45s ease; pointer-events: none;
@@ -325,11 +398,35 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* Mobile / Touch Companion Layout */
+    #mobile-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.52); z-index: 29;
+    }
     @media (max-width: 820px) {
-      #sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 84vw; max-width: 360px; }
-      #sidebar.collapsed { margin-left: -380px; }
+      #sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0;
+        width: 86vw; min-width: 0; max-width: 370px;
+        margin-left: 0 !important; transform: translateX(0);
+        box-shadow: 12px 0 36px rgba(0,0,0,0.7);
+      }
+      #sidebar.collapsed { transform: translateX(-105%); }
+      #sidebar:not(.collapsed) ~ #mobile-backdrop { display: block; }
+      #sb-close-mobile { display: inline-flex; }
+      .toggle-txt { display: inline; }
       #map-legend { display: none; }
-      #info-card { top: auto; bottom: 12px; right: 62px; left: 12px; width: auto; }
+      .seg-btn { min-height: 36px; font-size: 12.5px; }
+      .disc-row { min-height: 46px; padding: 10px 10px; }
+      .row-found-chk { width: 20px; height: 20px; }
+      button.ui-btn { min-height: 42px; font-size: 13px; }
+      #zoom-controls button { width: 44px; height: 44px; }
+      #info-card {
+        top: auto; bottom: 0; left: 0; right: 0;
+        width: 100%; max-width: 100%;
+        border-radius: 12px 12px 0 0; border-bottom: none; border-left: none; border-right: none;
+        padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+        max-height: 54dvh; overflow-y: auto;
+      }
+      .sheet-handle { display: block; }
     }
   </style>
   <script type="importmap">
@@ -350,7 +447,10 @@
       <div class="sb-top">
         <div class="sb-brand">
           <span class="sb-title">Skies of Arcadia Discoveries Map</span>
-          <span id="load-status">Loading…</span>
+          <span class="sb-top-right">
+            <span id="load-status">Loading…</span>
+            <button id="sb-close-mobile" title="Close Drawer">×</button>
+          </span>
         </div>
         <div class="search-wrap">
           <input type="text" id="search-input" placeholder="Search discoveries by name, #number..." autocomplete="off" />
@@ -395,30 +495,41 @@
         </div>
 
         <div class="map-toggles">
-          <label class="chk-inline"><input type="checkbox" id="chk-all-paths" /> All Wandering Paths</label>
+          <label class="chk-inline"><input type="checkbox" id="chk-all-paths" /> Wandering Paths</label>
+          <label class="chk-inline"><input type="checkbox" id="chk-towns" /> Show Towns</label>
           <label class="chk-inline"><input type="checkbox" id="chk-labels" /> Show Names</label>
           <label class="chk-inline"><input type="checkbox" id="chk-rifts" checked /> Sky Rifts</label>
+          <label class="chk-inline"><input type="checkbox" id="chk-hide-found" /> Hide Found</label>
         </div>
       </div>
 
-      <div class="list-hdr">
-        <span class="sec-label" style="margin:0;">Discoveries</span>
-        <span id="results-count">0 / 81</span>
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span class="progress-stats">
+            <span id="found-count">Found: 0 / 81</span>
+            <button class="mini-link" id="btn-reset-found" style="display:none;">Reset</button>
+          </span>
+          <span id="results-count">0 / 81</span>
+        </div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
       </div>
 
       <div id="disc-list"></div>
     </aside>
+    <div id="mobile-backdrop"></div>
 
     <!-- Right 70% Strictly Top-Down Map Viewport -->
     <main id="map-stage">
       <div id="loading-pill"><span class="spin-dot"></span><span id="loading-pill-text">Loading map… 0%</span></div>
       <div id="canvas-wrap"></div>
+      <div id="towns-layer"></div>
       <div id="pins-layer"></div>
 
-      <button id="toggle-sidebar" title="Toggle Sidebar">☰</button>
+      <button id="toggle-sidebar" title="Toggle Discoveries Sidebar">☰ <span class="toggle-txt">Discoveries</span></button>
 
-      <!-- Discovery Detail Card -->
+      <!-- Discovery Detail Card / Mobile Bottom Sheet -->
       <div id="info-card">
+        <div class="sheet-handle"></div>
         <button id="info-close" title="Close">×</button>
         <h2 id="info-title"></h2>
         <div class="info-tags" id="info-tags"></div>
@@ -426,8 +537,9 @@
         <div id="info-sell"><span class="sell-lbl">Sells for</span><span class="sell-val" id="info-sell-val"></span></div>
         <div id="info-notes"></div>
         <div class="info-actions">
+          <button class="ui-btn" id="btn-toggle-found">Mark Found</button>
           <button class="ui-btn" id="btn-zoom-in-pin">Zoom Close</button>
-          <button class="ui-btn" id="btn-fit-path" style="display:none;">Fit Patrol Path</button>
+          <button class="ui-btn" id="btn-fit-path" style="display:none;">Fit Path</button>
           <button class="ui-btn" id="btn-copy-link">Copy Link</button>
         </div>
       </div>
@@ -436,11 +548,11 @@
       <div id="map-legend">
         <span class="leg-item"><span class="leg-dot static"></span>Static</span>
         <span class="leg-item"><span class="leg-dot wand"></span>Wandering</span>
-        <span class="leg-item"><span class="leg-dot hid"></span>Hidden Until Discovered</span>
-        <span style="opacity:0.75;">Drag: Pan · Scroll: Zoom</span>
+        <span class="leg-item"><span class="leg-dot hid"></span>Hidden</span>
+        <span style="opacity:0.75;">Drag: Pan · Scroll / Pinch: Zoom</span>
       </div>
 
-      <!-- Bottom-Right Zoom Buttons -->
+      <!-- Bottom-Right Zoom Controls -->
       <div id="zoom-controls">
         <button id="btn-zoom-plus" title="Zoom In">+</button>
         <button id="btn-zoom-minus" title="Zoom Out">−</button>
@@ -460,12 +572,19 @@
 
     const stage = document.getElementById('map-stage');
     const wrap = document.getElementById('canvas-wrap');
+    const townsLayer = document.getElementById('towns-layer');
     const pinsLayer = document.getElementById('pins-layer');
     const tooltip = document.getElementById('pin-tooltip');
+    const sidebarEl = document.getElementById('sidebar');
+
+    // Start sidebar collapsed on mobile/narrow viewports for immediate full-screen map
+    if (window.innerWidth <= 820) {
+      sidebarEl.classList.add('collapsed');
+    }
 
     // ---------------- Strictly Top-Down Orthographic Scene (North = +Z Up, No Moons) ----------------
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x1a1510);
+    scene.background = new THREE.Color(0x17120d);
 
     const BASE_HALF_H = 7600;
     const MIN_ZOOM = 0.85;
@@ -483,7 +602,6 @@
       100,
       40000
     );
-    // Straight top-down: +Z is North (UP on screen), -X is East (RIGHT), +X is West (LEFT)
     camera.up.set(0, 0, 1);
     camera.position.set(0, 14000, 0);
     camera.lookAt(0, 0, 0);
@@ -499,17 +617,19 @@
     wrap.appendChild(renderer.domElement);
 
     // Bright, even top-down cartographic lighting
-    scene.add(new THREE.HemisphereLight(0xdff0ff, 0x26416b, 1.35));
+    scene.add(new THREE.HemisphereLight(0xfff5e4, 0x3b2e22, 1.35));
     const sun = new THREE.DirectionalLight(0xfff8e8, 1.5);
     sun.position.set(3500, 14000, 2500);
     scene.add(sun);
-    const fillLight = new THREE.DirectionalLight(0x9bc4f0, 0.55);
+    const fillLight = new THREE.DirectionalLight(0xd9c7a8, 0.52);
     fillLight.position.set(-4000, 10000, -3000);
     scene.add(fillLight);
 
-    // Stretched Parchment Paper Map Backdrop + Cartographic Grid + Border Frame
+    // Stretched Parchment Paper Backdrop + 1:1 1200-Unit In-Game Tile Grid (14x12) + Border Frame
     const MAP_MIN_X = -8520, MAP_MAX_X = 8520;
     const MAP_MIN_Z = -7600, MAP_MAX_Z = 7300;
+    const GRID_MIN_X = -8400, GRID_MAX_X = 8400; // 14 cols * 1200
+    const GRID_MIN_Z = -7200, GRID_MAX_Z = 7200; // 12 rows * 1200
     const borderGroup = new THREE.Group();
 
     const paperTex = new THREE.TextureLoader().load('data/map-paper.webp');
@@ -526,19 +646,15 @@
     mapBg.position.set((MAP_MIN_X + MAP_MAX_X) * 0.5, -1200, (MAP_MIN_Z + MAP_MAX_Z) * 0.5);
     borderGroup.add(mapBg);
 
-    // Subtle cartographic ink grid over the parchment (matching the original in-game map style)
-    const gridMat = new THREE.LineBasicMaterial({ color: 0x3b2c1a, transparent: true, opacity: 0.22 });
-    const gridCols = 14, gridRows = 12;
-    const mapW = MAP_MAX_X - MAP_MIN_X, mapH = MAP_MAX_Z - MAP_MIN_Z;
-    for (let i = 1; i < gridCols; i++) {
-      const gx = MAP_MIN_X + (mapW * i) / gridCols;
+    // Exact 1,200-unit cartographic ink grid (1:1 aligned with original in-game 14x12 map squares)
+    const gridMat = new THREE.LineBasicMaterial({ color: 0x3b2c1a, transparent: true, opacity: 0.24 });
+    for (let gx = GRID_MIN_X; gx <= GRID_MAX_X; gx += 1200) {
       borderGroup.add(new THREE.Line(
         new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(gx, -1180, MAP_MIN_Z), new THREE.Vector3(gx, -1180, MAP_MAX_Z)]),
         gridMat
       ));
     }
-    for (let j = 1; j < gridRows; j++) {
-      const gz = MAP_MIN_Z + (mapH * j) / gridRows;
+    for (let gz = GRID_MIN_Z; gz <= GRID_MAX_Z; gz += 1200) {
       borderGroup.add(new THREE.Line(
         new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(MAP_MIN_X, -1180, gz), new THREE.Vector3(MAP_MAX_X, -1180, gz)]),
         gridMat
@@ -562,18 +678,30 @@
     borderGroup.add(makeRectLine(MAP_MIN_X - 140, MAP_MAX_X + 140, MAP_MIN_Z - 140, MAP_MAX_Z + 140, 850, 0xcfa75a, 0.55));
     scene.add(borderGroup);
 
-    // ---------------- Strict 2D Top-Down Pan & Zoom State ----------------
+    // ---------------- Strict 2D Top-Down Pan + Mouse Wheel + Multi-Touch Pinch-to-Zoom ----------------
     let camX = 0;
     let camZ = 0;
     let camZoom = 1.0;
-    let animTarget = null; // { startX, startZ, startZoom, endX, endZ, endZoom, t0, dur }
+    let lastPinSz = 0;
+    let animTarget = null;
+
+    function updateDynamicPinScale() {
+      const sz = Math.round(Math.max(18, Math.min(28, 18 + Math.log2(Math.max(1, camZoom)) * 3.1)));
+      if (sz !== lastPinSz) {
+        lastPinSz = sz;
+        pinsLayer.style.setProperty('--pin-sz', `${sz}px`);
+        pinsLayer.style.setProperty('--pin-fs', `${Math.max(8.5, Math.min(12, sz * 0.44)).toFixed(1)}px`);
+      }
+    }
 
     function applyCamera() {
       camera.position.set(camX, 14000, camZ);
       camera.lookAt(camX, 0, camZ);
       camera.zoom = camZoom;
       camera.updateProjectionMatrix();
+      updateDynamicPinScale();
     }
+    updateDynamicPinScale();
 
     function updateViewportSize() {
       stageW = stage.clientWidth || window.innerWidth;
@@ -591,13 +719,9 @@
       const rect = renderer.domElement.getBoundingClientRect();
       const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
       const ndcY = -((clientY - rect.top) / rect.height) * 2 + 1;
-      // Right on screen = -X, Up on screen = +Z
       const halfW = (BASE_HALF_H * aspect) / camZoom;
       const halfH = BASE_HALF_H / camZoom;
-      return {
-        x: camX - ndcX * halfW,
-        z: camZ + ndcY * halfH,
-      };
+      return { x: camX - ndcX * halfW, z: camZ + ndcY * halfH };
     }
 
     function clampCam() {
@@ -606,7 +730,7 @@
       camZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, camZoom));
     }
 
-    function panZoomTo(targetX, targetZ, targetZoom, dur = 520) {
+    function panZoomTo(targetX, targetZ, targetZoom, dur = 500) {
       animTarget = {
         startX: camX, startZ: camZ, startZoom: camZoom,
         endX: targetX, endZ: targetZ, endZoom: Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, targetZoom)),
@@ -614,38 +738,94 @@
       };
     }
 
-    // Mouse / Touch Panning
-    let dragging = false;
-    let dragStart = null;
+    // Multi-Pointer Pan & Two-Finger Pinch-to-Zoom
+    const activePointers = new Map();
+    let singleDrag = null;
+    let pinchState = null;
+    let pointerMoved = false;
+
+    function getPinchMetrics() {
+      const pts = Array.from(activePointers.values());
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.hypot(dx, dy) || 1,
+        midX: (pts[0].x + pts[1].x) * 0.5,
+        midY: (pts[0].y + pts[1].y) * 0.5,
+      };
+    }
+
     renderer.domElement.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 && e.button !== 1 && e.button !== 2) return;
+      if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1 && e.button !== 2) return;
+      renderer.domElement.setPointerCapture?.(e.pointerId);
       animTarget = null;
-      dragging = true;
-      dragStart = { clientX: e.clientX, clientY: e.clientY, startCamX: camX, startCamZ: camZ };
-      wrap.classList.add('grabbing');
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 1) {
+        pointerMoved = false;
+        singleDrag = { x: e.clientX, y: e.clientY, startCamX: camX, startCamZ: camZ };
+        pinchState = null;
+        wrap.classList.add('grabbing');
+      } else if (activePointers.size === 2) {
+        pointerMoved = true;
+        singleDrag = null;
+        const m = getPinchMetrics();
+        pinchState = {
+          startDist: m.dist,
+          startZoom: camZoom,
+          anchorWorld: screenToWorld(m.midX, m.midY),
+        };
+      }
     });
+
     window.addEventListener('pointermove', (e) => {
-      if (!dragging || !dragStart) return;
-      const dx = e.clientX - dragStart.clientX;
-      const dy = e.clientY - dragStart.clientY;
-      const worldPerPx = (2 * BASE_HALF_H) / (Math.max(1, stageH) * camZoom);
-      // Moving mouse right (+dx) drags map right -> camera moves left (+X)
-      // Moving mouse down (+dy) drags map down -> camera moves up (+Z)
-      camX = dragStart.startCamX + dx * worldPerPx;
-      camZ = dragStart.startCamZ + dy * worldPerPx;
-      clampCam();
-      applyCamera();
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 1 && singleDrag) {
+        const dx = e.clientX - singleDrag.x;
+        const dy = e.clientY - singleDrag.y;
+        if (Math.hypot(dx, dy) > 5) pointerMoved = true;
+        const worldPerPx = (2 * BASE_HALF_H) / (Math.max(1, stageH) * camZoom);
+        camX = singleDrag.startCamX + dx * worldPerPx;
+        camZ = singleDrag.startCamZ + dy * worldPerPx;
+        clampCam();
+        applyCamera();
+      } else if (activePointers.size === 2 && pinchState) {
+        const m = getPinchMetrics();
+        const ratio = m.dist / pinchState.startDist;
+        camZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, pinchState.startZoom * ratio));
+        // Keep the initial world anchor point glued under the current pinch midpoint!
+        const curAtMid = screenToWorld(m.midX, m.midY);
+        camX += (pinchState.anchorWorld.x - curAtMid.x);
+        camZ += (pinchState.anchorWorld.z - curAtMid.z);
+        clampCam();
+        applyCamera();
+      }
     });
-    const endDrag = () => {
-      dragging = false;
-      dragStart = null;
-      wrap.classList.remove('grabbing');
-    };
-    window.addEventListener('pointerup', endDrag);
-    window.addEventListener('pointercancel', endDrag);
+
+    function onPointerEnd(e) {
+      if (!activePointers.has(e.pointerId)) return;
+      const wasTap = activePointers.size === 1 && !pointerMoved && e.target === renderer.domElement;
+      activePointers.delete(e.pointerId);
+
+      if (activePointers.size === 0) {
+        singleDrag = null;
+        pinchState = null;
+        wrap.classList.remove('grabbing');
+        if (wasTap && selectedDisc) closeInfoCard();
+      } else if (activePointers.size === 1) {
+        // Transition cleanly from 2-finger pinch back to 1-finger pan
+        const rem = Array.from(activePointers.values())[0];
+        pinchState = null;
+        singleDrag = { x: rem.x, y: rem.y, startCamX: camX, startCamZ: camZ };
+      }
+    }
+    window.addEventListener('pointerup', onPointerEnd);
+    window.addEventListener('pointercancel', onPointerEnd);
     renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 
-    // Wheel Zoom Toward Cursor (Google Maps / rdr2map.com feel!)
+    // Wheel Zoom Toward Cursor
     renderer.domElement.addEventListener('wheel', (e) => {
       e.preventDefault();
       animTarget = null;
@@ -659,7 +839,7 @@
       applyCamera();
     }, { passive: false });
 
-    // Double-Click to Zoom In on Point
+    // Double-Click to Zoom In
     renderer.domElement.addEventListener('dblclick', (e) => {
       const pt = screenToWorld(e.clientX, e.clientY);
       panZoomTo(pt.x, pt.z, Math.min(MAX_ZOOM, camZoom * 2.1), 420);
@@ -673,8 +853,8 @@
       }
       if (e.key === '/') {
         e.preventDefault();
-        document.getElementById('sidebar').classList.remove('collapsed');
-        setTimeout(updateViewportSize, 240);
+        sidebarEl.classList.remove('collapsed');
+        setTimeout(updateViewportSize, 250);
         document.getElementById('search-input').focus();
       } else if (e.key === 'r' || e.key === 'R') {
         panZoomTo(0, 0, 1.0, 500);
@@ -701,7 +881,7 @@
           root.visible = visible;
           root.traverse((obj) => {
             if (obj.isMesh && obj.material) {
-              // Hide Valua obscuring smog/cloud blankets (tf999921) so top & bottom of Valua are clearly visible
+              // Hide Valua obscuring smog/cloud blankets (tf999921)
               const texName = (obj.material.map?.name || '').toLowerCase();
               if (texName === 'tf999921') {
                 obj.visible = false;
@@ -717,18 +897,32 @@
       });
     }
 
-    // ---------------- Discoveries Data & Filtering ----------------
+    // ---------------- Found Progress Tracker (localStorage) ----------------
+    const FOUND_STORAGE_KEY = 'arcadia_discoveries_found_v1';
+    const foundSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(FOUND_STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) saved.forEach(k => foundSet.add(k));
+    } catch {}
+
+    function saveFoundSet() {
+      try { localStorage.setItem(FOUND_STORAGE_KEY, JSON.stringify(Array.from(foundSet))); } catch {}
+    }
+
+    // ---------------- Discoveries & Optional Town Labels ----------------
     let locationTags = {};
     let wanderingPaths = {};
     let allDiscoveries = [];
     let selectedDisc = null;
     const pinElems = new Map();
     const rowElems = new Map();
+    const townElems = [];
 
     let activeType = 'all';
     let activeAlt = 'all';
     let activeVis = 'all';
     let activeVer = 'all';
+    let hideFound = false;
     let searchQuery = '';
 
     function markerKey(m) { return `${m.type}_${m.obj_id}_${m.tile}`; }
@@ -777,6 +971,7 @@
     }
 
     function matchesFilters(m) {
+      if (hideFound && foundSet.has(markerKey(m))) return false;
       if (activeType !== 'all' && m.type !== activeType) return false;
       if (activeAlt !== 'all' && getSkyBand(m) !== activeAlt) return false;
       const hid = isHiddenDiscovery(m);
@@ -794,6 +989,33 @@
       return true;
     }
 
+    function updateProgressBar() {
+      const total = allDiscoveries.length || 81;
+      const done = allDiscoveries.reduce((acc, m) => acc + (foundSet.has(markerKey(m)) ? 1 : 0), 0);
+      document.getElementById('found-count').textContent = `Found: ${done} / ${total}`;
+      document.getElementById('progress-fill').style.width = `${Math.round((done / total) * 100)}%`;
+      document.getElementById('btn-reset-found').style.display = done > 0 ? 'inline' : 'none';
+    }
+
+    function toggleFound(m) {
+      const k = markerKey(m);
+      if (foundSet.has(k)) foundSet.delete(k);
+      else foundSet.add(k);
+      saveFoundSet();
+      const isF = foundSet.has(k);
+      pinElems.get(k)?.el.classList.toggle('found', isF);
+      updateProgressBar();
+      renderList();
+      if (selectedDisc === m) syncInfoCardFoundState(m);
+    }
+
+    function syncInfoCardFoundState(m) {
+      const isF = foundSet.has(markerKey(m));
+      const btn = document.getElementById('btn-toggle-found');
+      btn.textContent = isF ? '✓ Found' : 'Mark Found';
+      btn.classList.toggle('found-on', isF);
+    }
+
     // ---------------- Wandering Discovery Patrol Paths ----------------
     const activePathGroup = new THREE.Group();
     const allPathsGroup = new THREE.Group();
@@ -807,7 +1029,6 @@
       for (const m of allDiscoveries) {
         const entry = wanderingPaths[markerKey(m)];
         if (!entry || !entry.waypoints || entry.waypoints.length < 2) continue;
-        // Lift paths to Y = 950 so they always draw cleanly on top of terrain in top-down view
         const pts = entry.waypoints.map(([wx, wy, wz]) => new THREE.Vector3(wx, 950, wz));
         const isLoop = pts.length >= 3;
         const curve = new THREE.CatmullRomCurve3(pts, isLoop, 'centripetal', 0.15);
@@ -833,7 +1054,6 @@
         new THREE.LineBasicMaterial({ color: 0x581c87, transparent: true, opacity: 0.95 })
       ));
 
-      // Subtle translucent directional arrow
       const arrowGeo = new THREE.ConeGeometry(88, 220, 4);
       arrowGeo.rotateX(Math.PI / 2);
       const arrowMesh = new THREE.Mesh(
@@ -845,7 +1065,21 @@
       return entry;
     }
 
-    // ---------------- Pins & Sidebar List ----------------
+    // ---------------- Build Pins, Optional Town Labels, & Sidebar List ----------------
+    function buildTownLabels(locations) {
+      const seenNames = new Set();
+      for (const loc of locations) {
+        const name = (getTag(loc).name || '').trim();
+        if (!name || seenNames.has(name)) continue;
+        seenNames.add(name);
+        const el = document.createElement('div');
+        el.className = 'town-banner';
+        el.textContent = name;
+        townsLayer.appendChild(el);
+        townElems.push({ el, pos: new THREE.Vector3(loc.x, 0, loc.z) });
+      }
+    }
+
     function buildDiscoveriesUI(discoveries) {
       allDiscoveries = discoveries.sort((a, b) => (parseJournalNum(a) ?? 999) - (parseJournalNum(b) ?? 999));
 
@@ -858,18 +1092,19 @@
         const sky = getSkyBand(m);
         const skyLabel = sky === 'upper' ? 'Upper Sky' : sky === 'lower' ? 'Lower Sky' : 'Mid Sky';
 
-        // Dotted Map Icon
         const pin = document.createElement('div');
-        pin.className = `map-pin ${isWand ? 'wandering' : 'static'}${isHid ? ' hidden-disc' : ''}`;
+        pin.className = `map-pin ${isWand ? 'wandering' : 'static'}${isHid ? ' hidden-disc' : ''}${foundSet.has(key) ? ' found' : ''}`;
         pin.innerHTML = `${jNum !== null ? jNum : '•'}<span class="pin-lbl">${tag.name || 'Discovery'}</span>`;
         pin.onclick = (e) => { e.stopPropagation(); selectDiscovery(m, true); };
         pin.onmouseenter = (e) => {
+          if (e.pointerType === 'touch') return;
           const r = rowElems.get(key);
           if (r) r.style.background = 'rgba(207, 167, 90, 0.16)';
           tooltip.querySelector('.tt-title').textContent = `${jNum !== null ? `#${jNum} · ` : ''}${tag.name || 'Discovery'}`;
           const metaParts = [isWand ? 'Wandering' : 'Static', skyLabel];
           if (isHid) metaParts.push('Hidden Until Discovered');
           if (isLegendsExclusive(m)) metaParts.push('Legends Only');
+          if (foundSet.has(key)) metaParts.push('Found');
           tooltip.querySelector('.tt-meta').textContent = metaParts.join(' · ');
           tooltip.style.display = 'block';
           positionTooltip(e.clientX, e.clientY);
@@ -883,6 +1118,7 @@
         pinsLayer.appendChild(pin);
         pinElems.set(key, { el: pin, pos: new THREE.Vector3(m.x, 0, m.z), marker: m });
       }
+      updateProgressBar();
       renderList();
     }
 
@@ -914,13 +1150,15 @@
         const isWand = m.type === 'wandering';
         const isHid = isHiddenDiscovery(m);
         const isLeg = isLegendsExclusive(m);
+        const isF = foundSet.has(key);
         const sky = getSkyBand(m);
         const skyTxt = sky === 'upper' ? 'Upper' : sky === 'lower' ? 'Lower' : 'Mid';
 
         const row = document.createElement('div');
-        row.className = 'disc-row' + (selectedDisc === m ? ' active' : '');
+        row.className = 'disc-row' + (selectedDisc === m ? ' active' : '') + (isF ? ' found' : '');
         row.innerHTML = `
           <span class="disc-left">
+            <input type="checkbox" class="row-found-chk" ${isF ? 'checked' : ''} title="Mark as Found" />
             <span class="dot ${isWand ? 'dot-wand' : 'dot-disc'}"></span>
             <span class="disc-num">${jNum !== null ? '#' + jNum : '—'}</span>
             <span class="disc-name">${tag.name || 'Unnamed'}</span>
@@ -932,13 +1170,18 @@
             <span class="disc-sky">${skyTxt}</span>
           </span>
         `;
-        row.onclick = () => selectDiscovery(m, true);
+        const chk = row.querySelector('.row-found-chk');
+        chk.onclick = (e) => { e.stopPropagation(); toggleFound(m); };
+        row.onclick = () => {
+          selectDiscovery(m, true);
+          if (window.innerWidth <= 820) sidebarEl.classList.add('collapsed');
+        };
         row.onmouseenter = () => { if (pinObj) pinObj.el.classList.add('hovered'); };
         row.onmouseleave = () => { if (pinObj) pinObj.el.classList.remove('hovered'); };
         list.appendChild(row);
         rowElems.set(key, row);
       }
-      document.getElementById('results-count').textContent = `${shown} / ${allDiscoveries.length}`;
+      document.getElementById('results-count').textContent = `Showing ${shown} / ${allDiscoveries.length}`;
     }
 
     function closeInfoCard() {
@@ -1014,19 +1257,26 @@
         notesEl.style.display = 'none';
       }
 
+      syncInfoCardFoundState(m);
+
       const pathEntry = showActivePath(m);
       document.getElementById('btn-fit-path').style.display = pathEntry ? 'block' : 'none';
 
       if (doPan) {
-        panZoomTo(m.x, m.z, Math.max(camZoom, 4.5), 520);
+        // On mobile bottom sheet, offset slightly south (-Z) so the pin sits cleanly in the upper half of the screen
+        const targetZoom = Math.max(camZoom, 4.5);
+        const mobileOffsetZ = window.innerWidth <= 820 ? -(BASE_HALF_H / targetZoom) * 0.34 : 0;
+        panZoomTo(m.x, m.z + mobileOffsetZ, targetZoom, 500);
       }
     }
 
     // ---------------- UI Controls Wiring ----------------
     document.getElementById('toggle-sidebar').onclick = () => {
-      document.getElementById('sidebar').classList.toggle('collapsed');
-      setTimeout(updateViewportSize, 240);
+      sidebarEl.classList.toggle('collapsed');
+      setTimeout(updateViewportSize, 250);
     };
+    document.getElementById('sb-close-mobile').onclick = () => sidebarEl.classList.add('collapsed');
+    document.getElementById('mobile-backdrop').onclick = () => sidebarEl.classList.add('collapsed');
 
     const searchInput = document.getElementById('search-input');
     const searchClear = document.getElementById('search-clear');
@@ -1055,13 +1305,26 @@
     bindSeg('ver-bar',  'ver',  v => { activeVer = v; });
 
     document.getElementById('chk-all-paths').onchange = (e) => { allPathsGroup.visible = e.target.checked; };
+    document.getElementById('chk-towns').onchange = (e) => { document.body.classList.toggle('show-towns', e.target.checked); };
     document.getElementById('chk-labels').onchange = (e) => { document.body.classList.toggle('show-labels', e.target.checked); };
     document.getElementById('chk-rifts').onchange = (e) => { if (skyRiftsModelGroup) skyRiftsModelGroup.visible = e.target.checked; };
+    document.getElementById('chk-hide-found').onchange = (e) => { hideFound = e.target.checked; renderList(); };
+
+    document.getElementById('btn-reset-found').onclick = () => {
+      if (!confirm('Reset all found discovery checkmarks?')) return;
+      foundSet.clear();
+      saveFoundSet();
+      pinElems.forEach(p => p.el.classList.remove('found'));
+      updateProgressBar();
+      renderList();
+      if (selectedDisc) syncInfoCardFoundState(selectedDisc);
+    };
 
     document.getElementById('info-close').onclick = () => {
       closeInfoCard();
       history.replaceState(null, '', window.location.pathname);
     };
+    document.getElementById('btn-toggle-found').onclick = () => { if (selectedDisc) toggleFound(selectedDisc); };
     document.getElementById('btn-zoom-in-pin').onclick = () => {
       if (selectedDisc) panZoomTo(selectedDisc.x, selectedDisc.z, 10.0, 480);
     };
@@ -1107,6 +1370,8 @@
       wanderingPaths = wPaths;
 
       const discoveries = markers.filter(m => m.type === 'discovery' || m.type === 'wandering');
+      const locations = markers.filter(m => m.type === 'location');
+      buildTownLabels(locations);
       buildDiscoveriesUI(discoveries);
       buildAllWanderingPaths();
 
@@ -1191,6 +1456,20 @@
       }
 
       renderer.render(scene, camera);
+
+      // Project Optional Town Banners
+      if (document.body.classList.contains('show-towns')) {
+        for (const t of townElems) {
+          projV.copy(t.pos).project(camera);
+          if (projV.x < -1.1 || projV.x > 1.1 || projV.y < -1.1 || projV.y > 1.1) {
+            t.el.style.display = 'none';
+          } else {
+            t.el.style.display = 'block';
+            t.el.style.left = `${(projV.x * 0.5 + 0.5) * stageW}px`;
+            t.el.style.top = `${(-projV.y * 0.5 + 0.5) * stageH}px`;
+          }
+        }
+      }
 
       // Project Dotted Discovery Icons onto the 70% Map Stage
       for (const item of pinElems.values()) {
