@@ -958,9 +958,9 @@
           root.visible = visible;
           root.traverse((obj) => {
             if (obj.isMesh && obj.material) {
-              // Hide Valua obscuring smog/cloud blankets (tf999921)
+              // Hide Valua obscuring smog/cloud blankets (tf999921) and Soltis overhead clouds (tv800700, tv800800)
               const texName = (obj.material.map?.name || '').toLowerCase();
-              if (texName === 'tf999921') {
+              if (texName === 'tf999921' || texName === 'tv800700' || texName === 'tv800800') {
                 obj.visible = false;
                 return;
               }
@@ -975,11 +975,12 @@
       });
     }
 
-    // Raise Soltis world swap: Soltis risen, Grand Fortress ruined, Valua ruined, Crescent Isle Yafutoma style (Pirate Isle stays default)
+    // Raise Soltis world swap: Soltis risen, Grand Fortress ruined, full Valua ruined, Crescent Isle Yafutoma style (Pirate Isle stays default)
     const SOLTIS_SWAPS = [
       ['fiel32a', 'fiel32f'], // The Vortex -> Soltis Risen
       ['fiel43a', 'fiel43e'], // Grand Fortress -> Ruined
-      ['fiel53a', 'fiel53b'], // Valua -> Ruined
+      ['fiel53a', 'fiel53b'], // West Valua -> Ruined
+      ['fiel54a', 'fiel54b'], // East Valua / Maw of Tartas -> Destroyed
       ['fiel55a', 'fiel55c'], // Crescent Isle -> Yafutoma Style Built
     ];
 
