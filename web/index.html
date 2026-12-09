@@ -702,6 +702,8 @@
 
           col += grain;
           gl_FragColor = vec4(col, 1.0);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
         }
       `,
     });
@@ -967,73 +969,96 @@
 
     function addTopDownRibbonForVerticalRift(skyRiftsRoot) {
       if (!skyRiftsRoot) return;
-      const ribbons = [];
+      let mainRiftMat = null;
+      let verticalRiftObj = null;
+
+      // 1. Make all regular white Sky Rifts more opaque & grab the authentic tv700001 cloud material
       skyRiftsRoot.traverse((obj) => {
         if (!obj.isMesh || !obj.material) return;
         const texName = (obj.material.map?.name || '').toLowerCase();
-        if (texName !== 'tv805000') return;
-
-        // tv805000 (South Ocean Sky Rift) is a 100% vertical wall (ny=0), invisible straight top-down.
-        // Project its top horizontal edges into a flat textured cloud ribbon so it reads clearly in top-down view!
-        const pos = obj.geometry.attributes.position;
-        const idx = obj.geometry.index;
-        if (!pos || !idx) return;
-
-        const outPos = [];
-        const outUv = [];
-        const outIdx = [];
-        const seenEdges = new Set();
-        const halfW = 145;
-        const ribbonY = 115;
-
-        for (let i = 0; i < idx.count; i += 3) {
-          const tri = [idx.getX(i), idx.getX(i + 1), idx.getX(i + 2)];
-          for (let e = 0; e < 3; e++) {
-            const a = tri[e], b = tri[(e + 1) % 3];
-            const ya = pos.getY(a), yb = pos.getY(b);
-            // Take only top horizontal edges of the vertical ribbon
-            if (ya < 50 || yb < 50 || Math.abs(ya - yb) > 20) continue;
-            const xa = pos.getX(a), za = pos.getZ(a);
-            const xb = pos.getX(b), zb = pos.getZ(b);
-            const dx = xb - xa, dz = zb - za;
-            const len = Math.hypot(dx, dz);
-            if (len < 10) continue;
-
-            const ek = `${Math.round(Math.min(xa, xb))}_${Math.round(Math.min(za, zb))}_${Math.round(Math.max(xa, xb))}_${Math.round(Math.max(za, zb))}`;
-            if (seenEdges.has(ek)) continue;
-            seenEdges.add(ek);
-
-            const nx = (-dz / len) * halfW;
-            const nz = ( dx / len) * halfW;
-            const base = outPos.length / 3;
-            outPos.push(
-              xa - nx, ribbonY, za - nz,
-              xa + nx, ribbonY, za + nz,
-              xb + nx, ribbonY, zb + nz,
-              xb - nx, ribbonY, zb - nz
-            );
-            outUv.push(0, 0, 0, 1, 1, 1, 1, 0);
-            outIdx.push(base, base + 1, base + 2, base, base + 2, base + 3);
-          }
+        if (texName === 'tv805000') {
+          verticalRiftObj = obj;
+          obj.visible = false; // Replace thin vertical wall with matching rounded Sky Rift tube
+          return;
         }
-
-        if (outPos.length > 0) {
-          const geo = new THREE.BufferGeometry();
-          geo.setAttribute('position', new THREE.Float32BufferAttribute(outPos, 3));
-          geo.setAttribute('uv', new THREE.Float32BufferAttribute(outUv, 2));
-          geo.setIndex(outIdx);
-          geo.computeVertexNormals();
-          const mat = new THREE.MeshBasicMaterial({
-            map: obj.material.map,
-            transparent: true,
-            opacity: 0.72,
-            depthWrite: false,
-            side: THREE.DoubleSide,
-          });
-          ribbons.push(new THREE.Mesh(geo, mat));
+        obj.material.transparent = false;
+        obj.material.opacity = 1.0;
+        obj.material.depthWrite = true;
+        obj.material.needsUpdate = true;
+        if (texName === 'tv700001' && !mainRiftMat) {
+          mainRiftMat = obj.material.clone();
         }
       });
-      for (const r of ribbons) skyRiftsRoot.add(r);
+
+      if (!verticalRiftObj) return;
+      const pos = verticalRiftObj.geometry.attributes.position;
+      const idx = verticalRiftObj.geometry.index;
+      if (!pos || !idx) return;
+
+      // 2. Extract unique top-edge segments of the South Ocean Sky Rift and chain them into a smooth polyline
+      const adj = new Map();
+      const ptByKey = new Map();
+      const keyOf = (x, z) => `${Math.round(x / 8) * 8}_${Math.round(z / 8) * 8}`;
+      for (let i = 0; i < idx.count; i += 3) {
+        const tri = [idx.getX(i), idx.getX(i + 1), idx.getX(i + 2)];
+        for (let e = 0; e < 3; e++) {
+          const a = tri[e], b = tri[(e + 1) % 3];
+          const ya = pos.getY(a), yb = pos.getY(b);
+          if (ya < 50 || yb < 50 || Math.abs(ya - yb) > 20) continue;
+          const xa = pos.getX(a), za = pos.getZ(a);
+          const xb = pos.getX(b), zb = pos.getZ(b);
+          if (Math.hypot(xb - xa, zb - za) < 10) continue;
+          const ka = keyOf(xa, za), kb = keyOf(xb, zb);
+          if (ka === kb) continue;
+          if (!ptByKey.has(ka)) ptByKey.set(ka, [xa, za]);
+          if (!ptByKey.has(kb)) ptByKey.set(kb, [xb, zb]);
+          if (!adj.has(ka)) adj.set(ka, new Set());
+          if (!adj.has(kb)) adj.set(kb, new Set());
+          adj.get(ka).add(kb);
+          adj.get(kb).add(ka);
+        }
+      }
+
+      // Walk connected components into ordered paths
+      const visited = new Set();
+      const chains = [];
+      const endpoints = [...adj.keys()].filter(k => adj.get(k).size === 1);
+      const startOrder = [...endpoints, ...adj.keys()];
+      for (const start of startOrder) {
+        if (visited.has(start)) continue;
+        const chain = [start];
+        visited.add(start);
+        let cur = start;
+        while (true) {
+          const next = [...(adj.get(cur) || [])].find(n => !visited.has(n));
+          if (!next) break;
+          visited.add(next);
+          chain.push(next);
+          cur = next;
+        }
+        if (chain.length >= 2) chains.push(chain.map(k => ptByKey.get(k)));
+      }
+
+      // 3. Extrude a rounded 3D Sky Rift cloud tube along each chain using the exact tv700001 material!
+      const mat = mainRiftMat || new THREE.MeshStandardMaterial({ color: 0xdce4ec, roughness: 0.9, metalness: 0.0 });
+      mat.transparent = false;
+      mat.opacity = 1.0;
+      mat.depthWrite = true;
+      mat.side = THREE.DoubleSide;
+
+      const radius = 155; // Matches the exact width of the other white Sky Rift tubes
+      const radialSegs = 8;
+
+      for (const pts2d of chains) {
+        const pts3d = pts2d.map(([x, z]) => new THREE.Vector3(x, 40, z));
+        const curve = new THREE.CatmullRomCurve3(pts3d, false, 'centripetal', 0.2);
+        const samples = Math.max(24, pts3d.length * 4);
+        const tubeGeo = new THREE.TubeGeometry(curve, samples, radius, radialSegs, false);
+        // Slightly flatten vertically so it sits naturally like the other Sky Rifts
+        tubeGeo.scale(1, 0.55, 1);
+        const mesh = new THREE.Mesh(tubeGeo, mat);
+        skyRiftsRoot.add(mesh);
+      }
     }
     const FOUND_STORAGE_KEY = 'arcadia_discoveries_found_v1';
     const foundSet = new Set();
