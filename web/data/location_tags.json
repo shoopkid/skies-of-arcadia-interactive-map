@@ -301,7 +301,8 @@
     "z": -6900,
     "artwork": "data/discoveries/hakken58.webp",
     "description": "The only place in the world where a lunar eclipse can be observed at predictable intervals. Eclipses where a golden ring can be seen around the Moon are seen as good omens, and complete eclipses are said to portent an impending disaster.",
-    "sells_for": "12,200 Gold"
+    "sells_for": "12,200 Gold",
+    "sells_for_late": "6,100 Gold"
   },
   "discovery_4554_fiel02a": {
     "name": "The Frozen Giant",
@@ -315,7 +316,8 @@
     "z": -3634.2,
     "artwork": "data/discoveries/hakken54.webp",
     "description": "A giant, furry animal, perfectly preserved in ice for more than 20,000 years. It is unknown how the creature came to be frozen here - perhaps it fell into a crack in a glacier while chasing its prey, or was instantly frozen in some catastrophe.",
-    "sells_for": "3,600 Gold"
+    "sells_for": "3,600 Gold",
+    "sells_for_late": "1,800 Gold"
   },
   "discovery_4529_fiel03a": {
     "name": "Philosophy Stone",
@@ -329,7 +331,8 @@
     "z": -6470,
     "artwork": "data/discoveries/hakken29.webp",
     "description": "thumb\n\u201cThough my body may age and the sun may set, the soul of a sailor still burns inside me. As long as I can dream I shall travel the skies As long as there are skies My journey shall continue\u201d\n--A Sailor's Philosophy by Anonymous\n\ngo to ilchymis island descend in to the middle section of the sky an look for a small black rock it is a bit to the south east of ilchymis island\nCategory:Discoveries",
-    "sells_for": "3,400 Gold"
+    "sells_for": "3,400 Gold",
+    "sells_for_late": "1,700 Gold"
   },
   "discovery_4559_fiel06a": {
     "name": "Mother Tree",
@@ -343,7 +346,8 @@
     "z": -6309,
     "artwork": "data/discoveries/hakken59.webp",
     "description": "This tree is revered by the Yafutomans. In one of their ancient scriptures, it says that he who climbs to the top of this tree will someday conquer the world. The tree is now 2,000 years old. To this day, no one has ever made it to the top.",
-    "sells_for": "6,400 Gold"
+    "sells_for": "6,400 Gold",
+    "sells_for_late": "3,200 Gold"
   },
   "discovery_4578_fiel06a": {
     "name": "Ryuguu Island",
@@ -357,7 +361,8 @@
     "z": -6646,
     "artwork": "data/discoveries/hakken78.webp",
     "description": "And so the turtle brought the old man to an island of great beauty where the beautiful Princess Oto awaited. They laughed and ate and danced for days. When the turtle finally brought the old man home, 300 years had passed.",
-    "sells_for": "6,000 Gold"
+    "sells_for": "6,000 Gold",
+    "sells_for_late": "3,000 Gold"
   },
   "discovery_4546_fiel10a": {
     "name": "Mystic Orchard",
@@ -371,7 +376,8 @@
     "z": -3067,
     "artwork": "data/discoveries/hakken46.webp",
     "description": "\u201cOnce upon a time, there was a faraway island where jeweled fruit grew on the trees. A young man took one of the fruits to cure his sick mother, but in return, had to come back to the island to become one of the magical trees.\u201d - A Yafutoman Fairy Tale\nthumb|260x260px|Discovery Location\nThe easiest way to find this discovery is to wait until after obtaining the Purple Moon Crystal. After that, fly along the Impenetrable Stone Reef west of Ixa'Taka until you cross the Dark Rift.  Descend to mid-sky and head directly west.\nCategory:Discoveries",
-    "sells_for": "9,800 Gold"
+    "sells_for": "9,800 Gold",
+    "sells_for_late": "4,900 Gold"
   },
   "discovery_4585_fiel11a": {
     "name": "Deep Snow",
@@ -385,7 +391,8 @@
     "z": -2812,
     "artwork": "data/discoveries/hakken85.webp",
     "description": "In the sky deep below the Lands of Ice, a white substance rises up from beneath the clouds, like some sort of secret fountain. It only ever appears in one place, making it even more difficult to understand.",
-    "sells_for": "10,600 Gold"
+    "sells_for": "10,600 Gold",
+    "sells_for_late": "5,300 Gold"
   },
   "discovery_4562_fiel12a": {
     "name": "Southern Cross",
@@ -399,7 +406,8 @@
     "z": -2750,
     "artwork": "data/discoveries/hakken62.webp",
     "description": "A mysterious, cross-shaped island. The building that sits atop it is said to be a remnant of the Purple Civilization. Legends say that the long arm of the cross points toward the location of that civilization, but no one has ever confirmed it.",
-    "sells_for": "7,400 Gold"
+    "sells_for": "7,400 Gold",
+    "sells_for_late": "3,700 Gold"
   },
   "discovery_4514_fiel12a": {
     "name": "Icebird",
@@ -413,7 +421,8 @@
     "z": -4779,
     "artwork": "data/discoveries/hakken14.webp",
     "description": "A strange bird that lives on islands of ice. Its small wings are not suited for flight, so it feeds by jumping for fish that float nearby. They are model parents--males and females take turns caring for an egg, never leaving it until it hatches.\nthumb\nThis discovery can be found almost directly west-southwest of the Ice Lens. It is nearby, and can be found by flying just above the ice with the Delphinus.\nCategory:Discoveries",
-    "sells_for": "3,600 Gold"
+    "sells_for": "3,600 Gold",
+    "sells_for_late": "1,800 Gold"
   },
   "discovery_4573_fiel12a": {
     "name": "Ice Lens",
@@ -427,7 +436,8 @@
     "z": -4640.7,
     "artwork": "data/discoveries/hakken73.webp",
     "description": "The Ice Lens is exclusive to Skies of Arcadia Legends.",
-    "sells_for": "2,400 Gold"
+    "sells_for": "2,400 Gold",
+    "sells_for_late": "1,200 Gold"
   },
   "discovery_4579_fiel12a": {
     "name": "Tomb of Ice",
@@ -441,7 +451,8 @@
     "z": -4652.7,
     "artwork": "data/discoveries/hakken79.webp",
     "description": "A coffin of ice, built by a father who could not bear his sorrow. The girl encased within the ice bears an expression almost resembling a smile. Etched into a tablet sealed within are the words, My daughter, may your beauty be eternal.",
-    "sells_for": "8,000 Gold"
+    "sells_for": "8,000 Gold",
+    "sells_for_late": "4,000 Gold"
   },
   "discovery_4538_fiel14a": {
     "name": "Blimp Wreck",
@@ -455,7 +466,8 @@
     "z": -3005,
     "artwork": "data/discoveries/hakken38.webp",
     "description": "Before the advent of ships, blimps ruled the skies as the means of exploration. Here lie the ruins of one man's dreams--he tried time and time again to repair his blimp and cross the Dark Rift, but was defeated by the fierce winds.",
-    "sells_for": "2,100 Gold"
+    "sells_for": "4,200 Gold",
+    "sells_for_late": "2,100 Gold"
   },
   "discovery_4528_fiel15a": {
     "name": "Giant Squid Nest",
@@ -469,7 +481,8 @@
     "z": -4378,
     "artwork": "data/discoveries/hakken28.webp",
     "description": "\u201cWe thought it was just a big rock! But when we threw the anchor, this huge eyeball opened up and these red legs came outta nowhere\u0081! We just ran for it and barely made it out with our ship in one piece!\u201d - An Anonymous Sailor.",
-    "sells_for": "6,600 Gold"
+    "sells_for": "6,600 Gold",
+    "sells_for_late": "3,300 Gold"
   },
   "discovery_4543_fiel15a": {
     "name": "Ancient Fish",
@@ -483,7 +496,8 @@
     "z": -4149,
     "artwork": "data/discoveries/hakken43.webp",
     "description": "A species of fish that was believed to have been extinct millions of years ago. Its vestigial gills and fins that look like hands and feet seem to point to an evolutionary path from the waters to the dry land, and then to the skies.",
-    "sells_for": "8,600 Gold"
+    "sells_for": "8,600 Gold",
+    "sells_for_late": "4,300 Gold"
   },
   "discovery_4510_fiel20a": {
     "name": "Ixa'ness Village",
@@ -497,7 +511,8 @@
     "z": -364,
     "artwork": "data/discoveries/hakken10.webp",
     "description": "A tribe of women that lives on a small island in Ixa'taka. They are skilled and fearsome warriors. They raid nearby villages twice a year to kidnap men. The numbers of men in nearby tribes have been almost reduced to nothing.",
-    "sells_for": "1,200 Gold"
+    "sells_for": "1,200 Gold",
+    "sells_for_late": "600 Gold"
   },
   "discovery_4519_fiel20a": {
     "name": "Grieving Prince",
@@ -511,7 +526,8 @@
     "z": -853,
     "artwork": "data/discoveries/hakken19.webp",
     "description": "thumb|256px\nthumb|258x258px|Discovery Location\nA statue of an ancient prince, who lost his wife in a sailing accident and spent his life gazing up at the skies. On a full Moon, it is said that a single tear falls from the prince's eyes as he watches the ships pass.",
-    "sells_for": "5,400 Gold"
+    "sells_for": "5,400 Gold",
+    "sells_for_late": "2,700 Gold"
   },
   "discovery_4542_fiel22a": {
     "name": "Beak Rock",
@@ -525,7 +541,8 @@
     "z": -1889.6,
     "artwork": "data/discoveries/hakken42.webp",
     "description": "A natural rock formation, sculpted by the constant wind currents of South Ocean. Many a sailor's story tells of a giant bird flying south, or being attacked by a monstrous beak, but these are likely based on sightings of this rock.",
-    "sells_for": "800 Gold"
+    "sells_for": "800 Gold",
+    "sells_for_late": "400 Gold"
   },
   "discovery_4518_fiel22a": {
     "name": "Moonstone Lake",
@@ -539,7 +556,8 @@
     "z": -842,
     "artwork": "data/discoveries/hakken18.webp",
     "description": "A truly rare sight--a waterfall that runs through a vein of Moon Stone. The water plunges from above to carry away bits of Moon Stone, and it is said to have mystic attributes. It is believed that those who drink the water enjoy a long life.",
-    "sells_for": "4,200 Gold"
+    "sells_for": "4,200 Gold",
+    "sells_for_late": "2,100 Gold"
   },
   "discovery_4548_fiel23a": {
     "name": "Sky Anemone",
@@ -553,7 +571,8 @@
     "z": -2180,
     "artwork": "data/discoveries/hakken48.webp",
     "description": "A bizarre creature that lives its entire life attached to a rock, stretching its tentacles out and waiting for prey to float by. It releases a sweet fragrance to attract fish, but larger ones have been known to endanger small ships.",
-    "sells_for": "800 Gold"
+    "sells_for": "720 Gold",
+    "sells_for_late": "360 Gold"
   },
   "discovery_4547_fiel26a": {
     "name": "Inverse Isle",
@@ -567,7 +586,8 @@
     "z": -1533,
     "artwork": "data/discoveries/hakken47.webp",
     "description": "A strange island where the trees and everything else are upside down. The current theory is that this confusing phenomenon may be caused by a flux in the gravitational pull caused by the presence of Black Moon Stones at the center of the Dark Rift.",
-    "sells_for": "5,200 Gold"
+    "sells_for": "5,200 Gold",
+    "sells_for_late": "2,600 Gold"
   },
   "discovery_4506_fiel30a": {
     "name": "The Great Bird",
@@ -581,7 +601,8 @@
     "z": 1788,
     "artwork": "data/discoveries/hakken06.webp",
     "description": "The wings and tail of the Great Bird are said to indicate the equinoxes of the ancient Ixa'takan verdilunar calendar. Figures of other animals once dotted the plain, but they have been swallowed by the expanding forest, leaving only the Bird.",
-    "sells_for": "240 Gold"
+    "sells_for": "480 Gold",
+    "sells_for_late": "240 Gold"
   },
   "discovery_4503_fiel30a": {
     "name": "Observatory",
@@ -595,7 +616,8 @@
     "z": 2313,
     "artwork": "data/discoveries/hakken03.webp",
     "description": "A civilization once flourished in this land, under the Green Moon. The observatory built on the Ixa'takan plateau speaks to their advanced study of astronomy--but, they could do naught but watch, as a shower of Moon Stones destroyed their culture.",
-    "sells_for": "5,200 Gold"
+    "sells_for": "5,200 Gold",
+    "sells_for_late": "2,600 Gold"
   },
   "discovery_4504_fiel30a": {
     "name": "Alupas",
@@ -609,7 +631,8 @@
     "z": 1801,
     "artwork": "data/discoveries/hakken04.webp",
     "description": "An ancient species that predates the Ixa'takan civilization, the Alupas live quietly in the forest. Their calm, proud demeanor has earned them the name \u201cSages of the Forest.\u201d They are also known for choosing their mates for life.",
-    "sells_for": "3,200 Gold"
+    "sells_for": "3,200 Gold",
+    "sells_for_late": "1,600 Gold"
   },
   "discovery_4567_fiel30a": {
     "name": "Turtula Pole",
@@ -623,7 +646,8 @@
     "z": 293.3,
     "artwork": "data/discoveries/hakken67.webp",
     "description": "It is a wooden pole, with the faces of people and various animals engraved into it's [sic] length. The upper and lower portions were lost years ago, so nobody knows what its true purpose was. A monument? A grave? Or perhaps a store sign?",
-    "sells_for": "160 Gold"
+    "sells_for": "160 Gold",
+    "sells_for_late": "80 Gold"
   },
   "discovery_4516_fiel31a": {
     "name": "The Golden Man",
@@ -637,7 +661,8 @@
     "z": 2161,
     "artwork": "data/discoveries/hakken16.webp",
     "description": "A golden statue that stands quietly, as if pointing something out. It is thought to have been placed here to protect the sacred land. Male statues are often found in temples and other buildings, while female status are found near holy lakes and trees.",
-    "sells_for": "240 Gold"
+    "sells_for": "480 Gold",
+    "sells_for_late": "240 Gold"
   },
   "discovery_4505_fiel31a": {
     "name": "Garpa Fruits",
@@ -651,7 +676,8 @@
     "z": 910,
     "artwork": "data/discoveries/hakken05.webp",
     "description": "\"A vined plant that hangs from the bottom of the continent. Its stem contains a powerful hallucinogen, and it has been used for medicinal and religious purposes through the ages. It is also commonly used in local delicacies.\"",
-    "sells_for": "180 Gold"
+    "sells_for": "360 Gold",
+    "sells_for_late": "180 Gold"
   },
   "discovery_4512_fiel31a": {
     "name": "Ixa'takan Palace",
@@ -665,7 +691,8 @@
     "z": 1849,
     "artwork": "data/discoveries/hakken12.webp",
     "description": "This stone palace was once the site of ceremonies based on the ancient lunar calendar, built during the reign of the Moon Kings. This place flourished as the center of Ixa'takan civilization for ages, but was destroyed several years ago by the Valuans.",
-    "sells_for": "240 Gold"
+    "sells_for": "480 Gold",
+    "sells_for_late": "240 Gold"
   },
   "discovery_4517_fiel32a": {
     "name": "Pirate's Grave",
@@ -679,7 +706,8 @@
     "x": 3040.3,
     "y": -31.5,
     "z": 417,
-    "artwork": "data/discoveries/hakken17.webp"
+    "artwork": "data/discoveries/hakken17.webp",
+    "sells_for_late": "60 Gold"
   },
   "discovery_4557_fiel32a": {
     "name": "Flying Machine",
@@ -693,7 +721,8 @@
     "z": 560,
     "artwork": "data/discoveries/hakken57.webp",
     "description": "An odd-looking ship whose origins remain a complete mystery. The fluid design and strange metals used in its hull have led to theories of a ship built on another world, and some even go so far as to say that it travelled through areas without air.",
-    "sells_for": "7,600 Gold"
+    "sells_for": "7,600 Gold",
+    "sells_for_late": "3,800 Gold"
   },
   "discovery_4520_fiel33a": {
     "name": "Sky Coral",
@@ -707,7 +736,8 @@
     "x": 500,
     "y": 5,
     "z": 50,
-    "artwork": "data/discoveries/hakken20.webp"
+    "artwork": "data/discoveries/hakken20.webp",
+    "sells_for_late": "340 Gold"
   },
   "discovery_4527_fiel33a": {
     "name": "Silver Moon Pit",
@@ -721,7 +751,8 @@
     "z": 963,
     "artwork": "data/discoveries/hakken27.webp",
     "description": "Only small islands such as Pirate Isle and Shrine Isle lie in the area where Silver Moon Stones fall, so deposits this large are very hard to come across. Legends say that Silver Moon Stones hold the powers of life, but the truth remains unknown.",
-    "sells_for": "1,600 Gold"
+    "sells_for": "1,600 Gold",
+    "sells_for_late": "800 Gold"
   },
   "discovery_4565_fiel33a": {
     "name": "Maroon Isle",
@@ -735,7 +766,8 @@
     "z": -285,
     "artwork": "data/discoveries/hakken65.webp",
     "description": "Long ago, when Air Pirates betrayed their crew or captain, as punishment, they were abandoned on this island, with only a week's supply of food. So fearful did Pirates become of this island, its legend lives on in the songs of Air Pirates even today.",
-    "sells_for": "400 Gold"
+    "sells_for": "400 Gold",
+    "sells_for_late": "200 Gold"
   },
   "discovery_4535_fiel34a": {
     "name": "Sandfalls",
@@ -749,7 +781,8 @@
     "z": 1068,
     "artwork": "data/discoveries/hakken35.webp",
     "description": "Long ago, a young Black Pirate searched the desert for the Isle that Spouts Treasure. After a long trek, he was shocked to find that it produced only sand. But he realized that the desert was the true treasure, and spent the rest of his years in Nasr.",
-    "sells_for": "680 Gold"
+    "sells_for": "680 Gold",
+    "sells_for_late": "340 Gold"
   },
   "discovery_4536_fiel34a": {
     "name": "Oasis",
@@ -763,7 +796,8 @@
     "z": 650,
     "artwork": "data/discoveries/hakken36.webp",
     "description": "As shipbuilding developed and flight distances grew, the oasis in the middle of the desert lost some of its importance to travelers. But it is still critical to caravans on land routes, and remains lively as a center of trade and information.",
-    "sells_for": "500 Gold"
+    "sells_for": "640 Gold",
+    "sells_for_late": "320 Gold"
   },
   "discovery_4549_fiel34a": {
     "name": "Topple Rocks",
@@ -777,7 +811,8 @@
     "z": 1468,
     "artwork": "data/discoveries/hakken49.webp",
     "description": "A natural formation of three round rocks, stacked on top of each other and perfectly balanced. The balance seems delicate, especially when the rocks sway in the wind, but for some reason they have never toppled.",
-    "sells_for": "160 Gold"
+    "sells_for": "320 Gold",
+    "sells_for_late": "160 Gold"
   },
   "discovery_4564_fiel34a": {
     "name": "Star Sand",
@@ -791,7 +826,8 @@
     "z": 126.9,
     "artwork": "data/discoveries/hakken64.webp",
     "description": "In Southern Nasr, there was once a desert filled with sand that would sparkle even in the dark of the night. But slowly, their sparkle faded. But legend has it that someone saved some sand in a giant bottle and hid it for centuries.",
-    "sells_for": "680 Gold"
+    "sells_for": "680 Gold",
+    "sells_for_late": "340 Gold"
   },
   "discovery_4537_fiel35a": {
     "name": "Spice Island",
@@ -805,7 +841,8 @@
     "z": 1970,
     "artwork": "data/discoveries/hakken37.webp",
     "description": "A small, remote island where a pure spring nurtures a wide variety of herbs and spices. The water in the spring has medicinal value, due to the abundant herbs nearby. Perhaps this beautiful garden is the true Fountain of Youth.",
-    "sells_for": "8,800 Gold"
+    "sells_for": "8,800 Gold",
+    "sells_for_late": "4,400 Gold"
   },
   "discovery_4540_fiel35a": {
     "name": "Ruins of Rolana",
@@ -819,7 +856,8 @@
     "z": 1557,
     "artwork": "data/discoveries/hakken40.webp",
     "description": "The ruins of a city that served as a center of trade between Nasr and the East. The ruins show a remarkable blending of the cultures of the East and the West, driven not by the ruling class, but by a strong merchant class.",
-    "sells_for": "600 Gold"
+    "sells_for": "6,000 Gold",
+    "sells_for_late": "3,000 Gold"
   },
   "discovery_4560_fiel36a": {
     "name": "Uguisu's Nest",
@@ -833,7 +871,8 @@
     "z": -350,
     "artwork": "data/discoveries/hakken60.webp",
     "description": "Although this bird builds its nest in rock faces, for some reason they always travel northwards to human civilizations to raise their young. That is why sailors have learned to recognize these nests as signs that a human city is nearby.",
-    "sells_for": "900 Gold"
+    "sells_for": "1,800 Gold",
+    "sells_for_late": "900 Gold"
   },
   "discovery_4561_fiel36a": {
     "name": "Guardian Walls",
@@ -847,7 +886,8 @@
     "z": -160,
     "artwork": "data/discoveries/hakken61.webp",
     "description": "thumb|256px\nA massive fortress built by an ancient Yafutoman king. Rather than as a form of defense, the walls were said to have been built so that lookouts could spot enemy ships before they got too close to the city they were trying to defend.",
-    "sells_for": "480 Gold"
+    "sells_for": "960 Gold",
+    "sells_for_late": "480 Gold"
   },
   "discovery_4522_fiel40a": {
     "name": "Roc's Nest",
@@ -861,7 +901,8 @@
     "z": 3769.5,
     "artwork": "data/discoveries/hakken22.webp",
     "description": "The nest of the legendary bird, the Roc. A single Roc egg is large enough to feed a whole town for a full lunar cycle. However, not many people are brave, or stupid, enough to try and steal an egg from the nest of this giant bird.",
-    "sells_for": "2,200 Gold"
+    "sells_for": "2,200 Gold",
+    "sells_for_late": "1,100 Gold"
   },
   "discovery_4508_fiel41a": {
     "name": "Mysterious Rings",
@@ -875,7 +916,8 @@
     "z": 3813,
     "artwork": "data/discoveries/hakken08.webp",
     "description": "\"Huge geometric shapes that mysteriously appear on the ground overnight. Reports have been very frequent lately. Old records speak of a similar phenomenon, and mention 2 or 3 glowing balls of light that appear the night before the shapes are found.\"",
-    "sells_for": "950 Gold"
+    "sells_for": "1,900 Gold",
+    "sells_for_late": "950 Gold"
   },
   "discovery_4509_fiel41a": {
     "name": "Will o' Wisps",
@@ -889,7 +931,8 @@
     "z": 4098,
     "artwork": "data/discoveries/hakken09.webp",
     "description": "\"I woke up in the middle of the night, and saw something glowing out near some unpopulated islands. I thought I was just seeing things at first, but then the lights started moving around in these weird patterns...\" - An anonymous Sailor",
-    "sells_for": "1,900 Gold"
+    "sells_for": "1,900 Gold",
+    "sells_for_late": "950 Gold"
   },
   "discovery_4507_fiel42a": {
     "name": "Giant's Throne",
@@ -903,7 +946,8 @@
     "z": 4121,
     "artwork": "data/discoveries/hakken07.webp",
     "description": "An enormous rock formation that looks like a rocking chair. The claw marks on its surface have given rise to many stories -- some speak of a giant green creature that once perched here, or of a hairy beast that was lulled to sleep by the rocking motion.",
-    "sells_for": "1,600 Gold"
+    "sells_for": "1,600 Gold",
+    "sells_for_late": "800 Gold"
   },
   "discovery_4550_fiel42a": {
     "name": "Bottomless Pit",
@@ -917,7 +961,8 @@
     "z": 1523,
     "artwork": "data/discoveries/hakken50.webp",
     "description": "A chimney-like rocky mountain with a hollow center, rising up from the Great Cloud Sea. From the depths of the pit, it is said that a woman's weeping can be heard in the wind. Could this be the mythical entrance to the land of the dead?",
-    "sells_for": "9,600 Gold"
+    "sells_for": "9,600 Gold",
+    "sells_for_late": "4,800 Gold"
   },
   "discovery_4575_fiel42a": {
     "name": "Mirage Island",
@@ -931,21 +976,23 @@
     "z": 4496,
     "artwork": "data/discoveries/hakken75.webp",
     "description": "Lately, sailors have been reporting sightings of Sailors' Island, floating around Mid Ocean. They tried to get close to the island, but to no avail. Theory has it that light reflected off Sailors' Island is creating a mirage or sorts.",
-    "sells_for": "960 Gold"
+    "sells_for": "960 Gold",
+    "sells_for_late": "480 Gold"
   },
   "discovery_4525_fiel43a": {
     "name": "Guidestones",
     "category": "discovery_static",
     "notes": "2. Invisible. Mid Sky.",
     "description": "To the North\nThe Imperial City, Valua (Caution: Low visibility)\n\nTo the East\nThe City of Sand, Nasrad (Caution: Strong currents)\n\nTo the West\nSailor's Island (Caution: Too much loqua)",
-    "sells_for": "40 Gold",
+    "sells_for": "80 Gold",
     "type": "discovery",
     "obj_id": 4525,
     "tile": "fiel43a",
     "x": -159,
     "y": 20,
     "z": 3335,
-    "artwork": "data/discoveries/hakken25.webp"
+    "artwork": "data/discoveries/hakken25.webp",
+    "sells_for_late": "40 Gold"
   },
   "discovery_4533_fiel43a": {
     "name": "Valuan Wreckage",
@@ -959,7 +1006,8 @@
     "z": 3593,
     "artwork": "data/discoveries/hakken33.webp",
     "description": "20 years ago, a flagship of the Armada disappeared above northern Nasrad near the end of the Valua-Nasr War. Some theories mention a murder attempt on the commander of the Armada, but the mysterious disappearance has never been fully explained.",
-    "sells_for": "12,400 Gold"
+    "sells_for": "12,400 Gold",
+    "sells_for_late": "6,200 Gold"
   },
   "discovery_4532_fiel44a": {
     "name": "Ship Graveyard",
@@ -973,7 +1021,8 @@
     "z": 3347,
     "artwork": "data/discoveries/hakken32.webp",
     "description": "This North Dannel route was once feared as the home of a monster that ate ships. But in reality, it is an area where currents are so strong that the previous generation of ships lacked the power and hull strength to make it through.",
-    "sells_for": "1,500 Gold"
+    "sells_for": "3,000 Gold",
+    "sells_for_late": "1,500 Gold"
   },
   "discovery_4563_fiel45a": {
     "name": "Iron Star",
@@ -987,7 +1036,8 @@
     "z": 4000,
     "artwork": "data/discoveries/hakken63.webp",
     "description": "A strange object said to be launched by the ancient civilization of the Red Moon. Its purpose has been long forgotten, but legends say that its Eye could see the entire world. Even now, sailors navigate by its rhythmic flashing light.",
-    "sells_for": "4,800 Gold"
+    "sells_for": "4,800 Gold",
+    "sells_for_late": "2,400 Gold"
   },
   "discovery_4531_fiel45a": {
     "name": "Rainbow Island",
@@ -1001,7 +1051,8 @@
     "z": 4730,
     "artwork": "data/discoveries/hakken31.webp",
     "description": "What lies at the end of the rainbow? It's a question everyone asks when they are young, but as they grow older, it is often forgotten. Perhaps only the few who remember can find the legendary island at the end of the rainbow.",
-    "sells_for": "3,000 Gold"
+    "sells_for": "3,000 Gold",
+    "sells_for_late": "1,500 Gold"
   },
   "discovery_4545_fiel46a": {
     "name": "Dheerse",
@@ -1015,7 +1066,8 @@
     "z": 4563,
     "artwork": "data/discoveries/hakken45.webp",
     "description": "\u201cOnce upon a time, there was a gentle creature called the Dheerse, that lived in the forest. The villagers believed that getting kicked by the Dheerse would make them rich, so they chased him around until he ran away.\u201d\n- A Yafutoman Fairy Tale",
-    "sells_for": "950 Gold"
+    "sells_for": "1,900 Gold",
+    "sells_for_late": "950 Gold"
   },
   "discovery_4580_fiel46a": {
     "name": "Stone Lovers",
@@ -1029,7 +1081,8 @@
     "z": 4177.4,
     "artwork": "data/discoveries/hakken80.webp",
     "description": "It is said that the tomb of a Yafutoman king is hidden somewhere near the statue. The people of Yafutoma believe that this statue was carved after his death, to show the love that his people had for him, and the love that he had for his wife.",
-    "sells_for": "3,600 Gold"
+    "sells_for": "3,600 Gold",
+    "sells_for_late": "1,800 Gold"
   },
   "discovery_4526_fiel51a": {
     "name": "Looper's Nest",
@@ -1043,7 +1096,8 @@
     "z": 5252,
     "artwork": "data/discoveries/hakken26.webp",
     "description": "Loopers are mysterious creatures, rarely seen even by the most seasoned of sailors. They nest in the stone reefs, and their young stay in the nests until they mature. Loopers are white at birth, but turn various colors as they age.",
-    "sells_for": "11,000 Gold"
+    "sells_for": "11,000 Gold",
+    "sells_for_late": "5,500 Gold"
   },
   "discovery_4569_fiel51a": {
     "name": "Giant's Hammer",
@@ -1057,7 +1111,8 @@
     "z": 5002.4,
     "artwork": "data/discoveries/hakken69.webp",
     "description": "A strange structure found in the northern regions of Ixa'taka, it was named the Giant's Hammer for its unusual shape. But, there are many local legends that tell of giants, so perhaps the name is not far from the truth?",
-    "sells_for": "1,900 Gold"
+    "sells_for": "1,900 Gold",
+    "sells_for_late": "950 Gold"
   },
   "discovery_4515_fiel52a": {
     "name": "Lighthouse Ruins",
@@ -1071,7 +1126,8 @@
     "z": 6261,
     "artwork": "data/discoveries/hakken15.webp",
     "description": "Originally an ancient ruin, it was converted into a lighthouse to guide Valuan ships returning from the north. But as the center of Valuan culture shifted to the south, the once great lighthouse once more faded from people's memories.",
-    "sells_for": "1,700 Gold"
+    "sells_for": "1,700 Gold",
+    "sells_for_late": "850 Gold"
   },
   "discovery_4523_fiel53a": {
     "name": "Stone City",
@@ -1085,7 +1141,8 @@
     "z": 6900,
     "artwork": "data/discoveries/hakken23.webp",
     "description": "The ruins of a settlement built into a solid rock wall, with countless passageways connecting the dwellings. The homes appear to have been abandoned hastily, but no evidence has been found that explains exactly what happened.",
-    "sells_for": "1,900 Gold"
+    "sells_for": "3,800 Gold",
+    "sells_for_late": "1,900 Gold"
   },
   "discovery_4524_fiel53a": {
     "name": "Ancient Palace",
@@ -1099,7 +1156,8 @@
     "z": 5093,
     "artwork": "data/discoveries/hakken24.webp",
     "description": "A beautiful old castle that stands near a lake in central Valua. Local legends of evil wizards and mysterious disappearances were revived when various potions and torture devices were discovered in the dungeons beneath the castle.",
-    "sells_for": "3,200 Gold"
+    "sells_for": "3,200 Gold",
+    "sells_for_late": "1,600 Gold"
   },
   "discovery_4500_fiel54a": {
     "name": "Dancing Lights",
@@ -1113,7 +1171,8 @@
     "z": 4870,
     "artwork": "data/discoveries/hakken00.webp",
     "description": "A natural phenomenon that can be seen underneath the Valuan continent, it is said to be caused by electricity from the Yellow Moon Stones in the Valuan soil. Some say that it is caused by a giant creature that lies deep inside the ground.",
-    "sells_for": "800 Gold"
+    "sells_for": "1,600 Gold",
+    "sells_for_late": "800 Gold"
   },
   "discovery_4502_fiel54a": {
     "name": "Rabbats",
@@ -1127,7 +1186,8 @@
     "z": 5582,
     "artwork": "data/discoveries/hakken02.webp",
     "description": "A strange creature that spends its entire life hanging upside down by digging its claws into the rock face. Until it was discovered underneath the Valuan continent, it was thought to be a myth. Its intelligence and ferocity belie its cute appearance.",
-    "sells_for": "7,000 Gold"
+    "sells_for": "7,000 Gold",
+    "sells_for_late": "3,500 Gold"
   },
   "discovery_4530_fiel54a": {
     "name": "Skull Rock",
@@ -1141,7 +1201,8 @@
     "z": 6681,
     "artwork": "data/discoveries/hakken30.webp",
     "description": "thumb\n\u201cI never believed that old story about the skull pointing the way to hidden treasure. But one night, we was passing by it, and Moonlight from the full Moon reflected off Skull Rock and lit up an island in the distance\u2026\u201d\n- An anonymous sailor\n\nIt can be found on the Valuan continent, eastern side.  If you've found the Balloon Flower, you can travel directly south from there to find it.\n\nAs implied by various sources in the game that lead the player to the discovery, if one aligns their ship precisely in the direction the skull is facing and travels straight until they hit land, they will arrive at Daccat's isle.\nCategory:Discoveries",
-    "sells_for": "700 Gold"
+    "sells_for": "1,400 Gold",
+    "sells_for_late": "700 Gold"
   },
   "discovery_4577_fiel54a": {
     "name": "Sky Ladder",
@@ -1155,7 +1216,8 @@
     "z": 6287,
     "artwork": "data/discoveries/hakken77.webp",
     "description": "A Valuan legend states that before the age of airships and air balloons, the people of the ancient world, over many years, built a ladder from which they could see the entire world.  What would the people of that era think of Valua's own Armada?",
-    "sells_for": "8,000 Gold"
+    "sells_for": "8,000 Gold",
+    "sells_for_late": "4,000 Gold"
   },
   "wandering_4541_a099aa": {
     "name": "Flutterflies",
@@ -1169,7 +1231,8 @@
     "z": 3082,
     "artwork": "data/discoveries/hakken41.webp",
     "description": "A butterfly that travels in groups, in search of Balloon Flower nectar. Their remarkable endurance allows them to cross vast spans without sleeping or resting. Also, the silk produced by their larvae is valued for its strength and resilience.",
-    "sells_for": "15,200 Gold"
+    "sells_for": "15,200 Gold",
+    "sells_for_late": "7,600 Gold"
   },
   "wandering_4555_a099aa": {
     "name": "The Ghost Ship",
@@ -1183,7 +1246,8 @@
     "z": -3834,
     "artwork": "data/discoveries/hakken55.webp",
     "description": "An unmanned shipwreck that continues to wander the skies. Many sailors tell of a ghost ship that appeared suddenly from the fog. Some claim that it was once the ship of the great Air Pirate Daccat, but no evidence has been found to support it.",
-    "sells_for": "700 Gold"
+    "sells_for": "7,000 Gold",
+    "sells_for_late": "3,500 Gold"
   },
   "wandering_4501_a099aa": {
     "name": "Wanderbirds",
@@ -1197,7 +1261,8 @@
     "z": 5710,
     "artwork": "data/discoveries/hakken01.webp",
     "description": "The Wanderbirds are large migratory birds from the far North, revered since ancient times as symbols of long life. Its cry is rarely ever heard, but the clarity and beauty of their song is said to put all other birds to shame.",
-    "sells_for": "1,500 Gold"
+    "sells_for": "3,000 Gold",
+    "sells_for_late": "1,500 Gold"
   },
   "wandering_4534_a099aa": {
     "name": "Wandering Lake",
@@ -1211,7 +1276,8 @@
     "z": 1943,
     "artwork": "data/discoveries/hakken34.webp",
     "description": "The truth behind the story of the disappearing lake is even stranger- temperature differences make a large bowl of rock float above the desert sands, holding a lake of clear water. Once the water cools off, it settles downward again.",
-    "sells_for": "400 Gold"
+    "sells_for": "400 Gold",
+    "sells_for_late": "200 Gold"
   },
   "wandering_4566_a099aa": {
     "name": "Comma Rock",
@@ -1225,7 +1291,8 @@
     "z": -2430,
     "artwork": "data/discoveries/hakken66.webp",
     "description": "Legend has it that Comma Rock was once an island in South Ocean, thousands of years ago. The winds ripped the island apart, and slowly eroded it down over the years to the state that it's in today. Perhaps someday, Comma Rock will no longer exist.",
-    "sells_for": "1,500 Gold"
+    "sells_for": "1,500 Gold",
+    "sells_for_late": "750 Gold"
   },
   "wandering_4568_a099aa": {
     "name": "Wings of Gold",
@@ -1239,7 +1306,8 @@
     "z": 1699,
     "artwork": "data/discoveries/hakken68.webp",
     "description": "A small machine with giant, golden wings was recently discovered near the ancient city. Perhaps the people of the ancient world wished to be able to fly like the birds and the fish, so they created this flying machine so they could join them in flight.",
-    "sells_for": "920 Gold"
+    "sells_for": "920 Gold",
+    "sells_for_late": "460 Gold"
   },
   "wandering_4570_a099aa": {
     "name": "Tricyclone",
@@ -1253,7 +1321,8 @@
     "z": 4321,
     "artwork": "data/discoveries/hakken70.webp",
     "description": "A dangerous triplet of cyclones. Sailors have dreaded the legendary Tricyclone for centuries. It is said that if you encounter it, all you can do is pray. However, it is also said that in the center lies the treasures of a thousand Air Pirates.",
-    "sells_for": "2,800 Gold"
+    "sells_for": "2,800 Gold",
+    "sells_for_late": "1,400 Gold"
   },
   "wandering_4571_a099aa": {
     "name": "Map of Ages",
@@ -1267,7 +1336,8 @@
     "z": 4700,
     "artwork": "data/discoveries/hakken71.webp",
     "description": "What once used to be a grand map of the skies, carved into a beautiful stone tablet is now a weather-worn, crumbling slab of rock. It is said that the map is but a portion of the original, but nobody knows what keeps it afloat.",
-    "sells_for": "1,200 Gold"
+    "sells_for": "1,200 Gold",
+    "sells_for_late": "600 Gold"
   },
   "wandering_4572_a099aa": {
     "name": "Balloon Seed",
@@ -1281,7 +1351,8 @@
     "z": 7000,
     "artwork": "data/discoveries/hakken72.webp",
     "description": "There was a time when Balloon Flowers could be seen throughout the lands, but now, they only exist in history books. But, where there are seeds, there must be flowers. Perhaps the history books are not quite so accurate.",
-    "sells_for": "11,800 Gold"
+    "sells_for": "11,800 Gold",
+    "sells_for_late": "5,900 Gold"
   },
   "wandering_4574_a099aa": {
     "name": "Paper Airship",
@@ -1295,7 +1366,8 @@
     "z": -2812,
     "artwork": "data/discoveries/hakken74.webp",
     "description": "Nobody knows how this piece of paper survived the trials of ages. Perhaps it is a mystery that will never be solved. Some say that inscribed upon the paper is a map to a fabled land, but nobody knows the truth.",
-    "sells_for": "4,200 Gold"
+    "sells_for": "4,200 Gold",
+    "sells_for_late": "2,100 Gold"
   },
   "wandering_4576_a099aa": {
     "name": "Ryuguu Turtle",
@@ -1309,7 +1381,8 @@
     "z": -6646,
     "artwork": "data/discoveries/hakken76.webp",
     "description": "Once upon a time, an old man rescued a turtle who was being picked on by the neighborhood children. Thanking the old man, the turtle offered to give the old man a ride on his back. So, into the sky they flew, to a far away land. - A Yafutoman Legend.",
-    "sells_for": "1,100 Gold"
+    "sells_for": "1,100 Gold",
+    "sells_for_late": "550 Gold"
   },
   "wandering_4581_a099aa": {
     "name": "Deep Iron Star",
@@ -1323,7 +1396,8 @@
     "z": -202,
     "artwork": "data/discoveries/hakken81.webp",
     "description": "A metallic relic of the ancient world. Legend has it that the ancients once harnessed the power of the Blue Moon to be able to detect sound waves to let them know when their enemies were approaching. Perhaps this machine once served such a purpose?\nCategory:Discoveries",
-    "sells_for": "11,200 Gold"
+    "sells_for": "11,200 Gold",
+    "sells_for_late": "5,600 Gold"
   },
   "wandering_4582_a099aa": {
     "name": "Sky Train",
@@ -1337,7 +1411,8 @@
     "z": 1557,
     "artwork": "data/discoveries/hakken82.webp",
     "description": "While a railcar of a similar nature currently exists in Valua, this flying train is believed to have once carried passengers between the lands of the Red, Green, and Purple Moons. Although no more passengers board, the Sky train carries on.",
-    "sells_for": "16,600 Gold"
+    "sells_for": "16,600 Gold",
+    "sells_for_late": "8,300 Gold"
   },
   "wandering_4583_a099aa": {
     "name": "Flying Flail",
@@ -1351,7 +1426,8 @@
     "z": 5050,
     "artwork": "data/discoveries/hakken83.webp",
     "description": "An ancient history book shows records of contests of strength in which athletes would spin balls of steel at great speeds, and launch them into the air to see whose ball traveled the farthest. Could this ball be from such a contest?",
-    "sells_for": "11,000 Gold"
+    "sells_for": "11,000 Gold",
+    "sells_for_late": "5,500 Gold"
   },
   "wandering_4584_a099aa": {
     "name": "Rolling Stone",
@@ -1365,7 +1441,8 @@
     "z": -1160,
     "artwork": "data/discoveries/hakken84.webp",
     "description": "In the Dark Rift, there is a boulder that defies the power of the storm within which it lives.  Scientists have tried to study the rock to figure out how it floats, but it moves with such speed that any ship that gets too close is pulled into the depths.",
-    "sells_for": "8,200 Gold"
+    "sells_for": "8,200 Gold",
+    "sells_for_late": "4,100 Gold"
   },
   "wandering_4586_a099aa": {
     "name": "Longline",
@@ -1379,7 +1456,8 @@
     "z": -5433,
     "artwork": "data/discoveries/hakken86.webp",
     "description": "It is said that longline fishing was developed by ancient Yafutomans as a way to effectively catch fish that don't travel in big schools. It is believed that this was one of the first longlines ever created.",
-    "sells_for": "7,000 Gold"
+    "sells_for": "7,000 Gold",
+    "sells_for_late": "3,500 Gold"
   },
   "discovery_4539_fiel04a": {
     "name": "Balloon Flower",
@@ -1393,7 +1471,8 @@
     "z": -6800,
     "artwork": "data/discoveries/hakken39.webp",
     "description": "A curious plant, whose colorful fruit sways in the wind like a balloon. When the thin outer shell is popped, a sweet fragrance is released. It was often seen throughout the world in more peaceful times, but of late the fruits are seldom seen.",
-    "sells_for": "8,400 Gold"
+    "sells_for": "8,400 Gold",
+    "sells_for_late": "4,200 Gold"
   },
   "discovery_5885_fiel02a": {
     "name": "Aurora",
@@ -1407,7 +1486,8 @@
     "z": -5400,
     "artwork": "data/discoveries/hakken21.webp",
     "description": "A spectacle of light that has graced the skies above the Lands of Ice since ancient times. Auroras are thought to be caused by the gravity of the Moons, and once every few thousand years, a convergence of the moons creates auroras worldwide.",
-    "sells_for": "1,100 Gold"
+    "sells_for": "1,100 Gold",
+    "sells_for_late": "550 Gold"
   },
   "enemy_ship_8511_fiel02a": {
     "name": "Alania",

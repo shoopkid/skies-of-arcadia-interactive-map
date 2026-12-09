@@ -341,12 +341,14 @@
       white-space: pre-line;
     }
     #info-sell {
-      display: none; justify-content: space-between; align-items: center;
-      font-size: 13px; padding: 7px 11px; margin-bottom: 10px; border-radius: 3px;
+      display: none; flex-direction: column; gap: 5px;
+      font-size: 13px; padding: 8px 11px; margin-bottom: 10px; border-radius: 3px;
       background: rgba(207, 167, 90, 0.13); border: 1px solid var(--brass-dim);
     }
+    .sell-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     #info-sell .sell-lbl { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; }
     #info-sell .sell-val { color: var(--brass-bright); font-weight: 700; font-size: 14px; }
+    #info-sell .sell-val-late { color: var(--ivory); font-weight: 600; font-size: 13px; }
     #info-notes {
       font-size: 13px; line-height: 1.5; color: #e2d8c5;
       background: var(--hull-deep); border-left: 2px solid var(--brass);
@@ -547,7 +549,10 @@
         <div class="info-tags" id="info-tags"></div>
         <div id="info-art-wrap"><img id="info-art" alt="Discovery artwork" /></div>
         <div id="info-desc"></div>
-        <div id="info-sell"><span class="sell-lbl">Sells for</span><span class="sell-val" id="info-sell-val"></span></div>
+        <div id="info-sell">
+          <div class="sell-row"><span class="sell-lbl">First Finder</span><span class="sell-val" id="info-sell-val"></span></div>
+          <div class="sell-row" id="info-sell-late-row"><span class="sell-lbl">Late Report</span><span class="sell-val-late" id="info-sell-late-val"></span></div>
+        </div>
         <div id="info-notes"></div>
         <div class="info-actions">
           <button class="ui-btn" id="btn-toggle-found">Mark Found</button>
@@ -1510,6 +1515,13 @@
       const sellEl = document.getElementById('info-sell');
       if (tag.sells_for) {
         document.getElementById('info-sell-val').textContent = tag.sells_for;
+        const lateRow = document.getElementById('info-sell-late-row');
+        if (tag.sells_for_late) {
+          document.getElementById('info-sell-late-val').textContent = tag.sells_for_late;
+          lateRow.style.display = 'flex';
+        } else {
+          lateRow.style.display = 'none';
+        }
         sellEl.style.display = 'flex';
       } else {
         sellEl.style.display = 'none';
