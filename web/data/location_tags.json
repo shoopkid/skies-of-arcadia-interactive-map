@@ -314,7 +314,8 @@
     "y": -50,
     "z": -3634.2,
     "artwork": "data/discoveries/hakken54.webp",
-    "description": "A giant, furry animal, perfectly preserved in ice for more than 20,000 years. It is unknown how the creature came to be frozen here - perhaps it fell into a crack in a glacier while chasing its prey, or was instantly frozen in some catastrophe."
+    "description": "A giant, furry animal, perfectly preserved in ice for more than 20,000 years. It is unknown how the creature came to be frozen here - perhaps it fell into a crack in a glacier while chasing its prey, or was instantly frozen in some catastrophe.",
+    "sells_for": "3,600 Gold"
   },
   "discovery_4529_fiel03a": {
     "name": "Philosophy Stone",
@@ -355,7 +356,8 @@
     "y": 270,
     "z": -6646,
     "artwork": "data/discoveries/hakken78.webp",
-    "description": "And so the turtle brought the old man to an island of great beauty where the beautiful Princess Oto awaited. They laughed and ate and danced for days. When the turtle finally brought the old man home, 300 years had passed."
+    "description": "And so the turtle brought the old man to an island of great beauty where the beautiful Princess Oto awaited. They laughed and ate and danced for days. When the turtle finally brought the old man home, 300 years had passed.",
+    "sells_for": "6,000 Gold"
   },
   "discovery_4546_fiel10a": {
     "name": "Mystic Orchard",
@@ -382,7 +384,8 @@
     "y": -249.6,
     "z": -2812,
     "artwork": "data/discoveries/hakken85.webp",
-    "description": "In the sky deep below the Lands of Ice, a white substance rises up from beneath the clouds, like some sort of secret fountain. It only ever appears in one place, making it even more difficult to understand."
+    "description": "In the sky deep below the Lands of Ice, a white substance rises up from beneath the clouds, like some sort of secret fountain. It only ever appears in one place, making it even more difficult to understand.",
+    "sells_for": "10,600 Gold"
   },
   "discovery_4562_fiel12a": {
     "name": "Southern Cross",
@@ -423,7 +426,8 @@
     "y": 102,
     "z": -4640.7,
     "artwork": "data/discoveries/hakken73.webp",
-    "description": "The Ice Lens is exclusive to Skies of Arcadia Legends."
+    "description": "The Ice Lens is exclusive to Skies of Arcadia Legends.",
+    "sells_for": "2,400 Gold"
   },
   "discovery_4579_fiel12a": {
     "name": "Tomb of Ice",
@@ -436,7 +440,8 @@
     "y": 244.4,
     "z": -4652.7,
     "artwork": "data/discoveries/hakken79.webp",
-    "description": "A coffin of ice, built by a father who could not bear his sorrow. The girl encased within the ice bears an expression almost resembling a smile. Etched into a tablet sealed within are the words, My daughter, may your beauty be eternal."
+    "description": "A coffin of ice, built by a father who could not bear his sorrow. The girl encased within the ice bears an expression almost resembling a smile. Etched into a tablet sealed within are the words, My daughter, may your beauty be eternal.",
+    "sells_for": "8,000 Gold"
   },
   "discovery_4538_fiel14a": {
     "name": "Blimp Wreck",
@@ -617,7 +622,8 @@
     "y": -26.6,
     "z": 293.3,
     "artwork": "data/discoveries/hakken67.webp",
-    "description": "It is a wooden pole, with the faces of people and various animals engraved into it's [sic] length. The upper and lower portions were lost years ago, so nobody knows what its true purpose was. A monument? A grave? Or perhaps a store sign?"
+    "description": "It is a wooden pole, with the faces of people and various animals engraved into it's [sic] length. The upper and lower portions were lost years ago, so nobody knows what its true purpose was. A monument? A grave? Or perhaps a store sign?",
+    "sells_for": "160 Gold"
   },
   "discovery_4516_fiel31a": {
     "name": "The Golden Man",
@@ -728,7 +734,8 @@
     "y": 77,
     "z": -285,
     "artwork": "data/discoveries/hakken65.webp",
-    "description": "Long ago, when Air Pirates betrayed their crew or captain, as punishment, they were abandoned on this island, with only a week's supply of food. So fearful did Pirates become of this island, its legend lives on in the songs of Air Pirates even today."
+    "description": "Long ago, when Air Pirates betrayed their crew or captain, as punishment, they were abandoned on this island, with only a week's supply of food. So fearful did Pirates become of this island, its legend lives on in the songs of Air Pirates even today.",
+    "sells_for": "400 Gold"
   },
   "discovery_4535_fiel34a": {
     "name": "Sandfalls",
@@ -783,7 +790,8 @@
     "y": -51,
     "z": 126.9,
     "artwork": "data/discoveries/hakken64.webp",
-    "description": "In Southern Nasr, there was once a desert filled with sand that would sparkle even in the dark of the night. But slowly, their sparkle faded. But legend has it that someone saved some sand in a giant bottle and hid it for centuries."
+    "description": "In Southern Nasr, there was once a desert filled with sand that would sparkle even in the dark of the night. But slowly, their sparkle faded. But legend has it that someone saved some sand in a giant bottle and hid it for centuries.",
+    "sells_for": "680 Gold"
   },
   "discovery_4537_fiel35a": {
     "name": "Spice Island",
@@ -922,7 +930,8 @@
     "y": -160,
     "z": 4496,
     "artwork": "data/discoveries/hakken75.webp",
-    "description": "Lately, sailors have been reporting sightings of Sailors' Island, floating around Mid Ocean. They tried to get close to the island, but to no avail. Theory has it that light reflected off Sailors' Island is creating a mirage or sorts."
+    "description": "Lately, sailors have been reporting sightings of Sailors' Island, floating around Mid Ocean. They tried to get close to the island, but to no avail. Theory has it that light reflected off Sailors' Island is creating a mirage or sorts.",
+    "sells_for": "960 Gold"
   },
   "discovery_4525_fiel43a": {
     "name": "Guidestones",
@@ -1019,7 +1028,8 @@
     "y": -240,
     "z": 4177.4,
     "artwork": "data/discoveries/hakken80.webp",
-    "description": "It is said that the tomb of a Yafutoman king is hidden somewhere near the statue. The people of Yafutoma believe that this statue was carved after his death, to show the love that his people had for him, and the love that he had for his wife."
+    "description": "It is said that the tomb of a Yafutoman king is hidden somewhere near the statue. The people of Yafutoma believe that this statue was carved after his death, to show the love that his people had for him, and the love that he had for his wife.",
+    "sells_for": "3,600 Gold"
   },
   "discovery_4526_fiel51a": {
     "name": "Looper's Nest",
@@ -1046,7 +1056,8 @@
     "y": -30.4,
     "z": 5002.4,
     "artwork": "data/discoveries/hakken69.webp",
-    "description": "A strange structure found in the northern regions of Ixa'taka, it was named the Giant's Hammer for its unusual shape. But, there are many local legends that tell of giants, so perhaps the name is not far from the truth?"
+    "description": "A strange structure found in the northern regions of Ixa'taka, it was named the Giant's Hammer for its unusual shape. But, there are many local legends that tell of giants, so perhaps the name is not far from the truth?",
+    "sells_for": "1,900 Gold"
   },
   "discovery_4515_fiel52a": {
     "name": "Lighthouse Ruins",
@@ -1143,7 +1154,8 @@
     "y": 239.7,
     "z": 6287,
     "artwork": "data/discoveries/hakken77.webp",
-    "description": "A Valuan legend states that before the age of airships and air balloons, the people of the ancient world, over many years, built a ladder from which they could see the entire world.  What would the people of that era think of Valua's own Armada?"
+    "description": "A Valuan legend states that before the age of airships and air balloons, the people of the ancient world, over many years, built a ladder from which they could see the entire world.  What would the people of that era think of Valua's own Armada?",
+    "sells_for": "8,000 Gold"
   },
   "wandering_4541_a099aa": {
     "name": "Flutterflies",
@@ -1212,7 +1224,8 @@
     "y": -62,
     "z": -2430,
     "artwork": "data/discoveries/hakken66.webp",
-    "description": "Legend has it that Comma Rock was once an island in South Ocean, thousands of years ago. The winds ripped the island apart, and slowly eroded it down over the years to the state that it's in today. Perhaps someday, Comma Rock will no longer exist."
+    "description": "Legend has it that Comma Rock was once an island in South Ocean, thousands of years ago. The winds ripped the island apart, and slowly eroded it down over the years to the state that it's in today. Perhaps someday, Comma Rock will no longer exist.",
+    "sells_for": "1,500 Gold"
   },
   "wandering_4568_a099aa": {
     "name": "Wings of Gold",
@@ -1225,7 +1238,8 @@
     "y": 140,
     "z": 1699,
     "artwork": "data/discoveries/hakken68.webp",
-    "description": "A small machine with giant, golden wings was recently discovered near the ancient city. Perhaps the people of the ancient world wished to be able to fly like the birds and the fish, so they created this flying machine so they could join them in flight."
+    "description": "A small machine with giant, golden wings was recently discovered near the ancient city. Perhaps the people of the ancient world wished to be able to fly like the birds and the fish, so they created this flying machine so they could join them in flight.",
+    "sells_for": "920 Gold"
   },
   "wandering_4570_a099aa": {
     "name": "Tricyclone",
@@ -1238,7 +1252,8 @@
     "y": -98,
     "z": 4321,
     "artwork": "data/discoveries/hakken70.webp",
-    "description": "A dangerous triplet of cyclones. Sailors have dreaded the legendary Tricyclone for centuries. It is said that if you encounter it, all you can do is pray. However, it is also said that in the center lies the treasures of a thousand Air Pirates."
+    "description": "A dangerous triplet of cyclones. Sailors have dreaded the legendary Tricyclone for centuries. It is said that if you encounter it, all you can do is pray. However, it is also said that in the center lies the treasures of a thousand Air Pirates.",
+    "sells_for": "2,800 Gold"
   },
   "wandering_4571_a099aa": {
     "name": "Map of Ages",
@@ -1251,7 +1266,8 @@
     "y": -110,
     "z": 4700,
     "artwork": "data/discoveries/hakken71.webp",
-    "description": "What once used to be a grand map of the skies, carved into a beautiful stone tablet is now a weather-worn, crumbling slab of rock. It is said that the map is but a portion of the original, but nobody knows what keeps it afloat."
+    "description": "What once used to be a grand map of the skies, carved into a beautiful stone tablet is now a weather-worn, crumbling slab of rock. It is said that the map is but a portion of the original, but nobody knows what keeps it afloat.",
+    "sells_for": "1,200 Gold"
   },
   "wandering_4572_a099aa": {
     "name": "Balloon Seed",
@@ -1264,7 +1280,8 @@
     "y": 95,
     "z": 7000,
     "artwork": "data/discoveries/hakken72.webp",
-    "description": "There was a time when Balloon Flowers could be seen throughout the lands, but now, they only exist in history books. But, where there are seeds, there must be flowers. Perhaps the history books are not quite so accurate."
+    "description": "There was a time when Balloon Flowers could be seen throughout the lands, but now, they only exist in history books. But, where there are seeds, there must be flowers. Perhaps the history books are not quite so accurate.",
+    "sells_for": "11,800 Gold"
   },
   "wandering_4574_a099aa": {
     "name": "Paper Airship",
@@ -1277,7 +1294,8 @@
     "y": 120,
     "z": -2812,
     "artwork": "data/discoveries/hakken74.webp",
-    "description": "Nobody knows how this piece of paper survived the trials of ages. Perhaps it is a mystery that will never be solved. Some say that inscribed upon the paper is a map to a fabled land, but nobody knows the truth."
+    "description": "Nobody knows how this piece of paper survived the trials of ages. Perhaps it is a mystery that will never be solved. Some say that inscribed upon the paper is a map to a fabled land, but nobody knows the truth.",
+    "sells_for": "4,200 Gold"
   },
   "wandering_4576_a099aa": {
     "name": "Ryuguu Turtle",
@@ -1290,7 +1308,8 @@
     "y": 340,
     "z": -6646,
     "artwork": "data/discoveries/hakken76.webp",
-    "description": "Once upon a time, an old man rescued a turtle who was being picked on by the neighborhood children. Thanking the old man, the turtle offered to give the old man a ride on his back. So, into the sky they flew, to a far away land. - A Yafutoman Legend."
+    "description": "Once upon a time, an old man rescued a turtle who was being picked on by the neighborhood children. Thanking the old man, the turtle offered to give the old man a ride on his back. So, into the sky they flew, to a far away land. - A Yafutoman Legend.",
+    "sells_for": "1,100 Gold"
   },
   "wandering_4581_a099aa": {
     "name": "Deep Iron Star",
@@ -1303,7 +1322,8 @@
     "y": -219,
     "z": -202,
     "artwork": "data/discoveries/hakken81.webp",
-    "description": "A metallic relic of the ancient world. Legend has it that the ancients once harnessed the power of the Blue Moon to be able to detect sound waves to let them know when their enemies were approaching. Perhaps this machine once served such a purpose?\nCategory:Discoveries"
+    "description": "A metallic relic of the ancient world. Legend has it that the ancients once harnessed the power of the Blue Moon to be able to detect sound waves to let them know when their enemies were approaching. Perhaps this machine once served such a purpose?\nCategory:Discoveries",
+    "sells_for": "11,200 Gold"
   },
   "wandering_4582_a099aa": {
     "name": "Sky Train",
@@ -1316,7 +1336,8 @@
     "y": 323,
     "z": 1557,
     "artwork": "data/discoveries/hakken82.webp",
-    "description": "While a railcar of a similar nature currently exists in Valua, this flying train is believed to have once carried passengers between the lands of the Red, Green, and Purple Moons. Although no more passengers board, the Sky train carries on."
+    "description": "While a railcar of a similar nature currently exists in Valua, this flying train is believed to have once carried passengers between the lands of the Red, Green, and Purple Moons. Although no more passengers board, the Sky train carries on.",
+    "sells_for": "16,600 Gold"
   },
   "wandering_4583_a099aa": {
     "name": "Flying Flail",
@@ -1329,7 +1350,8 @@
     "y": 323,
     "z": 5050,
     "artwork": "data/discoveries/hakken83.webp",
-    "description": "An ancient history book shows records of contests of strength in which athletes would spin balls of steel at great speeds, and launch them into the air to see whose ball traveled the farthest. Could this ball be from such a contest?"
+    "description": "An ancient history book shows records of contests of strength in which athletes would spin balls of steel at great speeds, and launch them into the air to see whose ball traveled the farthest. Could this ball be from such a contest?",
+    "sells_for": "11,000 Gold"
   },
   "wandering_4584_a099aa": {
     "name": "Rolling Stone",
@@ -1342,7 +1364,8 @@
     "y": -251,
     "z": -1160,
     "artwork": "data/discoveries/hakken84.webp",
-    "description": "In the Dark Rift, there is a boulder that defies the power of the storm within which it lives.  Scientists have tried to study the rock to figure out how it floats, but it moves with such speed that any ship that gets too close is pulled into the depths."
+    "description": "In the Dark Rift, there is a boulder that defies the power of the storm within which it lives.  Scientists have tried to study the rock to figure out how it floats, but it moves with such speed that any ship that gets too close is pulled into the depths.",
+    "sells_for": "8,200 Gold"
   },
   "wandering_4586_a099aa": {
     "name": "Longline",
@@ -1355,7 +1378,8 @@
     "y": 30,
     "z": -5433,
     "artwork": "data/discoveries/hakken86.webp",
-    "description": "It is said that longline fishing was developed by ancient Yafutomans as a way to effectively catch fish that don't travel in big schools. It is believed that this was one of the first longlines ever created."
+    "description": "It is said that longline fishing was developed by ancient Yafutomans as a way to effectively catch fish that don't travel in big schools. It is believed that this was one of the first longlines ever created.",
+    "sells_for": "7,000 Gold"
   },
   "discovery_4539_fiel04a": {
     "name": "Balloon Flower",
