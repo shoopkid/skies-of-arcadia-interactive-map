@@ -12,18 +12,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #17120d;
-      --hull: #1f1812;
-      --hull-deep: #15100c;
-      --hull-hover: rgba(207, 167, 90, 0.14);
+      --bg: #1e2630;
+      --hull: #141b24;
+      --hull-deep: #0e141b;
+      --hull-hover: rgba(207, 167, 90, 0.13);
       --brass: #cfa75a;
       --brass-bright: #ecd29b;
       --brass-dim: rgba(207, 167, 90, 0.36);
       --brass-faint: rgba(207, 167, 90, 0.16);
-      --ivory: #f4ecdc;
-      --muted: #a99b86;
+      --ivory: #eff3f7;
+      --muted: #9aa8b8;
       --gold: #e0b34c;
-      --amethyst: #b967d6;
+      --amethyst: #d97ef0;
       --sage: #5fb87c;
       --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
     }
@@ -86,7 +86,7 @@
     .sb-filters {
       padding: 11px 16px 10px; border-bottom: 1px solid var(--brass-dim);
       display: flex; flex-direction: column; gap: 9px; flex-shrink: 0;
-      background: rgba(16, 12, 8, 0.55);
+      background: rgba(14, 20, 27, 0.6);
     }
     .filter-row { display: flex; flex-direction: column; gap: 4px; }
     .sec-label {
@@ -197,7 +197,7 @@
     /* Right 70% Map Stage */
     #map-stage {
       flex: 1; position: relative; height: 100%; overflow: hidden;
-      background: #17120d;
+      background: #252e38;
     }
     #canvas-wrap {
       position: absolute; inset: 0; cursor: grab;
@@ -273,7 +273,7 @@
     /* Hover Tooltip (Desktop) */
     #pin-tooltip {
       position: fixed; z-index: 45; pointer-events: none; display: none;
-      background: rgba(24, 18, 12, 0.96); border: 1px solid var(--brass);
+      background: rgba(18, 25, 34, 0.96); border: 1px solid var(--brass);
       border-radius: 3px; padding: 6px 10px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
       font-size: 12.5px; color: var(--ivory); white-space: nowrap;
@@ -284,7 +284,7 @@
     /* Sidebar Toggle Button */
     #toggle-sidebar {
       position: absolute; top: 12px; left: 12px; z-index: 25;
-      background: rgba(31, 24, 18, 0.94); color: var(--brass-bright);
+      background: rgba(20, 27, 36, 0.94); color: var(--brass-bright);
       border: 1px solid var(--brass-dim); border-radius: 4px;
       padding: 8px 12px; min-height: 40px; cursor: pointer;
       font-size: 14px; font-weight: 600; font-family: var(--sans);
@@ -297,7 +297,7 @@
     /* Discovery Detail Card (Top-Right Desktop / Bottom-Sheet Mobile) */
     #info-card {
       position: absolute; top: 12px; right: 12px; width: 348px; max-width: calc(100% - 24px); z-index: 28;
-      background: rgba(31, 24, 18, 0.97); border: 1px solid var(--brass); border-radius: 5px;
+      background: rgba(20, 27, 36, 0.97); border: 1px solid var(--brass); border-radius: 5px;
       padding: 16px 17px;
       box-shadow: inset 0 0 0 1px var(--brass-faint), 0 14px 40px rgba(0,0,0,0.65);
       display: none;
@@ -361,17 +361,17 @@
     #zoom-controls button {
       width: 42px; height: 42px; padding: 0; font-size: 18px; font-weight: 700;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(31, 24, 18, 0.94); border: 1px solid var(--brass-dim);
+      background: rgba(20, 27, 36, 0.94); border: 1px solid var(--brass-dim);
       color: var(--brass-bright); border-radius: 5px; cursor: pointer;
       box-shadow: 0 4px 14px rgba(0,0,0,0.52);
     }
-    #zoom-controls button:hover { border-color: var(--brass-bright); background: #2d2219; color: #fff; }
+    #zoom-controls button:hover { border-color: var(--brass-bright); background: #212e3d; color: #fff; }
     #zoom-controls button.fit-btn { font-size: 11px; letter-spacing: 0.4px; }
 
     /* Bottom-Left Map Legend */
     #map-legend {
       position: absolute; bottom: 16px; left: 16px; z-index: 15;
-      background: rgba(25, 19, 14, 0.9); border: 1px solid var(--brass-faint);
+      background: rgba(20, 27, 36, 0.9); border: 1px solid var(--brass-faint);
       border-radius: 4px; padding: 6px 11px; font-size: 12px; color: var(--muted);
       display: flex; align-items: center; gap: 12px;
     }
@@ -386,7 +386,7 @@
     #loader-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brass), var(--brass-bright)); transition: width 0.2s ease, opacity 0.5s ease; }
     #loading-pill {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 90;
-      background: rgba(31, 24, 18, 0.96); border: 1px solid var(--brass); border-radius: 4px;
+      background: rgba(20, 27, 36, 0.96); border: 1px solid var(--brass); border-radius: 4px;
       box-shadow: 0 12px 36px rgba(0,0,0,0.6);
       padding: 10px 22px; font-size: 13.5px; font-weight: 600; color: var(--brass-bright);
       display: flex; align-items: center; gap: 10px; transition: opacity 0.45s ease; pointer-events: none;
@@ -584,7 +584,7 @@
 
     // ---------------- Strictly Top-Down Orthographic Scene (North = +Z Up, No Moons) ----------------
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x17120d);
+    scene.background = new THREE.Color(0x252e38);
 
     const BASE_HALF_H = 7600;
     const MIN_ZOOM = 0.85;
@@ -617,37 +617,105 @@
     wrap.appendChild(renderer.domElement);
 
     // Bright, even top-down cartographic lighting
-    scene.add(new THREE.HemisphereLight(0xfff5e4, 0x3b2e22, 1.35));
-    const sun = new THREE.DirectionalLight(0xfff8e8, 1.5);
+    scene.add(new THREE.HemisphereLight(0xe4effa, 0x3a4654, 1.35));
+    const sun = new THREE.DirectionalLight(0xfff9ee, 1.48);
     sun.position.set(3500, 14000, 2500);
     scene.add(sun);
-    const fillLight = new THREE.DirectionalLight(0xd9c7a8, 0.52);
+    const fillLight = new THREE.DirectionalLight(0xa9bdd4, 0.55);
     fillLight.position.set(-4000, 10000, -3000);
     scene.add(fillLight);
 
-    // Stretched Parchment Paper Backdrop + 1:1 1200-Unit In-Game Tile Grid (14x12) + Border Frame
+    // Infinitely Scalable Procedural Cloudy Sky-Blue Shader Backdrop (#5a718b / #505964 + subtle noise)
     const MAP_MIN_X = -8520, MAP_MAX_X = 8520;
     const MAP_MIN_Z = -7600, MAP_MAX_Z = 7300;
     const GRID_MIN_X = -8400, GRID_MAX_X = 8400; // 14 cols * 1200
     const GRID_MIN_Z = -7200, GRID_MAX_Z = 7200; // 12 rows * 1200
     const borderGroup = new THREE.Group();
 
-    const paperTex = new THREE.TextureLoader().load('data/map-paper.webp');
-    paperTex.colorSpace = THREE.SRGBColorSpace;
-    paperTex.wrapS = THREE.ClampToEdgeWrapping;
-    paperTex.wrapT = THREE.ClampToEdgeWrapping;
-    paperTex.anisotropy = 8;
+    const skyPaperMat = new THREE.ShaderMaterial({
+      depthWrite: false,
+      uniforms: {
+        uColorA: { value: new THREE.Color(0x5a718b) },
+        uColorB: { value: new THREE.Color(0x505964) },
+        uColorMist: { value: new THREE.Color(0x6c829c) },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vWorldPos;
+        void main() {
+          vUv = uv;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColorA;
+        uniform vec3 uColorB;
+        uniform vec3 uColorMist;
+        varying vec2 vUv;
+        varying vec3 vWorldPos;
+
+        float hash(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float vnoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float a = hash(i);
+          float b = hash(i + vec2(1.0, 0.0));
+          float c = hash(i + vec2(0.0, 1.0));
+          float d = hash(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float amp = 0.5;
+          for (int i = 0; i < 4; i++) {
+            v += amp * vnoise(p);
+            p = p * 2.04 + vec2(17.1, 31.7);
+            amp *= 0.5;
+          }
+          return v;
+        }
+
+        void main() {
+          // Broad atmospheric sky-cloud variation (seamless & infinitely sharp at any zoom)
+          vec2 p = vWorldPos.xz * 0.00028;
+          float broad = fbm(p);
+          float detail = fbm(vWorldPos.xz * 0.0016 + vec2(4.2, 9.1));
+          // Subtle fine grain so it stays tactile even when zoomed way in
+          float grain = (hash(floor(gl_FragCoord.xy)) - 0.5) * 0.028;
+
+          vec3 col = mix(uColorB, uColorA, smoothstep(0.22, 0.78, broad));
+          col = mix(col, uColorMist, smoothstep(0.55, 0.88, detail) * 0.28);
+
+          // Gentle edge vignette toward the map border
+          vec2 edge = abs(vUv - 0.5) * 2.0;
+          float vig = smoothstep(0.75, 1.08, max(edge.x, edge.y));
+          col = mix(col, uColorB * 0.86, vig * 0.35);
+
+          col += grain;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
 
     const mapBg = new THREE.Mesh(
       new THREE.PlaneGeometry(MAP_MAX_X - MAP_MIN_X, MAP_MAX_Z - MAP_MIN_Z),
-      new THREE.MeshBasicMaterial({ map: paperTex, depthWrite: false })
+      skyPaperMat
     );
     mapBg.rotation.x = -Math.PI / 2;
     mapBg.position.set((MAP_MIN_X + MAP_MAX_X) * 0.5, -1200, (MAP_MIN_Z + MAP_MAX_Z) * 0.5);
     borderGroup.add(mapBg);
 
-    // Exact 1,200-unit cartographic ink grid (1:1 aligned with original in-game 14x12 map squares)
-    const gridMat = new THREE.LineBasicMaterial({ color: 0x3b2c1a, transparent: true, opacity: 0.24 });
+    // Exact 1,200-unit cartographic grid (1:1 aligned with original in-game 14x12 map squares)
+    const gridMat = new THREE.LineBasicMaterial({ color: 0x26313d, transparent: true, opacity: 0.28 });
     for (let gx = GRID_MIN_X; gx <= GRID_MAX_X; gx += 1200) {
       borderGroup.add(new THREE.Line(
         new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(gx, -1180, MAP_MIN_Z), new THREE.Vector3(gx, -1180, MAP_MAX_Z)]),
@@ -674,8 +742,8 @@
         new THREE.LineBasicMaterial({ color, transparent: true, opacity })
       );
     }
-    borderGroup.add(makeRectLine(MAP_MIN_X, MAP_MAX_X, MAP_MIN_Z, MAP_MAX_Z, 850, 0x3b2816, 0.92));
-    borderGroup.add(makeRectLine(MAP_MIN_X - 140, MAP_MAX_X + 140, MAP_MIN_Z - 140, MAP_MAX_Z + 140, 850, 0xcfa75a, 0.55));
+    borderGroup.add(makeRectLine(MAP_MIN_X, MAP_MAX_X, MAP_MIN_Z, MAP_MAX_Z, 850, 0xcfa75a, 0.85));
+    borderGroup.add(makeRectLine(MAP_MIN_X - 140, MAP_MAX_X + 140, MAP_MIN_Z - 140, MAP_MAX_Z + 140, 850, 0xcfa75a, 0.35));
     scene.add(borderGroup);
 
     // ---------------- Strict 2D Top-Down Pan + Mouse Wheel + Multi-Touch Pinch-to-Zoom ----------------
@@ -1034,7 +1102,7 @@
         const curve = new THREE.CatmullRomCurve3(pts, isLoop, 'centripetal', 0.15);
         allPathsGroup.add(new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(curve.getPoints(96)),
-          new THREE.LineBasicMaterial({ color: 0x6b21a8, transparent: true, opacity: 0.78 })
+          new THREE.LineBasicMaterial({ color: 0xe8a8ff, transparent: true, opacity: 0.8 })
         ));
       }
     }
@@ -1051,14 +1119,14 @@
 
       activePathGroup.add(new THREE.Line(
         new THREE.BufferGeometry().setFromPoints(curve.getPoints(120)),
-        new THREE.LineBasicMaterial({ color: 0x581c87, transparent: true, opacity: 0.95 })
+        new THREE.LineBasicMaterial({ color: 0xf3c6ff, transparent: true, opacity: 0.95 })
       ));
 
       const arrowGeo = new THREE.ConeGeometry(88, 220, 4);
       arrowGeo.rotateX(Math.PI / 2);
       const arrowMesh = new THREE.Mesh(
         arrowGeo,
-        new THREE.MeshBasicMaterial({ color: 0x581c87, transparent: true, opacity: 0.82 })
+        new THREE.MeshBasicMaterial({ color: 0xf3c6ff, transparent: true, opacity: 0.85 })
       );
       activePathGroup.add(arrowMesh);
       activePathAnim = { curve, mesh: arrowMesh, isLoop };
