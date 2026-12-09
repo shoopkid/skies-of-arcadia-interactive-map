@@ -161,7 +161,7 @@
     /* Right 70% Map Stage */
     #map-stage {
       flex: 1; position: relative; height: 100%; overflow: hidden;
-      background: #0d234a;
+      background: #1a1510;
     }
     #canvas-wrap { position: absolute; inset: 0; cursor: grab; }
     #canvas-wrap.grabbing { cursor: grabbing; }
@@ -465,7 +465,7 @@
 
     // ---------------- Strictly Top-Down Orthographic Scene (North = +Z Up, No Moons) ----------------
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x071326);
+    scene.background = new THREE.Color(0x1a1510);
 
     const BASE_HALF_H = 7600;
     const MIN_ZOOM = 0.85;
@@ -507,17 +507,43 @@
     fillLight.position.set(-4000, 10000, -3000);
     scene.add(fillLight);
 
-    // Crisp Map Border Frame at Exact World Model Edges (X: -8520..+8520, Z: -7600..+7300)
+    // Stretched Parchment Paper Map Backdrop + Cartographic Grid + Border Frame
     const MAP_MIN_X = -8520, MAP_MAX_X = 8520;
     const MAP_MIN_Z = -7600, MAP_MAX_Z = 7300;
     const borderGroup = new THREE.Group();
+
+    const paperTex = new THREE.TextureLoader().load('data/map-paper.webp');
+    paperTex.colorSpace = THREE.SRGBColorSpace;
+    paperTex.wrapS = THREE.ClampToEdgeWrapping;
+    paperTex.wrapT = THREE.ClampToEdgeWrapping;
+    paperTex.anisotropy = 8;
+
     const mapBg = new THREE.Mesh(
       new THREE.PlaneGeometry(MAP_MAX_X - MAP_MIN_X, MAP_MAX_Z - MAP_MIN_Z),
-      new THREE.MeshBasicMaterial({ color: 0x10294e, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: paperTex, depthWrite: false })
     );
     mapBg.rotation.x = -Math.PI / 2;
     mapBg.position.set((MAP_MIN_X + MAP_MAX_X) * 0.5, -1200, (MAP_MIN_Z + MAP_MAX_Z) * 0.5);
     borderGroup.add(mapBg);
+
+    // Subtle cartographic ink grid over the parchment (matching the original in-game map style)
+    const gridMat = new THREE.LineBasicMaterial({ color: 0x3b2c1a, transparent: true, opacity: 0.22 });
+    const gridCols = 14, gridRows = 12;
+    const mapW = MAP_MAX_X - MAP_MIN_X, mapH = MAP_MAX_Z - MAP_MIN_Z;
+    for (let i = 1; i < gridCols; i++) {
+      const gx = MAP_MIN_X + (mapW * i) / gridCols;
+      borderGroup.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(gx, -1180, MAP_MIN_Z), new THREE.Vector3(gx, -1180, MAP_MAX_Z)]),
+        gridMat
+      ));
+    }
+    for (let j = 1; j < gridRows; j++) {
+      const gz = MAP_MIN_Z + (mapH * j) / gridRows;
+      borderGroup.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(MAP_MIN_X, -1180, gz), new THREE.Vector3(MAP_MAX_X, -1180, gz)]),
+        gridMat
+      ));
+    }
 
     function makeRectLine(x0, x1, z0, z1, y, color, opacity) {
       const pts = [
@@ -532,8 +558,8 @@
         new THREE.LineBasicMaterial({ color, transparent: true, opacity })
       );
     }
-    borderGroup.add(makeRectLine(MAP_MIN_X, MAP_MAX_X, MAP_MIN_Z, MAP_MAX_Z, 850, 0xcfa75a, 0.85));
-    borderGroup.add(makeRectLine(MAP_MIN_X - 140, MAP_MAX_X + 140, MAP_MIN_Z - 140, MAP_MAX_Z + 140, 850, 0xcfa75a, 0.35));
+    borderGroup.add(makeRectLine(MAP_MIN_X, MAP_MAX_X, MAP_MIN_Z, MAP_MAX_Z, 850, 0x3b2816, 0.92));
+    borderGroup.add(makeRectLine(MAP_MIN_X - 140, MAP_MAX_X + 140, MAP_MIN_Z - 140, MAP_MAX_Z + 140, 850, 0xcfa75a, 0.55));
     scene.add(borderGroup);
 
     // ---------------- Strict 2D Top-Down Pan & Zoom State ----------------
@@ -787,7 +813,7 @@
         const curve = new THREE.CatmullRomCurve3(pts, isLoop, 'centripetal', 0.15);
         allPathsGroup.add(new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(curve.getPoints(96)),
-          new THREE.LineBasicMaterial({ color: 0xd084eb, transparent: true, opacity: 0.72 })
+          new THREE.LineBasicMaterial({ color: 0x6b21a8, transparent: true, opacity: 0.78 })
         ));
       }
     }
@@ -804,7 +830,7 @@
 
       activePathGroup.add(new THREE.Line(
         new THREE.BufferGeometry().setFromPoints(curve.getPoints(120)),
-        new THREE.LineBasicMaterial({ color: 0xe6a8ff, transparent: true, opacity: 0.95 })
+        new THREE.LineBasicMaterial({ color: 0x581c87, transparent: true, opacity: 0.95 })
       ));
 
       // Subtle translucent directional arrow
@@ -812,7 +838,7 @@
       arrowGeo.rotateX(Math.PI / 2);
       const arrowMesh = new THREE.Mesh(
         arrowGeo,
-        new THREE.MeshBasicMaterial({ color: 0xe6a8ff, transparent: true, opacity: 0.8 })
+        new THREE.MeshBasicMaterial({ color: 0x581c87, transparent: true, opacity: 0.82 })
       );
       activePathGroup.add(arrowMesh);
       activePathAnim = { curve, mesh: arrowMesh, isLoop };
