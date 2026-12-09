@@ -300,7 +300,8 @@
     "y": 200,
     "z": -6900,
     "artwork": "data/discoveries/hakken58.webp",
-    "description": "The only place in the world where a lunar eclipse can be observed at predictable intervals. Eclipses where a golden ring can be seen around the Moon are seen as good omens, and complete eclipses are said to portent an impending disaster."
+    "description": "The only place in the world where a lunar eclipse can be observed at predictable intervals. Eclipses where a golden ring can be seen around the Moon are seen as good omens, and complete eclipses are said to portent an impending disaster.",
+    "sells_for": "12,200 Gold"
   },
   "discovery_4554_fiel02a": {
     "name": "The Frozen Giant",
@@ -340,7 +341,8 @@
     "y": 230,
     "z": -6309,
     "artwork": "data/discoveries/hakken59.webp",
-    "description": "This tree is revered by the Yafutomans. In one of their ancient scriptures, it says that he who climbs to the top of this tree will someday conquer the world. The tree is now 2,000 years old. To this day, no one has ever made it to the top."
+    "description": "This tree is revered by the Yafutomans. In one of their ancient scriptures, it says that he who climbs to the top of this tree will someday conquer the world. The tree is now 2,000 years old. To this day, no one has ever made it to the top.",
+    "sells_for": "6,400 Gold"
   },
   "discovery_4578_fiel06a": {
     "name": "Ryuguu Island",
@@ -366,7 +368,8 @@
     "y": 50,
     "z": -3067,
     "artwork": "data/discoveries/hakken46.webp",
-    "description": "\u201cOnce upon a time, there was a faraway island where jeweled fruit grew on the trees. A young man took one of the fruits to cure his sick mother, but in return, had to come back to the island to become one of the magical trees.\u201d - A Yafutoman Fairy Tale\nthumb|260x260px|Discovery Location\nThe easiest way to find this discovery is to wait until after obtaining the Purple Moon Crystal. After that, fly along the Impenetrable Stone Reef west of Ixa'Taka until you cross the Dark Rift.  Descend to mid-sky and head directly west.\nCategory:Discoveries"
+    "description": "\u201cOnce upon a time, there was a faraway island where jeweled fruit grew on the trees. A young man took one of the fruits to cure his sick mother, but in return, had to come back to the island to become one of the magical trees.\u201d - A Yafutoman Fairy Tale\nthumb|260x260px|Discovery Location\nThe easiest way to find this discovery is to wait until after obtaining the Purple Moon Crystal. After that, fly along the Impenetrable Stone Reef west of Ixa'Taka until you cross the Dark Rift.  Descend to mid-sky and head directly west.\nCategory:Discoveries",
+    "sells_for": "9,800 Gold"
   },
   "discovery_4585_fiel11a": {
     "name": "Deep Snow",
@@ -406,7 +409,8 @@
     "y": 17.8,
     "z": -4779,
     "artwork": "data/discoveries/hakken14.webp",
-    "description": "A strange bird that lives on islands of ice. Its small wings are not suited for flight, so it feeds by jumping for fish that float nearby. They are model parents--males and females take turns caring for an egg, never leaving it until it hatches.\nthumb\nThis discovery can be found almost directly west-southwest of the Ice Lens. It is nearby, and can be found by flying just above the ice with the Delphinus.\nCategory:Discoveries"
+    "description": "A strange bird that lives on islands of ice. Its small wings are not suited for flight, so it feeds by jumping for fish that float nearby. They are model parents--males and females take turns caring for an egg, never leaving it until it hatches.\nthumb\nThis discovery can be found almost directly west-southwest of the Ice Lens. It is nearby, and can be found by flying just above the ice with the Delphinus.\nCategory:Discoveries",
+    "sells_for": "3,600 Gold"
   },
   "discovery_4573_fiel12a": {
     "name": "Ice Lens",
@@ -501,7 +505,8 @@
     "y": -11,
     "z": -853,
     "artwork": "data/discoveries/hakken19.webp",
-    "description": "thumb|256px\nthumb|258x258px|Discovery Location\nA statue of an ancient prince, who lost his wife in a sailing accident and spent his life gazing up at the skies. On a full Moon, it is said that a single tear falls from the prince's eyes as he watches the ships pass."
+    "description": "thumb|256px\nthumb|258x258px|Discovery Location\nA statue of an ancient prince, who lost his wife in a sailing accident and spent his life gazing up at the skies. On a full Moon, it is said that a single tear falls from the prince's eyes as he watches the ships pass.",
+    "sells_for": "5,400 Gold"
   },
   "discovery_4542_fiel22a": {
     "name": "Beak Rock",
@@ -528,7 +533,8 @@
     "y": 230,
     "z": -842,
     "artwork": "data/discoveries/hakken18.webp",
-    "description": "A truly rare sight--a waterfall that runs through a vein of Moon Stone. The water plunges from above to carry away bits of Moon Stone, and it is said to have mystic attributes. It is believed that those who drink the water enjoy a long life."
+    "description": "A truly rare sight--a waterfall that runs through a vein of Moon Stone. The water plunges from above to carry away bits of Moon Stone, and it is said to have mystic attributes. It is believed that those who drink the water enjoy a long life.",
+    "sells_for": "4,200 Gold"
   },
   "discovery_4548_fiel23a": {
     "name": "Sky Anemone",
@@ -555,7 +561,8 @@
     "y": 45,
     "z": -1533,
     "artwork": "data/discoveries/hakken47.webp",
-    "description": "A strange island where the trees and everything else are upside down. The current theory is that this confusing phenomenon may be caused by a flux in the gravitational pull caused by the presence of Black Moon Stones at the center of the Dark Rift."
+    "description": "A strange island where the trees and everything else are upside down. The current theory is that this confusing phenomenon may be caused by a flux in the gravitational pull caused by the presence of Black Moon Stones at the center of the Dark Rift.",
+    "sells_for": "5,200 Gold"
   },
   "discovery_4506_fiel30a": {
     "name": "The Great Bird",
@@ -582,7 +589,8 @@
     "y": 205,
     "z": 2313,
     "artwork": "data/discoveries/hakken03.webp",
-    "description": "A civilization once flourished in this land, under the Green Moon. The observatory built on the Ixa'takan plateau speaks to their advanced study of astronomy--but, they could do naught but watch, as a shower of Moon Stones destroyed their culture."
+    "description": "A civilization once flourished in this land, under the Green Moon. The observatory built on the Ixa'takan plateau speaks to their advanced study of astronomy--but, they could do naught but watch, as a shower of Moon Stones destroyed their culture.",
+    "sells_for": "5,200 Gold"
   },
   "discovery_4504_fiel30a": {
     "name": "Alupas",
@@ -595,7 +603,8 @@
     "y": 323.7,
     "z": 1801,
     "artwork": "data/discoveries/hakken04.webp",
-    "description": "An ancient species that predates the Ixa'takan civilization, the Alupas live quietly in the forest. Their calm, proud demeanor has earned them the name \u201cSages of the Forest.\u201d They are also known for choosing their mates for life."
+    "description": "An ancient species that predates the Ixa'takan civilization, the Alupas live quietly in the forest. Their calm, proud demeanor has earned them the name \u201cSages of the Forest.\u201d They are also known for choosing their mates for life.",
+    "sells_for": "3,200 Gold"
   },
   "discovery_4567_fiel30a": {
     "name": "Turtula Pole",
@@ -677,7 +686,8 @@
     "y": -235,
     "z": 560,
     "artwork": "data/discoveries/hakken57.webp",
-    "description": "An odd-looking ship whose origins remain a complete mystery. The fluid design and strange metals used in its hull have led to theories of a ship built on another world, and some even go so far as to say that it travelled through areas without air."
+    "description": "An odd-looking ship whose origins remain a complete mystery. The fluid design and strange metals used in its hull have led to theories of a ship built on another world, and some even go so far as to say that it travelled through areas without air.",
+    "sells_for": "7,600 Gold"
   },
   "discovery_4520_fiel33a": {
     "name": "Sky Coral",
@@ -786,7 +796,8 @@
     "y": 20,
     "z": 1970,
     "artwork": "data/discoveries/hakken37.webp",
-    "description": "A small, remote island where a pure spring nurtures a wide variety of herbs and spices. The water in the spring has medicinal value, due to the abundant herbs nearby. Perhaps this beautiful garden is the true Fountain of Youth."
+    "description": "A small, remote island where a pure spring nurtures a wide variety of herbs and spices. The water in the spring has medicinal value, due to the abundant herbs nearby. Perhaps this beautiful garden is the true Fountain of Youth.",
+    "sells_for": "8,800 Gold"
   },
   "discovery_4540_fiel35a": {
     "name": "Ruins of Rolana",
@@ -813,7 +824,8 @@
     "y": -59,
     "z": -350,
     "artwork": "data/discoveries/hakken60.webp",
-    "description": "Although this bird builds its nest in rock faces, for some reason they always travel northwards to human civilizations to raise their young. That is why sailors have learned to recognize these nests as signs that a human city is nearby."
+    "description": "Although this bird builds its nest in rock faces, for some reason they always travel northwards to human civilizations to raise their young. That is why sailors have learned to recognize these nests as signs that a human city is nearby.",
+    "sells_for": "900 Gold"
   },
   "discovery_4561_fiel36a": {
     "name": "Guardian Walls",
@@ -826,7 +838,8 @@
     "y": 0,
     "z": -160,
     "artwork": "data/discoveries/hakken61.webp",
-    "description": "thumb|256px\nA massive fortress built by an ancient Yafutoman king. Rather than as a form of defense, the walls were said to have been built so that lookouts could spot enemy ships before they got too close to the city they were trying to defend."
+    "description": "thumb|256px\nA massive fortress built by an ancient Yafutoman king. Rather than as a form of defense, the walls were said to have been built so that lookouts could spot enemy ships before they got too close to the city they were trying to defend.",
+    "sells_for": "480 Gold"
   },
   "discovery_4522_fiel40a": {
     "name": "Roc's Nest",
@@ -936,7 +949,8 @@
     "y": -215,
     "z": 3593,
     "artwork": "data/discoveries/hakken33.webp",
-    "description": "20 years ago, a flagship of the Armada disappeared above northern Nasrad near the end of the Valua-Nasr War. Some theories mention a murder attempt on the commander of the Armada, but the mysterious disappearance has never been fully explained."
+    "description": "20 years ago, a flagship of the Armada disappeared above northern Nasrad near the end of the Valua-Nasr War. Some theories mention a murder attempt on the commander of the Armada, but the mysterious disappearance has never been fully explained.",
+    "sells_for": "12,400 Gold"
   },
   "discovery_4532_fiel44a": {
     "name": "Ship Graveyard",
@@ -1073,7 +1087,8 @@
     "y": 42,
     "z": 5093,
     "artwork": "data/discoveries/hakken24.webp",
-    "description": "A beautiful old castle that stands near a lake in central Valua. Local legends of evil wizards and mysterious disappearances were revived when various potions and torture devices were discovered in the dungeons beneath the castle."
+    "description": "A beautiful old castle that stands near a lake in central Valua. Local legends of evil wizards and mysterious disappearances were revived when various potions and torture devices were discovered in the dungeons beneath the castle.",
+    "sells_for": "3,200 Gold"
   },
   "discovery_4500_fiel54a": {
     "name": "Dancing Lights",
@@ -1086,7 +1101,8 @@
     "y": -220,
     "z": 4870,
     "artwork": "data/discoveries/hakken00.webp",
-    "description": "A natural phenomenon that can be seen underneath the Valuan continent, it is said to be caused by electricity from the Yellow Moon Stones in the Valuan soil. Some say that it is caused by a giant creature that lies deep inside the ground."
+    "description": "A natural phenomenon that can be seen underneath the Valuan continent, it is said to be caused by electricity from the Yellow Moon Stones in the Valuan soil. Some say that it is caused by a giant creature that lies deep inside the ground.",
+    "sells_for": "800 Gold"
   },
   "discovery_4502_fiel54a": {
     "name": "Rabbats",
@@ -1099,7 +1115,8 @@
     "y": -210.4,
     "z": 5582,
     "artwork": "data/discoveries/hakken02.webp",
-    "description": "A strange creature that spends its entire life hanging upside down by digging its claws into the rock face. Until it was discovered underneath the Valuan continent, it was thought to be a myth. Its intelligence and ferocity belie its cute appearance."
+    "description": "A strange creature that spends its entire life hanging upside down by digging its claws into the rock face. Until it was discovered underneath the Valuan continent, it was thought to be a myth. Its intelligence and ferocity belie its cute appearance.",
+    "sells_for": "7,000 Gold"
   },
   "discovery_4530_fiel54a": {
     "name": "Skull Rock",
@@ -1139,7 +1156,8 @@
     "y": 223,
     "z": 3082,
     "artwork": "data/discoveries/hakken41.webp",
-    "description": "A butterfly that travels in groups, in search of Balloon Flower nectar. Their remarkable endurance allows them to cross vast spans without sleeping or resting. Also, the silk produced by their larvae is valued for its strength and resilience."
+    "description": "A butterfly that travels in groups, in search of Balloon Flower nectar. Their remarkable endurance allows them to cross vast spans without sleeping or resting. Also, the silk produced by their larvae is valued for its strength and resilience.",
+    "sells_for": "15,200 Gold"
   },
   "wandering_4555_a099aa": {
     "name": "The Ghost Ship",
@@ -1152,7 +1170,8 @@
     "y": 260,
     "z": -3834,
     "artwork": "data/discoveries/hakken55.webp",
-    "description": "An unmanned shipwreck that continues to wander the skies. Many sailors tell of a ghost ship that appeared suddenly from the fog. Some claim that it was once the ship of the great Air Pirate Daccat, but no evidence has been found to support it."
+    "description": "An unmanned shipwreck that continues to wander the skies. Many sailors tell of a ghost ship that appeared suddenly from the fog. Some claim that it was once the ship of the great Air Pirate Daccat, but no evidence has been found to support it.",
+    "sells_for": "700 Gold"
   },
   "wandering_4501_a099aa": {
     "name": "Wanderbirds",
@@ -1363,7 +1382,8 @@
     "y": 400,
     "z": -5400,
     "artwork": "data/discoveries/hakken21.webp",
-    "description": "A spectacle of light that has graced the skies above the Lands of Ice since ancient times. Auroras are thought to be caused by the gravity of the Moons, and once every few thousand years, a convergence of the moons creates auroras worldwide."
+    "description": "A spectacle of light that has graced the skies above the Lands of Ice since ancient times. Auroras are thought to be caused by the gravity of the Moons, and once every few thousand years, a convergence of the moons creates auroras worldwide.",
+    "sells_for": "1,100 Gold"
   },
   "enemy_ship_8511_fiel02a": {
     "name": "Alania",
