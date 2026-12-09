@@ -498,7 +498,7 @@
           <label class="chk-inline"><input type="checkbox" id="chk-all-paths" /> Wandering Paths</label>
           <label class="chk-inline"><input type="checkbox" id="chk-towns" /> Show Towns</label>
           <label class="chk-inline"><input type="checkbox" id="chk-labels" /> Show Names</label>
-          <label class="chk-inline"><input type="checkbox" id="chk-rifts" checked /> Sky Rifts</label>
+          <label class="chk-inline"><input type="checkbox" id="chk-soltis" /> Raise Soltis</label>
           <label class="chk-inline"><input type="checkbox" id="chk-hide-found" /> Hide Found</label>
         </div>
       </div>
@@ -939,12 +939,19 @@
 
     // ---------------- World Models (Terrain + Sky Rifts + Discoveries Only — No Moons/Ships) ----------------
     const loader = new GLTFLoader();
+    const loadedTiles = new Map();
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
     let skyRiftsModelGroup = null;
 
     function loadGLB(modelId, visible = true) {
       return new Promise((resolve) => {
+        if (loadedTiles.has(modelId)) {
+          const existing = loadedTiles.get(modelId);
+          existing.visible = visible;
+          resolve(existing);
+          return;
+        }
         loader.load(`models/${modelId}.glb`, (gltf) => {
           const root = gltf.scene;
           root.name = modelId;
@@ -962,9 +969,28 @@
             }
           });
           worldGroup.add(root);
+          loadedTiles.set(modelId, root);
           resolve(root);
         }, undefined, () => resolve(null));
       });
+    }
+
+    // Raise Soltis world swap: Soltis risen, Grand Fortress ruined, Valua ruined, Crescent Isle Yafutoma style (Pirate Isle stays default)
+    const SOLTIS_SWAPS = [
+      ['fiel32a', 'fiel32f'], // The Vortex -> Soltis Risen
+      ['fiel43a', 'fiel43e'], // Grand Fortress -> Ruined
+      ['fiel53a', 'fiel53b'], // Valua -> Ruined
+      ['fiel55a', 'fiel55c'], // Crescent Isle -> Yafutoma Style Built
+    ];
+
+    async function setSoltisRaised(raised) {
+      if (skyRiftsModelGroup) skyRiftsModelGroup.visible = !raised;
+      await Promise.all(SOLTIS_SWAPS.map(async ([baseId, altId]) => {
+        const showId = raised ? altId : baseId;
+        const hideId = raised ? baseId : altId;
+        if (loadedTiles.has(hideId)) loadedTiles.get(hideId).visible = false;
+        await loadGLB(showId, true);
+      }));
     }
 
     function replaceAllSkyRiftsWithUniformTubes(skyRiftsRoot) {
@@ -1522,7 +1548,7 @@
     document.getElementById('chk-all-paths').onchange = (e) => { allPathsGroup.visible = e.target.checked; };
     document.getElementById('chk-towns').onchange = (e) => { document.body.classList.toggle('show-towns', e.target.checked); };
     document.getElementById('chk-labels').onchange = (e) => { document.body.classList.toggle('show-labels', e.target.checked); };
-    document.getElementById('chk-rifts').onchange = (e) => { if (skyRiftsModelGroup) skyRiftsModelGroup.visible = e.target.checked; };
+    document.getElementById('chk-soltis').onchange = (e) => { setSoltisRaised(e.target.checked); };
     document.getElementById('chk-hide-found').onchange = (e) => { hideFound = e.target.checked; renderList(); };
 
     document.getElementById('btn-reset-found').onclick = () => {
